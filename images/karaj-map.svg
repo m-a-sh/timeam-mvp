@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="نقشه موقعیت سالن در جهانشهر کرج">
+  <defs>
+    <pattern id="minorGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#EFE6EA" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base map land -->
+  <rect width="1200" height="520" fill="#FAF5F7"/>
+  <rect width="1200" height="520" fill="url(#minorGrid)" opacity="0.6"/>
+
+  <!-- City blocks -->
+  <g fill="#F2EAEF" stroke="#E8DCE2" stroke-width="1.5">
+    <rect x="40" y="30" width="190" height="120" rx="14"/>
+    <rect x="270" y="30" width="220" height="120" rx="14"/>
+    <rect x="530" y="30" width="240" height="120" rx="14"/>
+    <rect x="810" y="30" width="180" height="120" rx="14"/>
+    <rect x="1025" y="30" width="145" height="120" rx="14"/>
+
+    <rect x="40" y="185" width="190" height="140" rx="14"/>
+    <rect x="270" y="185" width="220" height="140" rx="14"/>
+    <rect x="530" y="185" width="240" height="140" rx="14"/>
+    <rect x="810" y="185" width="180" height="140" rx="14"/>
+    <rect x="1025" y="185" width="145" height="140" rx="14"/>
+
+    <rect x="40" y="360" width="190" height="130" rx="14"/>
+    <rect x="270" y="360" width="220" height="130" rx="14"/>
+    <rect x="530" y="360" width="240" height="130" rx="14"/>
+    <rect x="810" y="360" width="180" height="130" rx="14"/>
+    <rect x="1025" y="360" width="145" height="130" rx="14"/>
+  </g>
+
+  <!-- Jahanshahr Green Parks -->
+  <g fill="#DFECE2" stroke="#C5DBC9" stroke-width="1.5">
+    <rect x="288" y="48" width="130" height="84" rx="18"/>
+    <circle cx="322" cy="82" r="16" fill="#CFE3D3" stroke="none"/>
+    <circle cx="355" cy="96" r="20" fill="#CFE3D3" stroke="none"/>
+    <circle cx="386" cy="78" r="14" fill="#CFE3D3" stroke="none"/>
+
+    <rect x="826" y="376" width="148" height="96" rx="18"/>
+    <circle cx="865" cy="422" r="20" fill="#CFE3D3" stroke="none"/>
+    <circle cx="905" cy="408" r="18" fill="#CFE3D3" stroke="none"/>
+    <circle cx="942" cy="432" r="16" fill="#CFE3D3" stroke="none"/>
+  </g>
+
+  <!-- Secondary Streets -->
+  <g stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M 0 168 L 1200 168"/>
+    <path d="M 0 342 L 1200 342"/>
+    <path d="M 250 0 L 250 520"/>
+    <path d="M 510 0 L 510 520"/>
+    <path d="M 790 0 L 790 520"/>
+    <path d="M 1008 0 L 1008 520"/>
+    <path d="M 140 168 L 140 342"/>
+    <path d="M 380 168 L 380 520"/>
+    <path d="M 650 30 L 650 342"/>
+    <path d="M 900 168 L 900 342"/>
+  </g>
+
+  <!-- Main Boulevards (Blush Pink Accent) -->
+  <g fill="none" stroke-linecap="round">
+    <!-- Mowlana Blvd -->
+    <path d="M -20 265 Q 320 250 600 260 T 1220 245" stroke="#FED9DF" stroke-width="26"/>
+    <path d="M -20 265 Q 320 250 600 260 T 1220 245" stroke="#FFF4F6" stroke-width="18"/>
+    <!-- Kasra Shomali St -->
+    <path d="M 600 -10 L 600 530" stroke="#FED9DF" stroke-width="22"/>
+    <path d="M 600 -10 L 600 530" stroke="#FFF4F6" stroke-width="14"/>
+  </g>
+
+  <!-- Intersection Roundabouts -->
+  <circle cx="600" cy="260" r="24" fill="#FFF7FA" stroke="#F4B4C2" stroke-width="4"/>
+  <circle cx="600" cy="260" r="10" fill="#FFE2E8"/>
+  <circle cx="250" cy="256" r="14" fill="#FFF7FA" stroke="#E5D5DC" stroke-width="3"/>
+  <circle cx="1008" cy="250" r="14" fill="#FFF7FA" stroke="#E5D5DC" stroke-width="3"/>
+
+  <!-- Subtle Location Halo around center -->
+  <circle cx="600" cy="260" r="64" fill="#C2185B" opacity="0.08"/>
+  <circle cx="600" cy="260" r="38" fill="#C2185B" opacity="0.14"/>
+
+  <!-- Clean Persian Street Pill Labels -->
+  <g font-family="Vazirmatn, Tahoma, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+    <rect x="330" y="241" width="118" height="26" rx="13" fill="#FFFFFF" stroke="#FED9DF" stroke-width="1.2"/>
+    <text x="389" y="259" fill="#594045">بلوار مولانا</text>
+
+    <rect x="622" y="106" width="128" height="26" rx="13" fill="#FFFFFF" stroke="#FED9DF" stroke-width="1.2"/>
+    <text x="686" y="124" fill="#594045">خیابان کسری شمالی</text>
+
+    <rect x="292" y="124" width="122" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.92" stroke="#C5DBC9" stroke-width="1"/>
+    <text x="353" y="140" fill="#46694E" font-size="12">پارک تندرستی جهانشهر</text>
+
+    <rect x="840" y="458" width="120" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.92" stroke="#C5DBC9" stroke-width="1"/>
+    <text x="900" y="474" fill="#46694E" font-size="12">میدان مدنی</text>
+  </g>
+</svg>

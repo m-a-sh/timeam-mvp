@@ -1,0 +1,1384 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تایمام — رزرو آنلاین سالن‌های زیبایی و مدیریت هوشمند سالن</title>
+  <link rel="preload" href="./fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="bg-blush-surface text-on-blush-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-soft">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Upgraded Timeam RTL Header (Sticky) -->
+    <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-border-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Right: Logo + Interactive City Selector Pill + 4 Focused Nav Links -->
+        <div class="flex items-center gap-3 sm:gap-gutter-lg">
+          <a href="./index.html" class="flex items-center gap-gutter-sm shrink-0">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="text-primary">
+              <circle cx="18" cy="18" r="17" class="fill-primary-soft stroke-primary-tint" stroke-width="1.5"></circle>
+              <path d="M18 8C19.8 11.2 21.5 13 18 17C14.5 13 16.2 11.2 18 8Z" class="fill-primary"></path>
+              <path d="M18 28C16.2 24.8 14.5 23 18 19C21.5 23 19.8 24.8 18 28Z" class="fill-primary"></path>
+              <path d="M8 18C11.2 16.2 13 14.5 17 18C13 21.5 11.2 19.8 8 18Z" class="fill-rose-mid"></path>
+              <path d="M28 18C24.8 19.8 23 21.5 19 18C23 14.5 24.8 16.2 28 18Z" class="fill-rose-mid"></path>
+              <circle cx="18" cy="18" r="2.2" class="fill-burgundy"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-burgundy leading-none">تایمام</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted leading-none mt-1">Timeam</span>
+            </div>
+          </a>
+
+          <!-- Interactive City Selector Pill -->
+          <div class="relative" id="city-selector-wrap">
+            <button type="button" id="city-selector-btn" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-soft text-on-primary-soft border border-primary-tint hover:bg-primary-tint transition-colors shrink-0">
+              <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm" id="city-selector-label">کرج</span>
+              <span class="material-symbols-outlined text-primary text-body-md transition-transform duration-150" id="city-selector-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <ul id="city-selector-menu" role="listbox" aria-label="انتخاب شهر" class="hidden absolute right-0 top-full mt-2 w-36 bg-surface rounded-xl border border-border-soft shadow-lg p-1.5 z-50">
+              <li>
+                <button type="button" role="option" data-city-option="کرج" aria-selected="true" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-md bg-primary-soft text-primary">
+                  <span>کرج</span>
+                  <span class="material-symbols-outlined text-body-md city-check" aria-hidden="true">check</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" role="option" data-city-option="تهران" aria-selected="false" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-md text-on-surface hover:bg-blush-surface transition-colors">
+                  <span>تهران</span>
+                  <span class="material-symbols-outlined text-body-md city-check hidden" aria-hidden="true">check</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Center Nav: 4 Focused Links -->
+          <nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-gutter-md">
+            <button type="button" id="mega-menu-trigger" aria-expanded="false" aria-controls="mega-menu-panel" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-label text-label-md text-on-surface hover:bg-primary-soft hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">دسته‌بندی‌ها</span>
+              <span class="material-symbols-outlined text-body-md text-primary transition-transform duration-150" id="mega-menu-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <a href="./salon.html#portfolio-gallery" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">اکسپلور نمونه‌کارها</span>
+            </a>
+            <a href="./salon.html#location-map" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">نقشه سالن‌ها</span>
+            </a>
+            <a href="./index.html#magazine" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">مجله زیبایی</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Left Actions: Quick Search + Outlined Free Salon + Solid Auth Pill + Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-gutter-sm shrink-0">
+          <a href="./index.html#hero-search" aria-label="جستجوی سریع" class="w-10 h-10 rounded-full border border-border-soft bg-blush-surface text-on-surface hover:border-primary hover:text-primary flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </a>
+          <a href="./index.html#for-salons" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-full border border-primary text-primary hover:bg-primary-soft transition-colors whitespace-nowrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ثبت رایگان سالن</span>
+          </a>
+          <button type="button" data-auth-trigger class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors shadow-sm whitespace-nowrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ورود / ثبت‌نام</span>
+          </button>
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="منوی موبایل" class="lg:hidden w-10 h-10 rounded-full border border-border-soft bg-surface text-on-surface hover:border-primary hover:text-primary flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-md" id="mobile-menu-icon" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Interactive Mega Menu (under دسته‌بندی‌ها) -->
+      <div id="mega-menu-panel" class="hidden lg:block opacity-0 pointer-events-none -translate-y-1 transition-all duration-150 absolute inset-x-0 top-full pt-2 z-50">
+        <div class="max-w-7xl mx-auto px-gutter-xl">
+          <div class="bg-surface rounded-xl shadow-xl border border-border-soft p-6 grid grid-cols-12 gap-6 items-stretch">
+            <!-- Right (~72% / 9 cols): 7 Beauty Categories with Distinct Icons -->
+            <div class="col-span-9 grid grid-cols-4 gap-x-5 gap-y-5">
+              <!-- Cat 1: خدمات مو -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=hair#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_cut</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات مو</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11 text-body-md">
+                  <li><a href="./salon.html?cat=hair#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">رنگ و بالیاژ مو</a></li>
+                  <li><a href="./salon.html?cat=hair#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کراتینه و احیای سرد</a></li>
+                  <li><a href="./salon.html?cat=hair#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">رنگساژ و ترمیم ریشه</a></li>
+                  <li><a href="./salon.html?cat=hair#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کوتاهی و استایلینگ</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 2: خدمات ناخن -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=nails#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">back_hand</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات ناخن</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=nails#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کاشت ژل و فرنچ</a></li>
+                  <li><a href="./salon.html?cat=nails#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">لمینت و استحکام‌سازی</a></li>
+                  <li><a href="./salon.html?cat=nails#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مانیکور و پدیکور روسی</a></li>
+                  <li><a href="./salon.html?cat=nails#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">ژلیش دست و پا</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 3: خدمات مژه و ابرو -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=lashes#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات مژه و ابرو</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=lashes#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">لیفت و لمینت مژه و ابرو</a></li>
+                  <li><a href="./salon.html?cat=lashes#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">اکستنشن مژه والیوم</a></li>
+                  <li><a href="./salon.html?cat=lashes#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">طراحی و قرینه‌سازی ابرو</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 4: خدمات میکاپ و گریم -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=makeup#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">brush</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات میکاپ و گریم</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ لایت و مهمانی</a></li>
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ تخصصی VIP</a></li>
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">شینیون کلاسیک و اروپایی</a></li>
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">آرایش دائم صورت</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 5: خدمات پوست و زیبایی -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=skincare#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">spa</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات پوست و زیبایی</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=skincare#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">فیشیال و پاکسازی عمقی</a></li>
+                  <li><a href="./salon.html?cat=skincare#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">هیدرودرمی و آبرسانی</a></li>
+                  <li><a href="./salon.html?cat=skincare#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">جوانسازی و لایه‌برداری</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 6: خدمات ویژه عروس -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=makeup#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">diamond</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات ویژه عروس</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">پکیج VIP و CIP عروس</a></li>
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ و شینیون عروس</a></li>
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مشاوره اختصاصی عروس</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 7: خدمات عمومی -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=all#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات عمومی</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=all#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">وکس و اصلاح صورت</a></li>
+                  <li><a href="./salon.html?cat=all#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">براشینگ و کرلی مو</a></li>
+                  <li><a href="./salon.html#direct-contact" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مشاوره رایگان زیبایی</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Left (~28% / 3 cols): Deep Burgundy Promo Card -->
+            <div class="col-span-3 bg-burgundy text-on-burgundy rounded-xl p-5 relative overflow-hidden flex flex-col justify-between gap-5">
+              <svg class="absolute -left-8 -top-8 w-36 h-36 text-on-burgundy opacity-10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+                <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+                <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+                <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+                <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+              </svg>
+              <div class="relative z-10 flex flex-col gap-2">
+                <span class="inline-flex items-center gap-1.5 text-burgundy-soft font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                  <span>همه خدمات</span>
+                </span>
+                <h3 class="font-headline text-title-lg text-on-burgundy">دنبال چی می‌گردی؟</h3>
+                <p class="font-body text-label-md text-burgundy-soft leading-relaxed">
+                  سالن‌ها، قیمت‌ها و نمونه‌کارها رو مقایسه کن و آنلاین نوبت بگیر.
+                </p>
+              </div>
+              <div class="relative z-10 flex flex-col gap-2">
+                <a href="./index.html#categories" class="w-full py-2.5 px-4 rounded-full bg-surface text-burgundy hover:bg-primary-soft font-label text-label-md text-center transition-colors shadow-sm">
+                  همه دسته‌بندی‌ها
+                </a>
+                <a href="./salon.html#portfolio-gallery" class="w-full py-2.5 px-4 rounded-full bg-burgundy-surface/90 hover:bg-burgundy-surface border border-burgundy-soft/25 text-on-burgundy font-label text-label-md text-center transition-colors">
+                  اکسپلور نمونه‌کارها
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Drawer -->
+      <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-border-soft bg-surface shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-3">
+          <!-- Mobile Categories Accordion -->
+          <div class="rounded-xl border border-border-soft bg-blush-surface/60 overflow-hidden">
+            <button type="button" id="mobile-cats-toggle" aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between text-right font-label text-label-lg text-on-surface">
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">grid_view</span>
+                <span>دسته‌بندی‌ها</span>
+              </span>
+              <span class="material-symbols-outlined text-primary text-title-md transition-transform duration-150" id="mobile-cats-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <div id="mobile-cats-list" class="hidden border-t border-border-soft bg-surface p-3 grid grid-cols-2 gap-2">
+              <a href="./salon.html?cat=hair#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">content_cut</span>
+                <span>خدمات مو</span>
+              </a>
+              <a href="./salon.html?cat=nails#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">back_hand</span>
+                <span>خدمات ناخن</span>
+              </a>
+              <a href="./salon.html?cat=lashes#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">visibility</span>
+                <span>مژه و ابرو</span>
+              </a>
+              <a href="./salon.html?cat=makeup#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">brush</span>
+                <span>میکاپ و گریم</span>
+              </a>
+              <a href="./salon.html?cat=skincare#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">spa</span>
+                <span>پوست و زیبایی</span>
+              </a>
+              <a href="./salon.html?cat=makeup#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">diamond</span>
+                <span>ویژه عروس</span>
+              </a>
+              <a href="./salon.html?cat=all#services-booking" class="col-span-2 flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">auto_awesome</span>
+                <span>خدمات عمومی و همه دسته‌بندی‌ها</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Other 3 Nav Links -->
+          <a href="./salon.html#portfolio-gallery" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">photo_library</span>
+            <span>اکسپلور نمونه‌کارها</span>
+          </a>
+          <a href="./salon.html#location-map" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">map</span>
+            <span>نقشه سالن‌ها</span>
+          </a>
+          <a href="./index.html#magazine" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">menu_book</span>
+            <span>مجله زیبایی</span>
+          </a>
+
+          <!-- Mobile Actions -->
+          <div class="pt-3 border-t border-border-soft grid grid-cols-2 gap-2.5">
+            <a href="./index.html#for-salons" class="py-2.5 px-3 rounded-full border border-primary text-primary hover:bg-primary-soft font-label text-label-md text-center transition-colors">
+              ثبت رایگان سالن
+            </a>
+            <button type="button" data-auth-trigger class="py-2.5 px-3 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md text-center transition-colors shadow-sm">
+              ورود / ثبت‌نام
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+
+      <!-- 1. Luxury Hero Section & Smart Search -->
+      <section class="relative overflow-hidden bg-gradient-to-b from-primary-soft/55 via-blush-surface to-blush-surface pt-gutter-xl pb-section">
+        <!-- Subtle Floral Line Art -->
+        <svg class="absolute -left-16 top-10 w-80 h-80 text-primary-tint opacity-40 pointer-events-none" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <path d="M100 18C118 52 135 68 100 100C65 68 82 52 100 18Z" stroke="currentColor" stroke-width="1.5"></path>
+          <path d="M100 182C82 148 65 132 100 100C135 132 118 148 100 182Z" stroke="currentColor" stroke-width="1.5"></path>
+          <path d="M18 100C52 82 68 65 100 100C68 135 52 118 18 100Z" stroke="currentColor" stroke-width="1.5"></path>
+          <path d="M182 100C148 118 132 135 100 100C132 65 148 82 182 100Z" stroke="currentColor" stroke-width="1.5"></path>
+          <circle cx="100" cy="100" r="14" stroke="currentColor" stroke-width="1.5"></circle>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-gutter-xl relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Right Side (~55% / 7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-surface border border-primary-tint text-on-primary-soft shadow-sm">
+              <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">رزرو آنلاین و هوشمند در تایمام</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+              زیبایی‌ت رو در چند لمس، رزرو کن.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-text-secondary max-w-prose text-pretty">
+              مقایسه واقعی سالن‌های زیبایی، مشاهده نمونه‌کارها و رزرو آنلاین نوبت در برترین سالن‌های تهران و کرج
+            </p>
+
+            <!-- Floating White Search Capsule -->
+            <form id="hero-search" action="./salon.html" class="bg-surface rounded-xl lg:rounded-full border border-border-soft shadow-md p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 mt-2">
+              <div class="flex-1 flex items-center gap-2 px-3">
+                <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">search</span>
+                <input name="q" type="text" aria-label="جستجوی نام سالن، خدمت یا محله" placeholder="نام سالن، خدمت (مثلاً بالیاژ، ناخن) یا محله..." class="w-full border-0 bg-transparent text-body-md text-on-surface placeholder:text-text-muted focus:ring-0 py-2">
+              </div>
+              <div class="hidden sm:block w-px h-7 bg-border-subtle"></div>
+              <div class="flex items-center gap-1.5 px-3 shrink-0">
+                <span class="material-symbols-outlined text-text-muted text-body-lg" aria-hidden="true">location_on</span>
+                <select name="city" aria-label="انتخاب شهر" class="border-0 bg-transparent text-label-md font-label text-on-surface focus:ring-0 py-2 pr-1 pl-6">
+                  <option value="all">همه شهرها</option>
+                  <option value="karaj">کرج</option>
+                  <option value="tehran">تهران</option>
+                </select>
+              </div>
+              <button type="submit" class="px-gutter-xl py-3 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors shadow-sm shrink-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">جستجو</span>
+              </button>
+            </form>
+
+            <!-- Quick-Action Pills & Live Stats -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-2">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <a href="./salon.html#location-map" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface border border-border-soft text-on-surface hover:border-primary hover:text-primary transition-colors shadow-sm">
+                  <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">near_me</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">آرایشگاه‌های نزدیک من</span>
+                </a>
+                <a href="./salon.html#portfolio-gallery" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface border border-border-soft text-on-surface hover:border-primary hover:text-primary transition-colors shadow-sm">
+                  <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">photo_library</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">اکسپلور نمونه‌کارها</span>
+                </a>
+              </div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-text-secondary tabular-nums">
+                +۲۲۰ سالن تأییدشده • +۱,۴۰۰ خدمت قابل رزرو
+              </p>
+            </div>
+          </div>
+
+          <!-- Left Side (~45% / 5 cols): Tall Rounded Luxury Salon Interior Photo -->
+          <div class="lg:col-span-5 relative">
+            <div class="rounded-xl overflow-hidden border border-border-soft shadow-md bg-surface aspect-[4/4.2]">
+              <img src="./images/salon-hero.webp" alt="فضای داخلی سالن زیبایی لوکس همکار تایمام" loading="eager" fetchpriority="high" class="w-full h-full object-cover object-center">
+            </div>
+
+            <!-- Floating Badge Top-Left -->
+            <div class="absolute top-4 left-4 bg-surface border border-border-soft rounded-full px-3.5 py-2 shadow-md flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-primary text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">۴.۹ رضایت مراجعین</span>
+            </div>
+
+            <!-- Floating Badge Bottom-Right -->
+            <div class="absolute bottom-4 right-4 bg-surface border border-border-soft rounded-xl px-4 py-2.5 shadow-md flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">مشاوره رایگان از سالن‌ها</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">پاسخگویی سریع پیش از رزرو</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Visual Service Categories Strip -->
+      <section id="categories" class="max-w-7xl w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">جستجو بر اساس نوع خدمت</h2>
+          <a href="./salon.html#services-booking" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover transition-colors shrink-0">
+            <span data-design-text-token="label-md">مشاهده همه</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-gutter-md">
+          <a href="./salon.html#services-booking" class="bg-surface rounded-xl border border-border-soft p-gutter-md flex flex-col items-center text-center gap-2.5 hover:border-primary hover:shadow-sm transition-all">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">content_cut</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">خدمات مو</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۴۲ سالن</span>
+          </a>
+
+          <a href="./salon.html#services-booking" class="bg-surface rounded-xl border border-border-soft p-gutter-md flex flex-col items-center text-center gap-2.5 hover:border-primary hover:shadow-sm transition-all">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spa</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">خدمات ناخن</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۵۸ سالن</span>
+          </a>
+
+          <a href="./salon.html#services-booking" class="bg-surface rounded-xl border border-border-soft p-gutter-md flex flex-col items-center text-center gap-2.5 hover:border-primary hover:shadow-sm transition-all">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">مژه و ابرو</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۳۶ سالن</span>
+          </a>
+
+          <a href="./salon.html#services-booking" class="bg-surface rounded-xl border border-border-soft p-gutter-md flex flex-col items-center text-center gap-2.5 hover:border-primary hover:shadow-sm transition-all">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">face_retouching_natural</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">میکاپ و عروس</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۲۹ سالن</span>
+          </a>
+
+          <a href="./salon.html#services-booking" class="bg-surface rounded-xl border border-border-soft p-gutter-md flex flex-col items-center text-center gap-2.5 hover:border-primary hover:shadow-sm transition-all">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">clean_hands</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">پاکسازی پوست</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۳۱ سالن</span>
+          </a>
+
+          <a href="./salon.html#services-booking" class="bg-surface rounded-xl border border-border-soft p-gutter-md flex flex-col items-center text-center gap-2.5 hover:border-primary hover:shadow-sm transition-all">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">palette</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">رنگ و لایت</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۴۸ سالن</span>
+          </a>
+
+          <a href="./salon.html#services-booking" class="bg-surface rounded-xl border border-border-soft p-gutter-md flex flex-col items-center text-center gap-2.5 hover:border-primary hover:shadow-sm transition-all">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">brush</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">آرایش دائم</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۲۴ سالن</span>
+          </a>
+
+          <a href="./salon.html#services-booking" class="bg-surface rounded-xl border border-border-soft p-gutter-md flex flex-col items-center text-center gap-2.5 hover:border-primary hover:shadow-sm transition-all">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">احیا و کراتین</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۳۳ سالن</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. Featured Verified Salons -->
+      <section class="max-w-7xl w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">سالن‌های برگزیده و تأییدشده</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">منتخب برترین سالن‌های زیبایی با بالاترین رضایت مراجعین و رزرو فوری</p>
+          </div>
+          <a href="./salon.html" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover transition-colors shrink-0">
+            <span data-design-text-token="label-md">مشاهده همه</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- Salon Card 1 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full overflow-hidden shrink-0 bg-surface-tint">
+              <img src="./images/salon-interior-2.webp" alt="سالن زیبایی سمیه بانو" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-primary-soft shadow-sm">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">تأییدشده</span>
+              </span>
+            </div>
+            <div class="px-gutter-md pb-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <div class="-mt-6 mb-2 relative z-10 w-11 h-11 rounded-md bg-primary text-on-primary border-2 border-surface flex items-center justify-center font-title text-title-md shadow-sm">س</div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">سالن زیبایی سمیه بانو</h3>
+                <div class="flex items-center justify-between gap-2 mt-1">
+                  <span class="inline-flex items-center gap-1 text-text-secondary">
+                    <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">کرج، جهانشهر</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">۴.۹ (۱۲۸)</span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">رنگ و بالیاژ</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">احیا و کراتین</span>
+                </div>
+              </div>
+              <a href="./salon.html" class="mt-2 w-full py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors text-center">
+                <span data-design-text-token="label-md" class="font-label text-label-md">مشاهده پروفایل / رزرو</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Salon Card 2 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full overflow-hidden shrink-0 bg-surface-tint">
+              <img src="./images/hair-balayage.webp" alt="آتلیه مو و زیبایی رخ‌نگار" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-primary-soft shadow-sm">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">تأییدشده</span>
+              </span>
+            </div>
+            <div class="px-gutter-md pb-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <div class="-mt-6 mb-2 relative z-10 w-11 h-11 rounded-md bg-primary text-on-primary border-2 border-surface flex items-center justify-center font-title text-title-md shadow-sm">ر</div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">آتلیه مو و زیبایی رخ‌نگار</h3>
+                <div class="flex items-center justify-between gap-2 mt-1">
+                  <span class="inline-flex items-center gap-1 text-text-secondary">
+                    <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">تهران، سعادت‌آباد</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">۴.۸ (۹۴)</span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">آمبره روسی</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">هیرتراپی</span>
+                </div>
+              </div>
+              <a href="./salon.html" class="mt-2 w-full py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors text-center">
+                <span data-design-text-token="label-md" class="font-label text-label-md">مشاهده پروفایل / رزرو</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Salon Card 3 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full overflow-hidden shrink-0 bg-surface-tint">
+              <img src="./images/bridal-makeup.webp" alt="سالن عروس و میکاپ پرنسا" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-primary-soft shadow-sm">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">تأییدشده</span>
+              </span>
+            </div>
+            <div class="px-gutter-md pb-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <div class="-mt-6 mb-2 relative z-10 w-11 h-11 rounded-md bg-primary text-on-primary border-2 border-surface flex items-center justify-center font-title text-title-md shadow-sm">پ</div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">سالن عروس و میکاپ پرنسا</h3>
+                <div class="flex items-center justify-between gap-2 mt-1">
+                  <span class="inline-flex items-center gap-1 text-text-secondary">
+                    <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">کرج، مهرشهر</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">۵.۰ (۷۶)</span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">پکیج عروس</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">میکاپ VIP</span>
+                </div>
+              </div>
+              <a href="./salon.html" class="mt-2 w-full py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors text-center">
+                <span data-design-text-token="label-md" class="font-label text-label-md">مشاهده پروفایل / رزرو</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Salon Card 4 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-44 w-full overflow-hidden shrink-0 bg-surface-tint">
+              <img src="./images/nail-art.webp" alt="استودیو ناخن و مژه ماهور" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-primary-soft shadow-sm">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">تأییدشده</span>
+              </span>
+            </div>
+            <div class="px-gutter-md pb-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <div class="-mt-6 mb-2 relative z-10 w-11 h-11 rounded-md bg-primary text-on-primary border-2 border-surface flex items-center justify-center font-title text-title-md shadow-sm">م</div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">استودیو ناخن و مژه ماهور</h3>
+                <div class="flex items-center justify-between gap-2 mt-1">
+                  <span class="inline-flex items-center gap-1 text-text-secondary">
+                    <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">تهران، جردن</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-on-surface tabular-nums">
+                    <span class="material-symbols-outlined text-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">۴.۹ (۱۱۵)</span>
+                  </span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">کاشت ژل</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">لیفت مژه</span>
+                </div>
+              </div>
+              <a href="./salon.html" class="mt-2 w-full py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors text-center">
+                <span data-design-text-token="label-md" class="font-label text-label-md">مشاهده پروفایل / رزرو</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Popular Bookable Services -->
+      <section class="max-w-7xl w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">خدمات پیشنهادی با رزرو آنلاین</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">شفافیت کامل در قیمت و مدت‌زمان انجام خدمت، آماده رزرو آنی</p>
+          </div>
+          <a href="./salon.html#services-booking" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover transition-colors shrink-0">
+            <span data-design-text-token="label-md">همه خدمات</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- Service 1 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] h-48 sm:h-auto overflow-hidden bg-surface-tint">
+              <img src="./images/hair-balayage.webp" alt="بالیاژ و آمبره روسی مو" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface text-on-primary-soft font-label text-label-sm shadow-sm">رنگ و لایت</span>
+              <span class="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface font-label text-label-sm shadow-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">schedule</span>
+                <span>۱۲۰ دقیقه</span>
+              </span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">بالیاژ و آمبره روسی مو</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-0.5">سالن زیبایی سمیه بانو</p>
+              </div>
+              <div class="pt-2 border-t border-border-soft flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">۳,۵۰۰,۰۰۰ تومان</span>
+                  <span class="inline-flex items-center gap-1 text-text-muted tabular-nums">
+                    <span class="material-symbols-outlined text-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">۴.۹</span>
+                  </span>
+                </div>
+                <a href="./salon.html" class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors shrink-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">رزرو</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] h-48 sm:h-auto overflow-hidden bg-surface-tint">
+              <img src="./images/nail-art.webp" alt="کاشت ژل و طراحی فرنچ" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface text-on-primary-soft font-label text-label-sm shadow-sm">خدمات ناخن</span>
+              <span class="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface font-label text-label-sm shadow-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">schedule</span>
+                <span>۹۰ دقیقه</span>
+              </span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">کاشت ژل و طراحی فرنچ</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-0.5">استودیو ناخن ماهور</p>
+              </div>
+              <div class="pt-2 border-t border-border-soft flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">۸۵۰,۰۰۰ تومان</span>
+                  <span class="inline-flex items-center gap-1 text-text-muted tabular-nums">
+                    <span class="material-symbols-outlined text-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">۴.۹</span>
+                  </span>
+                </div>
+                <a href="./salon.html" class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors shrink-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">رزرو</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] h-48 sm:h-auto overflow-hidden bg-surface-tint">
+              <img src="./images/bridal-makeup.webp" alt="میکاپ تخصصی VIP و شینیون" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface text-on-primary-soft font-label text-label-sm shadow-sm">میکاپ و عروس</span>
+              <span class="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface font-label text-label-sm shadow-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">schedule</span>
+                <span>۱۵۰ دقیقه</span>
+              </span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">میکاپ تخصصی VIP و شینیون</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-0.5">سالن عروس پرنسا</p>
+              </div>
+              <div class="pt-2 border-t border-border-soft flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">۵,۲۰۰,۰۰۰ تومان</span>
+                  <span class="inline-flex items-center gap-1 text-text-muted tabular-nums">
+                    <span class="material-symbols-outlined text-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">۵.۰</span>
+                  </span>
+                </div>
+                <a href="./salon.html" class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors shrink-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">رزرو</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] h-48 sm:h-auto overflow-hidden bg-surface-tint">
+              <img src="./images/facial-skincare.webp" alt="فیشیال تخصصی و پاکسازی" decoding="async" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface text-on-primary-soft font-label text-label-sm shadow-sm">پاکسازی پوست</span>
+              <span class="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-on-surface font-label text-label-sm shadow-sm tabular-nums">
+                <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">schedule</span>
+                <span>۷۵ دقیقه</span>
+              </span>
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">فیشیال تخصصی و پاکسازی</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary mt-0.5">کلینیک زیبایی رز سفید</p>
+              </div>
+              <div class="pt-2 border-t border-border-soft flex items-center justify-between gap-2">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">۱,۴۵۰,۰۰۰ تومان</span>
+                  <span class="inline-flex items-center gap-1 text-text-muted tabular-nums">
+                    <span class="material-symbols-outlined text-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">۴.۸</span>
+                  </span>
+                </div>
+                <a href="./salon.html" class="px-4 py-1.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors shrink-0">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">رزرو</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Real Client Reviews Strip -->
+      <section class="max-w-7xl w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">تجربه واقعی مراجعین تایمام</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">نظرات ثبت‌شده پس از مراجعه حضوری و دریافت خدمت</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <!-- Review 1 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center font-title text-title-md">م</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">مریم رضایی</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">مراجع تأییدشده</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-0.5 text-primary">
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+                «اولین بار بود بدون تماس تلفنی و معطلی وقت بالیاژ گرفتم. سر ساعت پذیرش شدم و دقیقاً همون رنگی که تو نمونه‌کارهای پروفایل سالن دیده بودم درومد.»
+              </p>
+            </div>
+            <a href="./salon.html" class="self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-soft text-on-primary-soft hover:bg-primary-tint transition-colors">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">سالن زیبایی سمیه بانو</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            </a>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center font-title text-title-md">س</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">سارا محمدی</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">مراجع تأییدشده</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-0.5 text-primary">
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+                «شفافیت قیمت‌ها و اینکه قبل از رزرو میشه نظرات واقعی مشتری‌های قبلی رو خوند خیلی خیال آدم رو راحت می‌کنه. یادآور پیامکی تایمام هم عالیه.»
+              </p>
+            </div>
+            <a href="./salon.html" class="self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-soft text-on-primary-soft hover:bg-primary-tint transition-colors">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">استودیو ناخن و مژه ماهور</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            </a>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center font-title text-title-md">ن</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">نگار فرهادی</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">مراجع تأییدشده</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-0.5 text-primary">
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+                «برای میکاپ نامزدی از طریق تایمام سالن پرنسا رو پیدا کردم. هم مشاوره قبل از رزرو خیلی سریع جواب دادن و هم کارشون بی‌نقص بود.»
+              </p>
+            </div>
+            <a href="./salon.html" class="self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-soft text-on-primary-soft hover:bg-primary-tint transition-colors">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">سالن عروس و میکاپ پرنسا</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. FLAGSHIP B2B PRODUCT SHOWCASE -->
+      <section id="for-salons" class="relative overflow-hidden bg-burgundy text-on-burgundy py-section">
+        <div class="max-w-7xl mx-auto px-gutter-xl relative z-10 flex flex-col gap-gutter-xl">
+          <!-- Centered Header -->
+          <div class="flex flex-col items-center text-center gap-gutter-sm max-w-3xl mx-auto">
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-burgundy-surface border border-burgundy-soft/30 text-on-burgundy-surface">
+              <span class="material-symbols-outlined text-burgundy-soft text-body-md" aria-hidden="true">workspace_premium</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">ویژه صاحبان سالن‌های زیبایی و کلینیک‌ها — همه چیز در یک پنل</span>
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-burgundy text-balance">
+              سالنت رو هوشمند مدیریت کن؛ از دایرکت اینستاگرام تا حسابداری
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-burgundy-soft text-pretty">
+              نوبت‌دهی آنلاین ۲۴ ساعته، دستیار هوشمند پاسخگویی به دایرکت، مدیریت بیعانه و گزارش‌گیری لحظه‌ای در یک پنل یکپارچه.
+            </p>
+          </div>
+
+          <!-- Top 2 Large Bento Feature Cards Side-by-Side (with Subtle Radial Magenta Glow) -->
+          <div class="relative">
+            <div aria-hidden="true" class="absolute -inset-6 bg-primary/25 blur-3xl rounded-full pointer-events-none"></div>
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+              <!-- Card A (Right): AI Instagram DM Assistant -->
+              <div class="bg-burgundy-surface border border-burgundy-soft/30 rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-11 h-11 rounded-lg bg-surface text-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+                    </span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-burgundy-surface">دستیار هوشمند دایرکت اینستاگرام (۲۴ ساعته)</h3>
+                  </div>
+                  <ul class="flex flex-col gap-2.5 mt-1">
+                    <li class="flex items-start gap-2 text-burgundy-soft">
+                      <span class="material-symbols-outlined text-burgundy-soft text-body-lg shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md">پاسخگویی ۲۴ ساعته به قیمت، مدت زمان و اسلات‌های خالی</span>
+                    </li>
+                    <li class="flex items-start gap-2 text-burgundy-soft">
+                      <span class="material-symbols-outlined text-burgundy-soft text-body-lg shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md">تکمیل رزرو داخل دایرکت با احراز هویت پیامکی و راهنمایی بیعانه</span>
+                    </li>
+                    <li class="flex items-start gap-2 text-burgundy-soft">
+                      <span class="material-symbols-outlined text-burgundy-soft text-body-lg shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md">ورود دستی با کلمه «ادمین» و بازگشت خودکار بعد از ۱۲ ساعت</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Clean Mini Chat UI Mockup -->
+                <div class="bg-surface text-on-surface rounded-lg p-gutter-md border border-border-soft flex flex-col gap-2.5 shadow-sm">
+                  <div class="flex items-center justify-between pb-2 border-b border-border-soft">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">دایرکت اینستاگرام • آنلاین</span>
+                    <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">پاسخ خودکار</span>
+                  </div>
+                  <div class="self-start max-w-[85%] rounded-lg bg-surface-tint text-on-surface px-3.5 py-2">
+                    <p data-design-text-token="body-md" class="font-body text-body-md">برای فردا وقت بالیاژ دارید؟</p>
+                  </div>
+                  <div class="self-end w-full rounded-lg bg-primary-soft text-on-primary-soft px-3.5 py-2.5 flex flex-col gap-2 border border-primary-tint">
+                    <p data-design-text-token="body-md" class="font-body text-body-md">سلام! بله، فردا ساعت ۱۱:۰۰ و ۱۶:۳۰ با خانم پورمند وقت آزاد داریم.</p>
+                    <div class="flex items-center justify-between gap-2">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-soft tabular-nums">ساعت ۱۱:۰۰ • فردا</span>
+                      <span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">تأیید نوبت</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card B (Left): AI Management Analyst Chatbot -->
+              <div class="bg-burgundy-surface border border-burgundy-soft/30 rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-11 h-11 rounded-lg bg-surface text-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+                    </span>
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-burgundy-surface">دستیار هوشمند مدیریتی (گزارش‌گیری به زبان فارسی)</h3>
+                  </div>
+                  <ul class="flex flex-col gap-2.5 mt-1">
+                    <li class="flex items-start gap-2 text-burgundy-soft">
+                      <span class="material-symbols-outlined text-burgundy-soft text-body-lg shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md">پاسخ دقیق بر اساس دیتابیس واقعی سالن (نه حدس هوش مصنوعی)</span>
+                    </li>
+                    <li class="flex items-start gap-2 text-burgundy-soft">
+                      <span class="material-symbols-outlined text-burgundy-soft text-body-lg shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md">گزارش لحظه‌ای درآمد، تعداد مشتریان و نوبت‌های در انتظار</span>
+                    </li>
+                    <li class="flex items-start gap-2 text-burgundy-soft">
+                      <span class="material-symbols-outlined text-burgundy-soft text-body-lg shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="body-md" class="font-body text-body-md">بدون نیاز به اکسل و نرم‌افزارهای حسابداری پیچیده</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Clean Mini Dashboard Chat Mockup -->
+                <div class="bg-surface text-on-surface rounded-lg p-gutter-md border border-border-soft flex flex-col gap-2.5 shadow-sm">
+                  <div class="flex items-center justify-between pb-2 border-b border-border-soft">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">دستیار تحلیلگر مدیر سالن</span>
+                    <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">گزارش زنده</span>
+                  </div>
+                  <div class="self-start max-w-[85%] rounded-lg bg-surface-tint text-on-surface px-3.5 py-2">
+                    <p data-design-text-token="body-md" class="font-body text-body-md">درآمد این ماه و نوبت‌های در انتظار چقدره؟</p>
+                  </div>
+                  <div class="self-end w-full rounded-lg bg-primary-soft/60 text-on-primary-soft p-2.5 grid grid-cols-2 gap-2.5 border border-primary-tint">
+                    <div class="bg-surface rounded-md px-3 py-2 border border-primary-tint flex flex-col gap-0.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">درآمد این ماه</span>
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">۴۸,۵۰۰,۰۰۰ تومان</span>
+                    </div>
+                    <div class="bg-surface rounded-md px-3 py-2 border border-primary-tint flex flex-col gap-0.5">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">در انتظار تأیید</span>
+                      <span data-design-text-token="title-md" class="font-title text-title-md text-burgundy tabular-nums">۶ نوبت</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle 6-Card Feature Bento Grid (3x2) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <div class="bg-burgundy-surface border border-burgundy-soft/20 rounded-xl p-gutter-lg flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-lg bg-surface text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy-surface">مدیریت نوبت و تقویم هوشمند</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft">محاسبه خودکار اسلات‌های خالی هم‌زمان برای وب‌سایت و اینستاگرام.</p>
+              </div>
+            </div>
+
+            <div class="bg-burgundy-surface border border-burgundy-soft/20 rounded-xl p-gutter-lg flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-lg bg-surface text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy-surface">بیعانه و پرداخت مطمئن</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft">تنظیم بیعانه درصدی یا ثابت، آپلود رسید بانکی توسط مشتری و تأیید آنی در پنل.</p>
+              </div>
+            </div>
+
+            <div class="bg-burgundy-surface border border-burgundy-soft/20 rounded-xl p-gutter-lg flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-lg bg-surface text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy-surface">کاتالوگ خدمات و پرسنل</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft">تخصیص هر پرسنل به خدمات مشخص با قیمت، مدت زمان و نمایش امتیاز.</p>
+              </div>
+            </div>
+
+            <div class="bg-burgundy-surface border border-burgundy-soft/20 rounded-xl p-gutter-lg flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-lg bg-surface text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy-surface">مدیریت مشتریان (CRM)</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft">فهرست کامل مشتریان با سابقه مراجعه، نوبت‌های تأییدشده، لغو و عدم حضور.</p>
+              </div>
+            </div>
+
+            <div class="bg-burgundy-surface border border-burgundy-soft/20 rounded-xl p-gutter-lg flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-lg bg-surface text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy-surface">اعلان‌ها و یادآوری خودکار</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft">اطلاع‌رسانی خودکار پیامکی و ایمیلی با زمان‌بندی قابل شخصی‌سازی.</p>
+              </div>
+            </div>
+
+            <div class="bg-burgundy-surface border border-burgundy-soft/20 rounded-xl p-gutter-lg flex items-start gap-gutter-md">
+              <span class="w-10 h-10 rounded-lg bg-surface text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+              </span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy-surface">پروفایل اختصاصی و نظرات</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft">صفحه سئوشده سالن در تایمام با مدیریت و پاسخ‌گویی به نظرات تأییدشده.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom B2B CTA Bar -->
+          <div class="pt-gutter-md flex flex-col items-center gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+              <a href="./salon.html" class="px-gutter-xl py-3 rounded-full bg-surface text-burgundy hover:bg-primary-soft transition-colors shadow-sm">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">شروع رایگان (۲ ماه اول)</span>
+              </a>
+              <a href="#for-salons" class="px-gutter-xl py-3 rounded-full border border-burgundy-soft/60 text-on-burgundy hover:bg-burgundy-surface transition-colors">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">مشاهده دمو و امکانات کامل</span>
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-lg text-burgundy-soft">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">بدون کارمزد اولیه</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">راه‌اندازی در ۵ دقیقه</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">forum</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">صندوق پیام یکپارچه</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. How It Works -->
+      <section class="max-w-7xl w-full mx-auto px-gutter-xl py-section flex flex-col gap-gutter-lg">
+        <div class="flex flex-col items-center text-center gap-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">تایمام چطور کار می‌کنه؟</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">از جستجوی سالن تا ثبت نهایی نوبت، تنها در ۳ گام ساده</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="bg-surface rounded-xl border border-border-soft shadow-sm p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+            <span class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-title text-title-lg tabular-nums">۱</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">جستجو و مقایسه</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+              بر اساس شهر، محله، نوع خدمت و امتیاز مراجعین قبلی بهترین سالن‌های اطراف خودت رو مقایسه کن.
+            </p>
+          </div>
+
+          <div class="bg-surface rounded-xl border border-border-soft shadow-sm p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+            <span class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-title text-title-lg tabular-nums">۲</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">انتخاب زمان آزاد</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+              متخصص مورد نظرت رو انتخاب کن و از روی تقویم زنده سالن، روز و ساعت دلخواهت رو بردار.
+            </p>
+          </div>
+
+          <div class="bg-surface rounded-xl border border-border-soft shadow-sm p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+            <span class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-title text-title-lg tabular-nums">۳</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">تأیید و یادآوری پیامکی</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+              نوبتت بلافاصله ثبت میشه و پیش از زمان مراجعه، پیامک یادآوری و آدرس دقیق برات ارسال میشه.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Beauty Magazine Strip -->
+      <section id="magazine" class="max-w-7xl w-full mx-auto px-gutter-xl pb-section flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">مجله زیبایی و راهنمای انتخاب سالن</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">جدیدترین مقالات مراقبت از مو، پوست و معرفی ترندهای زیبایی</p>
+          </div>
+          <a href="#magazine" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover transition-colors shrink-0">
+            <span data-design-text-token="label-md">مشاهده تمامی مقالات</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- Article 1 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-surface-tint">
+              <img src="./images/hair-keratin.webp" alt="راهنمای انتخاب سالن زیبایی مناسب" decoding="async" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-2">
+                <span class="self-start px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">راهنمای انتخاب</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface line-clamp-2">۷ نکته طلایی پیش از رزرو نوبت بالیاژ و دکلره مو</h3>
+              </div>
+              <div class="pt-2 border-t border-border-soft flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۱۲ آذر • ۵ دقیقه</span>
+                <a href="./salon.html#services-booking" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover">
+                  <span data-design-text-token="label-md">مطالعه</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-surface-tint">
+              <img src="./images/nail-art.webp" alt="ترندهای طراحی ناخن" decoding="async" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-2">
+                <span class="self-start px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">ناخن</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface line-clamp-2">تفاوت کاشت ژل، لمینت و ژلیش؛ کدام برای ناخن شما مناسب‌تر است؟</h3>
+              </div>
+              <div class="pt-2 border-t border-border-soft flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۹ آذر • ۴ دقیقه</span>
+                <a href="./salon.html#services-booking" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover">
+                  <span data-design-text-token="label-md">مطالعه</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-surface-tint">
+              <img src="./images/facial-skincare.webp" alt="مراقبت از پوست" decoding="async" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-2">
+                <span class="self-start px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">پوست و فیشیال</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface line-clamp-2">روتین پاکسازی پوست در فصل سرد و بهترین زمان فیشیال تخصصی</h3>
+              </div>
+              <div class="pt-2 border-t border-border-soft flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۵ آذر • ۶ دقیقه</span>
+                <a href="./salon.html#services-booking" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover">
+                  <span data-design-text-token="label-md">مطالعه</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 4 -->
+          <article class="bg-surface rounded-xl border border-border-soft shadow-sm overflow-hidden flex flex-col">
+            <div class="aspect-[16/10] bg-surface-tint">
+              <img src="./images/laser-clinic.webp" alt="لیزر موهای زائد" decoding="async" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md flex-1 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-2">
+                <span class="self-start px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">کلینیک و لیزر</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface line-clamp-2">راهنمای کامل انتخاب دستگاه لیزر و مراقبت‌های قبل و بعد از جلسه</h3>
+              </div>
+              <div class="pt-2 border-t border-border-soft flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">۲ آذر • ۵ دقیقه</span>
+                <a href="./salon.html#services-booking" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-primary-hover">
+                  <span data-design-text-token="label-md">مطالعه</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 9. Bottom Pre-Footer CTA -->
+      <section class="max-w-7xl w-full mx-auto px-gutter-xl pb-section">
+        <div class="bg-primary-soft/60 border border-border-soft rounded-xl py-12 px-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="17" class="fill-surface stroke-primary-tint" stroke-width="1.5"></circle>
+            <path d="M18 8C19.8 11.2 21.5 13 18 17C14.5 13 16.2 11.2 18 8Z" class="fill-primary"></path>
+            <path d="M18 28C16.2 24.8 14.5 23 18 19C21.5 23 19.8 24.8 18 28Z" class="fill-primary"></path>
+            <path d="M8 18C11.2 16.2 13 14.5 17 18C13 21.5 11.2 19.8 8 18Z" class="fill-rose-mid"></path>
+            <path d="M28 18C24.8 19.8 23 21.5 19 18C23 14.5 24.8 16.2 28 18Z" class="fill-rose-mid"></path>
+            <circle cx="18" cy="18" r="2.2" class="fill-burgundy"></circle>
+          </svg>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">آماده رزرو نوبت هستی؟</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary max-w-prose">
+            بین بیش از ۲۲۰ سالن تأییدشده جستجو کن، نظرات واقعی مراجعین رو بخون و در چند ثانیه نوبتت رو ثبت کن.
+          </p>
+          <a href="./salon.html" class="inline-flex items-center gap-2 px-gutter-xl py-3 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">شروع جستجوی سالن‌ها</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Upgraded Timeam Deep Burgundy Footer -->
+    <footer class="relative overflow-hidden bg-burgundy text-on-burgundy pb-10">
+      <svg class="absolute right-0 bottom-0 w-96 h-96 text-on-burgundy opacity-5 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+        <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+        <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+        <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+      </svg>
+
+      <!-- Top SEO Local Links Strip -->
+      <div class="relative z-10 bg-burgundy-surface/55 border-b border-burgundy-soft/15 py-3.5">
+        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-wrap items-center gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-burgundy-soft ml-1 shrink-0">جستجوهای پرطرفدار:</span>
+          <a href="./salon.html" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">سالن زیبایی جهانشهر کرج</a>
+          <a href="./salon.html" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">سالن زیبایی مهرشهر</a>
+          <a href="./salon.html?cat=nails#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">کاشت ناخن گوهردشت</a>
+          <a href="./salon.html?cat=hair#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">رنگ و لایت عظیمیه</a>
+          <a href="./salon.html?cat=makeup#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">میکاپ عروس سعادت‌آباد</a>
+          <a href="./salon.html" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">سالن زیبایی جردن</a>
+          <a href="./salon.html?cat=hair#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">کراتینه مو کرج</a>
+          <a href="./salon.html?cat=lashes#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">لیفت و لمینت مژه</a>
+          <a href="./salon.html?cat=skincare#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">فیشیال تخصصی پوست</a>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-gutter-xl pt-12 relative z-10 flex flex-col gap-12">
+        <!-- Top Brand + B2B Promo Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pb-10 border-b border-burgundy-soft/20">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="17" class="fill-burgundy-surface stroke-burgundy-soft/30" stroke-width="1.5"></circle>
+                <path d="M18 8C19.8 11.2 21.5 13 18 17C14.5 13 16.2 11.2 18 8Z" class="fill-surface"></path>
+                <path d="M18 28C16.2 24.8 14.5 23 18 19C21.5 23 19.8 24.8 18 28Z" class="fill-surface"></path>
+                <path d="M8 18C11.2 16.2 13 14.5 17 18C13 21.5 11.2 19.8 8 18Z" class="fill-burgundy-soft"></path>
+                <path d="M28 18C24.8 19.8 23 21.5 19 18C23 14.5 24.8 16.2 28 18Z" class="fill-burgundy-soft"></path>
+                <circle cx="18" cy="18" r="2.2" class="fill-primary"></circle>
+              </svg>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-burgundy">تایمام (Timeam)</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft max-w-prose text-pretty">
+              پلتفرم هوشمند رزرو آنلاین خدمات زیبایی و مدیریت یکپارچه سالن‌ها؛ پلی مطمئن میان مراجعان و برترین متخصصان زیبایی.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-on-burgundy-surface border border-burgundy-soft/20">
+                <span data-design-text-token="label-md" class="font-label text-label-md">تهران</span>
+              </span>
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-on-burgundy-surface border border-burgundy-soft/20">
+                <span data-design-text-token="label-md" class="font-label text-label-md">کرج</span>
+              </span>
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-burgundy-soft border border-burgundy-soft/20 inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">support_agent</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">پشتیبانی شنبه تا پنج‌شنبه ۹ تا ۱۸</span>
+              </span>
+            </div>
+            <!-- Crisp Social Icons -->
+            <div class="flex items-center gap-2.5 pt-1">
+              <a href="#for-salons" aria-label="اینستاگرام تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="#for-salons" aria-label="تلگرام تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13"></path>
+                  <path d="M22 2L15 22l-4-9-9-4 20-7z"></path>
+                </svg>
+              </a>
+              <a href="./salon.html#direct-contact" aria-label="واتساپ تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-burgundy-surface/90 border border-burgundy-soft/25 rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy-surface">
+                  سالنت رو هوشمند کن؛ ۲ ماه اول رایگان.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft text-pretty">
+                  نوبت‌دهی آنلاین، ربات هوش مصنوعی اینستاگرام، مدیریت بیعانه و گزارش‌گیری هوشمند — همه در یک پنل.
+                </p>
+              </div>
+              <a href="./index.html#for-salons" class="self-start px-gutter-lg py-2.5 rounded-full bg-surface text-burgundy hover:bg-primary-soft transition-colors shrink-0 shadow-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">امکانات و پلن‌ها</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle 5-Column Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-xl items-start">
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">خدمات</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./salon.html?cat=hair#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">خدمات مو</span></a></li>
+              <li><a href="./salon.html?cat=nails#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">خدمات ناخن</span></a></li>
+              <li><a href="./salon.html?cat=lashes#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مژه و ابرو</span></a></li>
+              <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">میکاپ و عروس</span></a></li>
+              <li><a href="./salon.html?cat=skincare#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">پاکسازی پوست</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">تایمام</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./salon.html#portfolio-gallery" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">اکسپلور نمونه‌کارها</span></a></li>
+              <li><a href="./index.html#magazine" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مجله زیبایی</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">درباره ما</span></a></li>
+              <li><a href="./salon.html#direct-contact" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">تماس با ما</span></a></li>
+              <li><a href="./index.html#for-salons" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">سوالات متداول</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">سالن‌ها</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./index.html#for-salons" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">امکانات پنل</span></a></li>
+              <li><a href="./index.html#for-salons" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">ربات هوش مصنوعی اینستاگرام</span></a></li>
+              <li><a href="./index.html#for-salons" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">پلن‌ها و قیمت</span></a></li>
+              <li><a href="./index.html#for-salons" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">ورود به پنل کسب‌وکار</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">حساب و قوانین</h4>
+            <ul class="flex flex-col gap-2">
+              <li><button type="button" data-auth-trigger class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy text-right"><span data-design-text-token="body-md">ورود / ثبت‌نام</span></button></li>
+              <li><a href="./salon.html#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">نوبت‌های من</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">قوانین و مقررات</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">حریم خصوصی</span></a></li>
+            </ul>
+          </div>
+
+          <!-- E-Namad Trust Seal Box -->
+          <div class="col-span-2 md:col-span-1 bg-surface rounded-lg p-gutter-md flex flex-col items-center justify-center text-center gap-2 text-on-surface">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">نماد اعتماد الکترونیکی</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">تأییدشده اینماد</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-burgundy-soft/20 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-burgundy-soft">
+            © ۱۴۰۵ تایمام — تمامی حقوق محفوظ است.
+          </p>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-burgundy-soft">
+            ساخته‌شده با <span class="text-rose-light" aria-hidden="true">♥</span> برای زیبایی شما
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="./mvp.js"></script>
+</body></html>

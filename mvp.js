@@ -1,0 +1,965 @@
+(function () {
+  'use strict';
+
+  // --- Shared Toast Notification ---
+  var toastContainer = null;
+  function ensureToastContainer() {
+    if (toastContainer) return toastContainer;
+    toastContainer = document.createElement('div');
+    toastContainer.id = 'mvp-toast-container';
+    toastContainer.setAttribute('aria-live', 'polite');
+    toastContainer.className = 'fixed bottom-6 left-6 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-3rem)] sm:w-auto';
+    document.body.appendChild(toastContainer);
+    return toastContainer;
+  }
+
+  function showToast(message, type) {
+    var container = ensureToastContainer();
+    var isError = type === 'error';
+    var toast = document.createElement('div');
+    toast.className = [
+      'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border transition-all duration-200 translate-y-2 opacity-0',
+      isError
+        ? 'bg-surface border-primary text-on-primary-soft'
+        : 'bg-burgundy text-on-burgundy border-burgundy-soft/30'
+    ].join(' ');
+
+    var icon = document.createElement('span');
+    icon.className = 'material-symbols-outlined text-title-md shrink-0 ' + (isError ? 'text-primary' : 'text-burgundy-soft');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = isError ? 'info' : 'check_circle';
+
+    var text = document.createElement('span');
+    text.className = 'font-label text-label-md leading-snug';
+    text.textContent = message;
+
+    toast.appendChild(icon);
+    toast.appendChild(text);
+    container.appendChild(toast);
+
+    requestAnimationFrame(function () {
+      toast.classList.remove('translate-y-2', 'opacity-0');
+    });
+
+    setTimeout(function () {
+      toast.classList.add('translate-y-2', 'opacity-0');
+      setTimeout(function () {
+        if (toast.parentNode) toast.parentNode.removeChild(toast);
+      }, 220);
+    }, 3400);
+  }
+
+  // --- Smooth Scroll with Sticky Offset (150px on salon.html, 96px on index.html) ---
+  function getScrollOffset() {
+    return document.querySelector('nav[aria-label="بخش‌های پروفایل سالن"]') ? 150 : 96;
+  }
+
+  function smoothScrollToTarget(el) {
+    if (!el) return;
+    var rect = el.getBoundingClientRect();
+    var targetY = window.pageYOffset + rect.top - getScrollOffset();
+    window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+  }
+
+  function initSmoothAnchors() {
+    var links = document.querySelectorAll('a[href*="#"]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function (e) {
+        var href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        var hashIndex = href.indexOf('#');
+        if (hashIndex === -1) return;
+        var pathPart = href.slice(0, hashIndex);
+        var hashId = href.slice(hashIndex + 1);
+        if (!hashId || pathPart.indexOf('?') !== -1) return;
+
+        var currentFile = window.location.pathname.split('/').pop() || 'index.html';
+        var isSamePage = !pathPart || pathPart === ('./' + currentFile) || pathPart === currentFile ||
+          (currentFile === '' && (pathPart === './index.html' || pathPart === 'index.html'));
+        if (!isSamePage) return;
+
+        var target = document.getElementById(hashId);
+        if (target) {
+          e.preventDefault();
+          smoothScrollToTarget(target);
+          if (hashId === 'hero-search') {
+            var qInput = target.querySelector('input[name="q"]');
+            if (qInput) setTimeout(function () { qInput.focus(); }, 300);
+          }
+        }
+      });
+    }
+  }
+
+  // --- Sticky Section Tabs Active Highlight on Scroll (salon.html) ---
+  function initStickySectionTabs() {
+    var tabNav = document.querySelector('nav[aria-label="بخش‌های پروفایل سالن"]');
+    if (!tabNav) return;
+
+    var tabLinks = Array.prototype.slice.call(tabNav.querySelectorAll('a[href^="#"]'));
+    var sections = tabLinks.map(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      return { link: link, el: document.getElementById(id) };
+    }).filter(function (item) {
+      return Boolean(item.el);
+    });
+
+    var activeClasses = ['bg-primary', 'text-on-primary', 'shadow-sm'];
+    var inactiveClasses = ['text-on-surface', 'hover:bg-primary-soft', 'transition-colors'];
+
+    function setActiveTab(activeLink) {
+      for (var i = 0; i < tabLinks.length; i++) {
+        var link = tabLinks[i];
+        var isTarget = link === activeLink;
+        activeClasses.forEach(function (cls) { link.classList.toggle(cls, isTarget); });
+        inactiveClasses.forEach(function (cls) { link.classList.toggle(cls, !isTarget); });
+      }
+    }
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var current = sections[0];
+        var threshold = 185;
+        for (var i = 0; i < sections.length; i++) {
+          var rect = sections[i].el.getBoundingClientRect();
+          if (rect.top <= threshold) {
+            current = sections[i];
+          }
+        }
+        if (current) setActiveTab(current.link);
+      });
+    }
+
+    tabLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        setActiveTab(link);
+      });
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // --- Expandable Service Accordions + Category Filter + Live Search (salon.html) ---
+  function initServicesSection() {
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.accordion-group'));
+    if (!groups.length) return;
+
+    function setGroupExpanded(group, expand) {
+      var toggle = group.querySelector('.accordion-toggle');
+      var panel = group.querySelector('.accordion-panel');
+      var arrow = toggle ? toggle.querySelector('.accordion-arrow') : null;
+      if (!toggle || !panel) return;
+
+      toggle.setAttribute('aria-expanded', expand ? 'true' : 'false');
+      if (expand) {
+        toggle.classList.remove('bg-surface');
+        toggle.classList.add('bg-blush-surface');
+        panel.style.gridTemplateRows = '1fr';
+        panel.style.opacity = '1';
+        panel.setAttribute('aria-hidden', 'false');
+        if (arrow) arrow.textContent = 'keyboard_arrow_up';
+      } else {
+        toggle.classList.remove('bg-blush-surface');
+        toggle.classList.add('bg-surface');
+        panel.style.gridTemplateRows = '0fr';
+        panel.style.opacity = '0';
+        panel.setAttribute('aria-hidden', 'true');
+        if (arrow) arrow.textContent = 'keyboard_arrow_down';
+      }
+    }
+
+    groups.forEach(function (group) {
+      var toggle = group.querySelector('.accordion-toggle');
+      var panel = group.querySelector('.accordion-panel');
+      if (!toggle || !panel) return;
+      var initiallyOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setGroupExpanded(group, initiallyOpen);
+
+      toggle.addEventListener('click', function () {
+        var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        setGroupExpanded(group, !isOpen);
+      });
+    });
+
+    var activeCategory = 'all';
+    var searchQuery = '';
+    var pills = Array.prototype.slice.call(document.querySelectorAll('.category-pill'));
+    var searchInput = document.getElementById('service-search');
+    var emptyState = document.getElementById('services-empty-state');
+
+    function updatePillStyles(selectedBtn) {
+      pills.forEach(function (btn) {
+        var isActive = btn === selectedBtn;
+        btn.classList.toggle('bg-primary', isActive);
+        btn.classList.toggle('text-on-primary', isActive);
+        btn.classList.toggle('shadow-sm', isActive);
+        btn.classList.toggle('bg-blush-surface', !isActive);
+        btn.classList.toggle('text-text-secondary', !isActive);
+        btn.classList.toggle('border', !isActive);
+        btn.classList.toggle('border-border-soft', !isActive);
+      });
+    }
+
+    function applyServiceFilters() {
+      var q = searchQuery.trim();
+      var totalVisibleRows = 0;
+
+      groups.forEach(function (group) {
+        var cat = group.getAttribute('data-category') || '';
+        var catMatches = activeCategory === 'all' || cat === activeCategory;
+        var rows = Array.prototype.slice.call(group.querySelectorAll('.service-row'));
+        var groupVisibleRows = 0;
+
+        rows.forEach(function (row) {
+          var titleEl = row.querySelector('h3');
+          var titleText = titleEl ? titleEl.textContent : '';
+          var fullText = row.textContent || '';
+          var searchMatches = !q || titleText.indexOf(q) !== -1 || fullText.indexOf(q) !== -1;
+
+          if (catMatches && searchMatches) {
+            row.classList.remove('hidden');
+            groupVisibleRows++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+
+        if (catMatches && groupVisibleRows > 0) {
+          group.classList.remove('hidden');
+          if (q || activeCategory !== 'all') {
+            setGroupExpanded(group, true);
+          }
+        } else {
+          group.classList.add('hidden');
+        }
+
+        totalVisibleRows += (catMatches ? groupVisibleRows : 0);
+      });
+
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', totalVisibleRows > 0);
+      }
+    }
+
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        activeCategory = pill.getAttribute('data-filter') || 'all';
+        updatePillStyles(pill);
+        applyServiceFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        searchQuery = this.value;
+        applyServiceFilters();
+      });
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var initialCat = (params.get('cat') || '').trim();
+        if (initialCat) {
+          var targetPill = pills.filter(function (p) {
+            return p.getAttribute('data-filter') === initialCat;
+          })[0];
+          if (targetPill) {
+            activeCategory = initialCat;
+            updatePillStyles(targetPill);
+            applyServiceFilters();
+          }
+        }
+        var initialQ = (params.get('q') || '').trim();
+        if (initialQ) {
+          searchInput.value = initialQ;
+          searchQuery = initialQ;
+          applyServiceFilters();
+        }
+      } catch (err) {}
+    }
+  }
+
+  // --- Reveal Phone Numbers ---
+  function initRevealPhones() {
+    var buttons = document.querySelectorAll('.reveal-phone');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        var fullPhone = this.getAttribute('data-phone');
+        var label = this.parentElement ? this.parentElement.querySelector('.phone-label') : null;
+        if (label && fullPhone) {
+          label.textContent = fullPhone;
+          this.classList.add('hidden');
+          showToast('شماره تماس سالن نمایش داده شد.');
+        }
+      });
+    }
+  }
+
+  // --- Modal Helpers ---
+  function createModalShell(id, maxWidthClass) {
+    var existing = document.getElementById(id);
+    if (existing) existing.remove();
+
+    var backdrop = document.createElement('div');
+    backdrop.id = id;
+    backdrop.className = 'fixed inset-0 z-50 bg-burgundy/45 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 transition-opacity duration-200';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+
+    var panel = document.createElement('div');
+    panel.className = 'bg-surface border border-border-soft rounded-xl shadow-2xl w-full ' + (maxWidthClass || 'max-w-lg') + ' overflow-hidden transform scale-95 transition-transform duration-200';
+    backdrop.appendChild(panel);
+
+    function close() {
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('scale-95');
+      setTimeout(function () {
+        if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+      }, 180);
+      document.removeEventListener('keydown', onKeyDown);
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape') close();
+    }
+
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) close();
+    });
+    document.addEventListener('keydown', onKeyDown);
+    document.body.appendChild(backdrop);
+
+    requestAnimationFrame(function () {
+      backdrop.classList.remove('opacity-0');
+      panel.classList.remove('scale-95');
+    });
+
+    return { backdrop: backdrop, panel: panel, close: close };
+  }
+
+  // --- Booking Confirmation Modal ---
+  function openBookingModal(serviceInfo) {
+    var modal = createModalShell('mvp-booking-modal', 'max-w-lg');
+    var slots = ['۱۰:۳۰', '۱۱:۳۰', '۱۳:۰۰', '۱۵:۳۰', '۱۷:۰۰', '۱۸:۳۰'];
+    var days = ['امروز (دوشنبه)', 'فردا (سه‌شنبه)', 'پس‌فردا (چهارشنبه)'];
+    var selectedDay = days[1];
+    var selectedSlot = slots[1];
+
+    modal.panel.innerHTML = [
+      '<div class="bg-blush-surface border-b border-border-soft px-6 py-4 flex items-center justify-between gap-3">',
+      '  <div class="flex items-center gap-2.5">',
+      '    <span class="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0">',
+      '      <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>',
+      '    </span>',
+      '    <div>',
+      '      <h3 class="font-title text-title-md text-on-surface">رزرو آنلاین نوبت</h3>',
+      '      <p class="font-label text-label-sm text-text-muted">سالن زیبایی سمیه بانو</p>',
+      '    </div>',
+      '  </div>',
+      '  <button type="button" data-close-modal aria-label="بستن" class="w-9 h-9 rounded-full border border-border-subtle text-text-secondary hover:border-primary hover:text-primary flex items-center justify-center transition-colors">',
+      '    <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>',
+      '  </button>',
+      '</div>',
+      '<form id="mvp-booking-form" class="p-6 flex flex-col gap-5">',
+      '  <div class="bg-primary-soft/65 border border-primary-tint rounded-lg p-3.5 flex items-center justify-between gap-3">',
+      '    <div class="min-w-0">',
+      '      <div class="font-title text-title-md text-on-surface truncate" id="modal-service-name"></div>',
+      '      <div class="font-label text-label-sm text-text-secondary mt-0.5" id="modal-service-meta"></div>',
+      '    </div>',
+      '    <span class="font-title text-title-md text-primary tabular-nums shrink-0" id="modal-service-price"></span>',
+      '  </div>',
+      '  <div class="flex flex-col gap-2">',
+      '    <label class="font-label text-label-md text-on-surface">انتخاب روز مراجعه</label>',
+      '    <div class="grid grid-cols-3 gap-2" id="booking-day-picker"></div>',
+      '  </div>',
+      '  <div class="flex flex-col gap-2">',
+      '    <label class="font-label text-label-md text-on-surface">انتخاب ساعت آزاد</label>',
+      '    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="booking-slot-picker"></div>',
+      '  </div>',
+      '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">',
+      '    <div class="flex flex-col gap-1">',
+      '      <label for="booking-name" class="font-label text-label-sm text-text-secondary">نام و نام خانوادگی</label>',
+      '      <input id="booking-name" type="text" required placeholder="مثلاً: سارا احمدی" class="w-full rounded-md border border-border-subtle bg-blush-surface/50 px-3.5 py-2 text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-primary">',
+      '    </div>',
+      '    <div class="flex flex-col gap-1">',
+      '      <label for="booking-phone" class="font-label text-label-sm text-text-secondary">شماره موبایل</label>',
+      '      <input id="booking-phone" type="tel" dir="ltr" required placeholder="09123456789" class="w-full rounded-md border border-border-subtle bg-blush-surface/50 px-3.5 py-2 text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-primary text-left tabular-nums">',
+      '    </div>',
+      '  </div>',
+      '  <div class="flex items-center justify-end gap-2 pt-2 border-t border-border-soft">',
+      '    <button type="button" data-close-modal class="px-5 py-2.5 rounded-full border border-border-subtle text-text-secondary hover:border-primary hover:text-primary font-label text-label-md transition-colors">انصراف</button>',
+      '    <button type="submit" class="px-6 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md shadow-sm transition-colors">تأیید و ثبت نوبت</button>',
+      '  </div>',
+      '</form>'
+    ].join('');
+
+    modal.panel.querySelector('#modal-service-name').textContent = serviceInfo.name;
+    modal.panel.querySelector('#modal-service-meta').textContent = serviceInfo.meta;
+    modal.panel.querySelector('#modal-service-price').textContent = serviceInfo.price;
+
+    var closeBtns = modal.panel.querySelectorAll('[data-close-modal]');
+    for (var i = 0; i < closeBtns.length; i++) {
+      closeBtns[i].addEventListener('click', modal.close);
+    }
+
+    var dayPicker = modal.panel.querySelector('#booking-day-picker');
+    days.forEach(function (day) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = day;
+      btn.className = 'py-2 px-2 rounded-lg font-label text-label-sm border transition-colors text-center ' +
+        (day === selectedDay ? 'bg-primary text-on-primary border-primary shadow-sm' : 'bg-blush-surface text-on-surface border-border-soft hover:border-primary');
+      btn.addEventListener('click', function () {
+        selectedDay = day;
+        Array.prototype.forEach.call(dayPicker.children, function (c) {
+          c.className = 'py-2 px-2 rounded-lg font-label text-label-sm border transition-colors text-center ' +
+            (c === btn ? 'bg-primary text-on-primary border-primary shadow-sm' : 'bg-blush-surface text-on-surface border-border-soft hover:border-primary');
+        });
+      });
+      dayPicker.appendChild(btn);
+    });
+
+    var slotPicker = modal.panel.querySelector('#booking-slot-picker');
+    slots.forEach(function (slot) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = slot;
+      btn.className = 'py-2 px-2 rounded-lg font-label text-label-sm border tabular-nums transition-colors text-center ' +
+        (slot === selectedSlot ? 'bg-primary text-on-primary border-primary shadow-sm' : 'bg-blush-surface text-on-surface border-border-soft hover:border-primary');
+      btn.addEventListener('click', function () {
+        selectedSlot = slot;
+        Array.prototype.forEach.call(slotPicker.children, function (c) {
+          c.className = 'py-2 px-2 rounded-lg font-label text-label-sm border tabular-nums transition-colors text-center ' +
+            (c === btn ? 'bg-primary text-on-primary border-primary shadow-sm' : 'bg-blush-surface text-on-surface border-border-soft hover:border-primary');
+        });
+      });
+      slotPicker.appendChild(btn);
+    });
+
+    var form = modal.panel.querySelector('#mvp-booking-form');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nameVal = modal.panel.querySelector('#booking-name').value.trim();
+      var phoneVal = modal.panel.querySelector('#booking-phone').value.trim();
+      if (!nameVal || phoneVal.length < 10) {
+        showToast('لطفاً نام و شماره موبایل معتبر وارد کنید.', 'error');
+        return;
+      }
+
+      var trackingCode = 'TM-' + Math.floor(10000 + Math.random() * 89999);
+      modal.panel.innerHTML = [
+        '<div class="p-8 flex flex-col items-center text-center gap-4">',
+        '  <span class="w-16 h-16 rounded-full bg-primary-soft text-primary flex items-center justify-center">',
+        '    <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">check_circle</span>',
+        '  </span>',
+        '  <h3 class="font-headline text-title-lg text-on-surface">نوبت شما با موفقیت ثبت شد!</h3>',
+        '  <p class="font-body text-body-md text-text-secondary max-w-sm">پیامک تأیید و یادآوری پیش از زمان مراجعه به شماره <span class="font-label text-on-surface tabular-nums" dir="ltr"></span> ارسال خواهد شد.</p>',
+        '  <div class="w-full bg-blush-surface border border-border-soft rounded-xl p-4 flex flex-col gap-2 text-right">',
+        '    <div class="flex items-center justify-between text-body-md"><span class="text-text-muted">خدمت:</span><span class="font-title text-on-surface" id="confirm-service"></span></div>',
+        '    <div class="flex items-center justify-between text-body-md"><span class="text-text-muted">زمان مراجعه:</span><span class="font-label text-on-surface tabular-nums" id="confirm-time"></span></div>',
+        '    <div class="flex items-center justify-between text-body-md"><span class="text-text-muted">کد پیگیری:</span><span class="font-label text-primary tabular-nums" dir="ltr" id="confirm-code"></span></div>',
+        '  </div>',
+        '  <button type="button" data-close-modal class="mt-2 px-8 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md shadow-sm transition-colors">متوجه شدم</button>',
+        '</div>'
+      ].join('');
+
+      modal.panel.querySelector('[dir="ltr"]').textContent = phoneVal;
+      modal.panel.querySelector('#confirm-service').textContent = serviceInfo.name;
+      modal.panel.querySelector('#confirm-time').textContent = selectedDay + ' • ساعت ' + selectedSlot;
+      modal.panel.querySelector('#confirm-code').textContent = trackingCode;
+      modal.panel.querySelector('[data-close-modal]').addEventListener('click', modal.close);
+
+      showToast('نوبت شما در سالن زیبایی سمیه بانو ثبت شد.');
+    });
+  }
+
+  function initBookingButtons() {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      var text = (btn.textContent || '').trim();
+      if (text !== 'رزرو نوبت') return;
+
+      var row = btn.closest('.service-row');
+      var serviceName = 'خدمت زیبایی';
+      var servicePrice = 'توافقی';
+      var serviceMeta = 'سالن زیبایی سمیه بانو';
+
+      if (row) {
+        var h3 = row.querySelector('h3');
+        if (h3) serviceName = h3.textContent.trim();
+        var priceEl = btn.parentElement ? btn.parentElement.querySelector('span') : null;
+        if (priceEl) servicePrice = priceEl.textContent.trim();
+        var metaSpans = row.querySelectorAll('.flex.flex-wrap > span');
+        var parts = [];
+        for (var i = 0; i < Math.min(2, metaSpans.length); i++) {
+          parts.push(metaSpans[i].textContent.trim());
+        }
+        if (parts.length) serviceMeta = parts.join(' • ');
+      }
+
+      openBookingModal({
+        name: serviceName,
+        price: servicePrice,
+        meta: serviceMeta
+      });
+    });
+  }
+
+  // --- SVG QR Code Generator & Modal ---
+  function generateSalonQrSvg() {
+    var size = 21;
+    var cells = [];
+    for (var r = 0; r < size; r++) {
+      cells[r] = [];
+      for (var c = 0; c < size; c++) {
+        cells[r][c] = 0;
+      }
+    }
+
+    function drawFinder(sr, sc) {
+      for (var r = 0; r < 7; r++) {
+        for (var c = 0; c < 7; c++) {
+          var border = r === 0 || r === 6 || c === 0 || c === 6;
+          var center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          cells[sr + r][sc + c] = (border || center) ? 1 : 0;
+        }
+      }
+    }
+
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    // Deterministic pattern for data modules
+    var seed = 13807;
+    for (var r = 0; r < size; r++) {
+      for (var c = 0; c < size; c++) {
+        var inTopLeft = r < 8 && c < 8;
+        var inTopRight = r < 8 && c >= size - 8;
+        var inBottomLeft = r >= size - 8 && c < 8;
+        if (inTopLeft || inTopRight || inBottomLeft) continue;
+        if (r === 6 || c === 6) {
+          cells[r][c] = (r + c) % 2 === 0 ? 1 : 0;
+          continue;
+        }
+        seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+        cells[r][c] = (seed % 100) < 48 ? 1 : 0;
+      }
+    }
+
+    var rects = '';
+    for (var r = 0; r < size; r++) {
+      for (var c = 0; c < size; c++) {
+        if (cells[r][c]) {
+          var isFinder = (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+          var fill = isFinder ? '#C2185B' : '#58092E';
+          rects += '<rect x="' + (c + 1) + '" y="' + (r + 1) + '" width="0.88" height="0.88" rx="0.2" fill="' + fill + '"/>';
+        }
+      }
+    }
+
+    return '<svg viewBox="0 0 ' + (size + 2) + ' ' + (size + 2) + '" class="w-48 h-48 mx-auto" role="img" aria-label="QR کد پروفایل سالن زیبایی سمیه بانو">' +
+      '<rect width="' + (size + 2) + '" height="' + (size + 2) + '" rx="1.5" fill="#FFFFFF"/>' +
+      rects +
+      '</svg>';
+  }
+
+  function initQrModalButton() {
+    var buttons = document.querySelectorAll('button');
+    for (var i = 0; i < buttons.length; i++) {
+      if ((buttons[i].textContent || '').indexOf('دریافت QR کد سالن') !== -1) {
+        buttons[i].addEventListener('click', function () {
+          var modal = createModalShell('mvp-qr-modal', 'max-w-sm');
+          modal.panel.innerHTML = [
+            '<div class="bg-blush-surface border-b border-border-soft px-6 py-4 flex items-center justify-between">',
+            '  <h3 class="font-title text-title-md text-on-surface">QR کد اختصاصی سالن</h3>',
+            '  <button type="button" data-close-modal aria-label="بستن" class="w-9 h-9 rounded-full border border-border-subtle text-text-secondary hover:border-primary hover:text-primary flex items-center justify-center transition-colors">',
+            '    <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>',
+            '  </button>',
+            '</div>',
+            '<div class="p-6 flex flex-col items-center text-center gap-4">',
+            '  <div class="p-4 rounded-xl bg-surface border border-border-soft shadow-sm">' + generateSalonQrSvg() + '</div>',
+            '  <div class="flex flex-col gap-1">',
+            '    <span class="font-title text-title-md text-on-surface">سالن زیبایی سمیه بانو</span>',
+            '    <span class="font-label text-label-sm text-text-muted">اسکن کنید تا مستقیم وارد صفحه رزرو شوید</span>',
+            '  </div>',
+            '  <button type="button" id="copy-salon-link-btn" class="w-full py-2.5 px-4 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md flex items-center justify-center gap-1.5 transition-colors">',
+            '    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_copy</span>',
+            '    <span>کپی لینک پروفایل سالن</span>',
+            '  </button>',
+            '</div>'
+          ].join('');
+
+          modal.panel.querySelector('[data-close-modal]').addEventListener('click', modal.close);
+          modal.panel.querySelector('#copy-salon-link-btn').addEventListener('click', function () {
+            var url = window.location.href;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).catch(function () {});
+            }
+            showToast('لینک پروفایل سالن کپی شد.');
+            modal.close();
+          });
+        });
+      }
+    }
+  }
+
+  // --- Live Review Submission (#review-form) ---
+  function initReviewForm() {
+    var form = document.getElementById('review-form');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var inputs = form.querySelectorAll('input');
+      var textarea = form.querySelector('textarea');
+      var name = inputs[0] ? inputs[0].value.trim() : '';
+      var service = inputs[1] ? inputs[1].value.trim() : '';
+      var comment = textarea ? textarea.value.trim() : '';
+
+      if (!name || !comment) {
+        showToast('لطفاً نام و متن دیدگاه خود را وارد کنید.', 'error');
+        return;
+      }
+
+      var list = document.getElementById('reviews-list') || form.previousElementSibling;
+      if (list) {
+        var card = document.createElement('div');
+        card.className = 'rounded-lg border border-primary-tint bg-blush-surface/40 p-gutter-lg flex flex-col gap-gutter-sm';
+
+        var header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2';
+
+        var left = document.createElement('div');
+        left.className = 'flex items-center gap-gutter-sm';
+
+        var avatar = document.createElement('span');
+        avatar.className = 'w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-title text-title-md';
+        avatar.textContent = name.charAt(0);
+
+        var meta = document.createElement('div');
+        var nameRow = document.createElement('div');
+        nameRow.className = 'flex items-center gap-2';
+
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'font-title text-title-md text-on-surface';
+        nameSpan.textContent = name;
+
+        var badge = document.createElement('span');
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm';
+        badge.textContent = 'مراجع تأییدشده';
+
+        nameRow.appendChild(nameSpan);
+        nameRow.appendChild(badge);
+
+        var sub = document.createElement('span');
+        sub.className = 'font-label text-label-sm text-text-muted';
+        sub.textContent = 'خدمت دریافت‌شده: ' + (service || 'خدمات زیبایی') + ' • همین الان';
+
+        meta.appendChild(nameRow);
+        meta.appendChild(sub);
+        left.appendChild(avatar);
+        left.appendChild(meta);
+
+        var stars = document.createElement('div');
+        stars.className = 'flex items-center gap-0.5 text-primary';
+        for (var s = 0; s < 5; s++) {
+          var star = document.createElement('span');
+          star.className = 'material-symbols-outlined text-body-lg';
+          star.style.fontVariationSettings = "'FILL' 1";
+          star.setAttribute('aria-hidden', 'true');
+          star.textContent = 'star';
+          stars.appendChild(star);
+        }
+
+        header.appendChild(left);
+        header.appendChild(stars);
+
+        var p = document.createElement('p');
+        p.className = 'font-body text-body-md text-text-secondary text-pretty';
+        p.textContent = comment;
+
+        card.appendChild(header);
+        card.appendChild(p);
+        list.appendChild(card);
+      }
+
+      form.reset();
+      showToast('دیدگاه شما با موفقیت ثبت و نمایش داده شد.');
+    });
+  }
+
+  // --- Header Navigation: Mega Menu, City Selector, Mobile Drawer, Quick Auth ---
+  function initHeaderNavigation() {
+    // 1. Desktop Mega Menu (hover with intent delay + click toggle)
+    var megaTrigger = document.getElementById('mega-menu-trigger');
+    var megaPanel = document.getElementById('mega-menu-panel');
+    var megaArrow = document.getElementById('mega-menu-arrow');
+    var closeTimer = null;
+
+    function setMegaOpen(open) {
+      if (!megaTrigger || !megaPanel) return;
+      megaTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      megaTrigger.classList.toggle('bg-primary-soft', open);
+      megaTrigger.classList.toggle('text-primary', open);
+      if (megaArrow) megaArrow.classList.toggle('rotate-180', open);
+
+      if (open) {
+        megaPanel.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-1');
+        megaPanel.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      } else {
+        megaPanel.classList.add('opacity-0', 'pointer-events-none', '-translate-y-1');
+        megaPanel.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      }
+    }
+
+    function openMega() {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      setMegaOpen(true);
+    }
+
+    function scheduleCloseMega() {
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () {
+        setMegaOpen(false);
+      }, 150);
+    }
+
+    if (megaTrigger && megaPanel) {
+      megaTrigger.addEventListener('mouseenter', openMega);
+      megaTrigger.addEventListener('mouseleave', scheduleCloseMega);
+      megaPanel.addEventListener('mouseenter', openMega);
+      megaPanel.addEventListener('mouseleave', scheduleCloseMega);
+
+      megaTrigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = megaTrigger.getAttribute('aria-expanded') === 'true';
+        setMegaOpen(!isOpen);
+      });
+
+      var megaLinks = megaPanel.querySelectorAll('a');
+      for (var i = 0; i < megaLinks.length; i++) {
+        megaLinks[i].addEventListener('click', function () {
+          setMegaOpen(false);
+        });
+      }
+    }
+
+    // 2. Interactive City Selector Pill (کرج / تهران)
+    var cityWrap = document.getElementById('city-selector-wrap');
+    var cityBtn = document.getElementById('city-selector-btn');
+    var cityMenu = document.getElementById('city-selector-menu');
+    var cityLabel = document.getElementById('city-selector-label');
+    var cityArrow = document.getElementById('city-selector-arrow');
+    var cityOptions = document.querySelectorAll('[data-city-option]');
+
+    function applyCity(cityName, notify) {
+      if (cityLabel) cityLabel.textContent = cityName;
+      for (var i = 0; i < cityOptions.length; i++) {
+        var opt = cityOptions[i];
+        var val = opt.getAttribute('data-city-option');
+        var isSelected = val === cityName;
+        opt.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        opt.classList.toggle('bg-primary-soft', isSelected);
+        opt.classList.toggle('text-primary', isSelected);
+        opt.classList.toggle('text-on-surface', !isSelected);
+        var check = opt.querySelector('.city-check');
+        if (check) check.classList.toggle('hidden', !isSelected);
+      }
+
+      var heroCitySelect = document.querySelector('#hero-search select[name="city"]');
+      if (heroCitySelect) {
+        heroCitySelect.value = cityName === 'تهران' ? 'tehran' : 'karaj';
+      }
+
+      try {
+        sessionStorage.setItem('timeam_city', cityName);
+      } catch (err) {}
+
+      if (notify) {
+        showToast('شهر فعال به «' + cityName + '» تغییر یافت.');
+      }
+    }
+
+    function setCityMenuOpen(open) {
+      if (!cityBtn || !cityMenu) return;
+      cityBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      cityMenu.classList.toggle('hidden', !open);
+      if (cityArrow) cityArrow.classList.toggle('rotate-180', open);
+    }
+
+    if (cityBtn && cityMenu) {
+      try {
+        var savedCity = sessionStorage.getItem('timeam_city');
+        if (savedCity === 'تهران' || savedCity === 'کرج') {
+          applyCity(savedCity, false);
+        }
+      } catch (err) {}
+
+      cityBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = cityBtn.getAttribute('aria-expanded') === 'true';
+        setCityMenuOpen(!isOpen);
+        setMegaOpen(false);
+      });
+
+      for (var c = 0; c < cityOptions.length; c++) {
+        cityOptions[c].addEventListener('click', function () {
+          var chosen = this.getAttribute('data-city-option') || 'کرج';
+          applyCity(chosen, true);
+          setCityMenuOpen(false);
+        });
+      }
+    }
+
+    // 3. Mobile Hamburger Drawer
+    var mobileToggle = document.getElementById('mobile-menu-toggle');
+    var mobileDrawer = document.getElementById('mobile-nav-drawer');
+    var mobileIcon = document.getElementById('mobile-menu-icon');
+    var mobileCatsToggle = document.getElementById('mobile-cats-toggle');
+    var mobileCatsList = document.getElementById('mobile-cats-list');
+    var mobileCatsArrow = document.getElementById('mobile-cats-arrow');
+
+    function setMobileDrawerOpen(open) {
+      if (!mobileToggle || !mobileDrawer) return;
+      mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mobileDrawer.classList.toggle('hidden', !open);
+      if (mobileIcon) mobileIcon.textContent = open ? 'close' : 'menu';
+    }
+
+    if (mobileToggle && mobileDrawer) {
+      mobileToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = mobileToggle.getAttribute('aria-expanded') === 'true';
+        setMobileDrawerOpen(!isOpen);
+      });
+
+      var drawerLinks = mobileDrawer.querySelectorAll('a, [data-auth-trigger]');
+      for (var d = 0; d < drawerLinks.length; d++) {
+        drawerLinks[d].addEventListener('click', function () {
+          setMobileDrawerOpen(false);
+        });
+      }
+    }
+
+    if (mobileCatsToggle && mobileCatsList) {
+      mobileCatsToggle.addEventListener('click', function () {
+        var isOpen = mobileCatsToggle.getAttribute('aria-expanded') === 'true';
+        mobileCatsToggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        mobileCatsList.classList.toggle('hidden', isOpen);
+        if (mobileCatsArrow) mobileCatsArrow.classList.toggle('rotate-180', !isOpen);
+      });
+    }
+
+    // Close header popovers on outside click or Escape
+    document.addEventListener('click', function (e) {
+      if (megaPanel && megaTrigger && !megaPanel.contains(e.target) && !megaTrigger.contains(e.target)) {
+        setMegaOpen(false);
+      }
+      if (cityWrap && !cityWrap.contains(e.target)) {
+        setCityMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        setMegaOpen(false);
+        setCityMenuOpen(false);
+        setMobileDrawerOpen(false);
+      }
+    });
+
+    // 4. Quick Auth Modal (ورود / ثبت‌نام)
+    var authTriggers = document.querySelectorAll('[data-auth-trigger]');
+    for (var a = 0; a < authTriggers.length; a++) {
+      authTriggers[a].addEventListener('click', function () {
+        var modal = createModalShell('mvp-auth-modal', 'max-w-md');
+        modal.panel.innerHTML = [
+          '<div class="bg-blush-surface border-b border-border-soft px-6 py-4 flex items-center justify-between">',
+          '  <div class="flex items-center gap-2.5">',
+          '    <span class="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center">',
+          '      <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>',
+          '    </span>',
+          '    <div>',
+          '      <h3 class="font-title text-title-md text-on-surface">ورود یا ثبت‌نام در تایمام</h3>',
+          '      <p class="font-label text-label-sm text-text-muted">با شماره موبایل خود وارد شوید</p>',
+          '    </div>',
+          '  </div>',
+          '  <button type="button" data-close-modal aria-label="بستن" class="w-9 h-9 rounded-full border border-border-subtle text-text-secondary hover:border-primary hover:text-primary flex items-center justify-center transition-colors">',
+          '    <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>',
+          '  </button>',
+          '</div>',
+          '<form id="mvp-auth-form" class="p-6 flex flex-col gap-4">',
+          '  <div class="flex flex-col gap-1.5">',
+          '    <label for="auth-phone" class="font-label text-label-md text-on-surface">شماره موبایل</label>',
+          '    <input id="auth-phone" type="tel" dir="ltr" required placeholder="09123456789" class="w-full rounded-xl border border-border-subtle bg-blush-surface/50 px-4 py-2.5 text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-primary text-left tabular-nums">',
+          '  </div>',
+          '  <button type="submit" class="w-full py-2.5 px-5 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shadow-sm transition-colors">دریافت کد تأیید</button>',
+          '  <p class="font-label text-label-sm text-text-muted text-center">ورود شما به معنای پذیرش قوانین و حریم خصوصی تایمام است.</p>',
+          '</form>'
+        ].join('');
+
+        modal.panel.querySelector('[data-close-modal]').addEventListener('click', modal.close);
+        modal.panel.querySelector('#mvp-auth-form').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var phone = modal.panel.querySelector('#auth-phone').value.trim();
+          if (phone.length < 10) {
+            showToast('لطفاً شماره موبایل معتبر وارد کنید.', 'error');
+            return;
+          }
+          showToast('کد تأیید پیامکی به شماره ' + phone + ' ارسال شد.');
+          modal.close();
+        });
+      });
+    }
+  }
+
+  // --- Subtle Interactive Polish (Bookmark, Share) ---
+  function initSecondaryInteractions() {
+    var shareBtn = document.querySelector('button[aria-label="اشتراک‌گذاری"]');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).catch(function () {});
+        }
+        showToast('لینک صفحه سالن کپی شد.');
+      });
+    }
+
+    var bookmarkBtn = document.querySelector('button[aria-label="نشان کردن سالن"]');
+    if (bookmarkBtn) {
+      var bookmarked = false;
+      bookmarkBtn.addEventListener('click', function () {
+        bookmarked = !bookmarked;
+        var icon = bookmarkBtn.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.textContent = bookmarked ? 'bookmark' : 'bookmark_border';
+          icon.style.fontVariationSettings = bookmarked ? "'FILL' 1" : "'FILL' 0";
+        }
+        bookmarkBtn.classList.toggle('border-primary', bookmarked);
+        bookmarkBtn.classList.toggle('text-primary', bookmarked);
+        showToast(bookmarked ? 'سالن به لیست علاقه‌مندی‌ها اضافه شد.' : 'سالن از لیست علاقه‌مندی‌ها حذف شد.');
+      });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initHeaderNavigation();
+    initSmoothAnchors();
+    initStickySectionTabs();
+    initServicesSection();
+    initRevealPhones();
+    initBookingButtons();
+    initQrModalButton();
+    initReviewForm();
+    initSecondaryInteractions();
+  });
+})();
