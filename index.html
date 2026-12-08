@@ -864,7 +864,7 @@ img{max-width:100%}
   display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0;
 }
 .phone-float{
-  position:absolute;z-index:4;right:0;top:36px;background:#fff;color:var(--ink);
+  position:absolute;z-index:4;right:-28px;top:36px;background:#fff;color:var(--ink);
   padding:12px 14px;border-radius:16px;box-shadow:0 16px 40px rgba(24,8,20,.28);max-width:215px;font-size:12px;line-height:1.65;
 }
 .phone-float strong{display:block;margin-bottom:4px;color:var(--berry);font-size:13px}
@@ -1039,6 +1039,7 @@ img{max-width:100%}
   .product-layout{grid-template-columns:1fr}
   .product-visual{grid-row:1;min-height:400px;padding-bottom:36px}
   .phone-frame{height:395px}
+  .phone-float{right:0}
   .product-copy{grid-row:2}
   .product-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
   .owner-card{grid-template-columns:1fr;padding:28px 22px}
@@ -2208,6 +2209,6 @@ document.getElementById('zoomIn').addEventListener('click',()=>{zoom=Math.min(1.
 document.getElementById('zoomOut').addEventListener('click',()=>{zoom=Math.max(.85,zoom-.08);setZoom()});
 syncAreaOptions();renderResults();
 </script>
-<script src="./mvp.js"></script>
+<script src="./mvp.js?v=5"></script>
 </body>
 </html>
