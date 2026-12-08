@@ -951,6 +951,112 @@
     }
   }
 
+  // --- Live Instagram DM Simulation (Home #for-salons Phone Frame) ---
+  function initInstagramDmSimulation() {
+    var chatEl = document.getElementById('ig-dm-messages');
+    if (!chatEl) return;
+
+    var timerIds = [];
+    function clearTimers() {
+      for (var i = 0; i < timerIds.length; i++) {
+        clearTimeout(timerIds[i]);
+      }
+      timerIds = [];
+    }
+
+    function scrollBottom() {
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    function makeTypingBubble() {
+      var el = document.createElement('div');
+      el.className = 'dm-bubble dm-bot dm-typing';
+      el.setAttribute('aria-label', 'در حال نوشتن');
+      el.innerHTML = '<span></span><span></span><span></span>';
+      return el;
+    }
+
+    function appendCustomer1() {
+      var msg = document.createElement('div');
+      msg.className = 'dm-bubble dm-user dm-enter';
+      msg.textContent = 'سلام، برای فردا وقت بالیاژ دارید؟';
+      chatEl.appendChild(msg);
+      scrollBottom();
+    }
+
+    function appendBot1() {
+      var msg = document.createElement('div');
+      msg.className = 'dm-bubble dm-bot dm-enter';
+      msg.innerHTML =
+        '<img class="dm-thumb" src="./images/hair-balayage.webp" alt="نمونه‌کار بالیاژ روسی"/>' +
+        '<p class="dm-text">سلام! بله، بالیاژ روسی (۱۲۰ دقیقه) فردا ساعت ۱۱:۰۰ و ۱۶:۳۰ آزاد است.</p>' +
+        '<div class="dm-slots">' +
+        '<span class="dm-slot active">۱۱:۰۰</span>' +
+        '<span class="dm-slot">۱۶:۳۰</span>' +
+        '</div>';
+      chatEl.appendChild(msg);
+      scrollBottom();
+    }
+
+    function appendCustomer2() {
+      var msg = document.createElement('div');
+      msg.className = 'dm-bubble dm-user dm-enter';
+      msg.textContent = 'ساعت ۱۱:۰۰ رو برام ثبت کنید';
+      chatEl.appendChild(msg);
+      scrollBottom();
+    }
+
+    function appendBot2() {
+      var msg = document.createElement('div');
+      msg.className = 'dm-bubble dm-bot dm-confirm dm-enter';
+      msg.innerHTML =
+        '<p class="dm-text">نوبت شما برای فردا ساعت ۱۱:۰۰ رزرو شد ✓ — کد تأیید پیامکی و اطلاعات بیعانه ارسال شد.</p>';
+      chatEl.appendChild(msg);
+      scrollBottom();
+    }
+
+    function runCycle() {
+      clearTimers();
+      chatEl.innerHTML = '';
+      appendCustomer1();
+
+      var typing1 = null;
+      var typing2 = null;
+
+      timerIds.push(setTimeout(function () {
+        typing1 = makeTypingBubble();
+        chatEl.appendChild(typing1);
+        scrollBottom();
+      }, 650));
+
+      timerIds.push(setTimeout(function () {
+        if (typing1 && typing1.parentNode) typing1.parentNode.removeChild(typing1);
+        appendBot1();
+      }, 1750));
+
+      timerIds.push(setTimeout(function () {
+        appendCustomer2();
+      }, 3300));
+
+      timerIds.push(setTimeout(function () {
+        typing2 = makeTypingBubble();
+        chatEl.appendChild(typing2);
+        scrollBottom();
+      }, 4000));
+
+      timerIds.push(setTimeout(function () {
+        if (typing2 && typing2.parentNode) typing2.parentNode.removeChild(typing2);
+        appendBot2();
+      }, 5100));
+
+      timerIds.push(setTimeout(function () {
+        runCycle();
+      }, 9100));
+    }
+
+    runCycle();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeaderNavigation();
     initSmoothAnchors();
@@ -960,6 +1066,7 @@
     initBookingButtons();
     initQrModalButton();
     initReviewForm();
+    initInstagramDmSimulation();
     initSecondaryInteractions();
   });
 })();
