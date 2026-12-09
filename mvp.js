@@ -1300,6 +1300,195 @@
     }, 4500);
   }
 
+  // --- Portfolio Lightbox / Slider Modal (Salon Profile salon.html) ---
+  function initSalonPortfolioLightbox() {
+    var grid = document.getElementById('salon-portfolio-grid');
+    var heroBox = document.getElementById('hero-media-box');
+    var heroAlbumBtn = document.getElementById('hero-album-btn');
+    if (!grid && !heroBox) return;
+
+    var slides = [
+      {
+        src: './images/hair-balayage.webp',
+        alt: 'نمونه‌کار بالیاژ و آمبره روسی',
+        category: 'رنگ و لایت مو',
+        title: 'بالیاژ و آمبره روسی مو',
+        meta: '۱۲۰ دقیقه • الهام پورمند',
+        price: '۳,۵۰۰,۰۰۰ تومان'
+      },
+      {
+        src: './images/bridal-makeup.webp',
+        alt: 'نمونه‌کار میکاپ تخصصی عروس',
+        category: 'میکاپ عروس',
+        title: 'میکاپ تخصصی VIP عروس',
+        meta: '۱۸۰ دقیقه • سارا محمدی',
+        price: '۱۲,۵۰۰,۰۰۰ تومان'
+      },
+      {
+        src: './images/nail-art.webp',
+        alt: 'نمونه‌کار کاشت و طراحی ناخن',
+        category: 'خدمات ناخن',
+        title: 'کاشت ژل و طراحی ناخن',
+        meta: '۹۰ دقیقه • نگین راد',
+        price: '۶۲۰,۰۰۰ تومان'
+      },
+      {
+        src: './images/facial-skincare.webp',
+        alt: 'نمونه‌کار فیشیال و پاکسازی پوست',
+        category: 'پاکسازی پوست',
+        title: 'فیشیال تخصصی و پاکسازی عمقی پوست',
+        meta: '۷۵ دقیقه • مهسا کریمی',
+        price: '۱,۲۰۰,۰۰۰ تومان'
+      },
+      {
+        src: './images/lash-brow.webp',
+        alt: 'نمونه‌کار لیفت مژه و ابرو',
+        category: 'مژه و ابرو',
+        title: 'لیفت و لمینت مژه و ابرو',
+        meta: '۶۰ دقیقه • پرنیان راد',
+        price: '۶۸۰,۰۰۰ تومان'
+      },
+      {
+        src: './images/salon-hero.webp',
+        alt: 'فضای داخلی سالن زیبایی سمیه بانو',
+        category: 'فضای داخلی سالن',
+        title: 'فضای مدرن و اختصاصی سالن زیبایی سمیه بانو',
+        meta: 'کرج، جهانشهر • مشاوره تخصصی حضوری',
+        price: 'هماهنگی آنلاین'
+      }
+    ];
+
+    function toFaDigits(n) {
+      var map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(n).replace(/\d/g, function (d) {
+        return map[Number(d)];
+      });
+    }
+
+    function openPortfolioModal(startIndex) {
+      var idx = Math.max(0, Math.min(slides.length - 1, startIndex || 0));
+      var shell = createModalShell('salon-portfolio-lightbox', 'max-w-4xl');
+      shell.panel.className = 'bg-blush-surface border border-border-soft rounded-xl shadow-2xl w-full max-w-4xl overflow-hidden transform scale-95 transition-transform duration-200 flex flex-col';
+
+      shell.panel.innerHTML = [
+        '<div class="bg-surface border-b border-border-soft px-5 py-3.5 flex items-center justify-between gap-3">',
+        '  <span id="slb-category" class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap"></span>',
+        '  <span id="slb-counter" class="font-label text-label-md text-text-muted tabular-nums whitespace-nowrap"></span>',
+        '  <button type="button" id="slb-close" aria-label="بستن پیش‌نمایش" class="w-9 h-9 rounded-full border border-border-soft bg-surface text-burgundy hover:bg-primary-soft hover:text-primary flex items-center justify-center transition-colors shrink-0">',
+        '    <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>',
+        '  </button>',
+        '</div>',
+        '<div class="relative bg-blush-surface px-12 sm:px-16 py-4 flex items-center justify-center min-h-[260px] sm:min-h-[360px]">',
+        '  <button type="button" id="slb-prev" aria-label="تصویر قبلی" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-border-soft bg-surface text-burgundy shadow-md hover:bg-primary hover:text-on-primary hover:border-primary flex items-center justify-center transition-colors">',
+        '    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>',
+        '  </button>',
+        '  <img id="slb-img" src="" alt="" class="max-h-[58vh] w-auto max-w-full rounded-md object-contain shadow-md">',
+        '  <button type="button" id="slb-next" aria-label="تصویر بعدی" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-border-soft bg-surface text-burgundy shadow-md hover:bg-primary hover:text-on-primary hover:border-primary flex items-center justify-center transition-colors">',
+        '    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>',
+        '  </button>',
+        '</div>',
+        '<div class="bg-surface border-t border-border-soft px-5 py-3.5 flex items-center justify-between gap-4">',
+        '  <div class="min-w-0">',
+        '    <div id="slb-title" class="font-title text-title-md text-on-surface truncate"></div>',
+        '    <div id="slb-meta" class="font-label text-label-sm text-text-muted mt-0.5 truncate"></div>',
+        '  </div>',
+        '  <button type="button" id="slb-book-btn" class="px-6 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md shadow-sm transition-colors shrink-0 whitespace-nowrap">رزرو نوبت</button>',
+        '</div>'
+      ].join('');
+
+      var catEl = shell.panel.querySelector('#slb-category');
+      var counterEl = shell.panel.querySelector('#slb-counter');
+      var imgEl = shell.panel.querySelector('#slb-img');
+      var titleEl = shell.panel.querySelector('#slb-title');
+      var metaEl = shell.panel.querySelector('#slb-meta');
+      var closeBtn = shell.panel.querySelector('#slb-close');
+      var prevBtn = shell.panel.querySelector('#slb-prev');
+      var nextBtn = shell.panel.querySelector('#slb-next');
+      var bookBtn = shell.panel.querySelector('#slb-book-btn');
+
+      function renderCurrent() {
+        var item = slides[idx];
+        catEl.textContent = item.category;
+        counterEl.textContent = toFaDigits(idx + 1) + ' از ' + toFaDigits(slides.length);
+        imgEl.src = item.src;
+        imgEl.alt = item.alt;
+        titleEl.textContent = item.title;
+        metaEl.textContent = item.meta;
+      }
+
+      function step(delta) {
+        idx = (idx + delta + slides.length) % slides.length;
+        renderCurrent();
+      }
+
+      function onKey(e) {
+        if (!document.getElementById('salon-portfolio-lightbox')) {
+          document.removeEventListener('keydown', onKey);
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          step(-1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          step(1);
+        }
+      }
+
+      function cleanupAndClose() {
+        document.removeEventListener('keydown', onKey);
+        shell.close();
+      }
+
+      renderCurrent();
+      closeBtn.addEventListener('click', cleanupAndClose);
+      prevBtn.addEventListener('click', function () { step(-1); });
+      nextBtn.addEventListener('click', function () { step(1); });
+      bookBtn.addEventListener('click', function () {
+        var currentItem = slides[idx];
+        cleanupAndClose();
+        setTimeout(function () {
+          openBookingModal({
+            name: currentItem.title,
+            meta: currentItem.meta,
+            price: currentItem.price
+          });
+        }, 160);
+      });
+      document.addEventListener('keydown', onKey);
+      closeBtn.focus();
+    }
+
+    if (grid) {
+      grid.addEventListener('click', function (e) {
+        var card = e.target.closest('[data-portfolio-idx]');
+        if (!card) return;
+        openPortfolioModal(Number(card.getAttribute('data-portfolio-idx')) || 0);
+      });
+      grid.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var card = e.target.closest('[data-portfolio-idx]');
+        if (!card) return;
+        e.preventDefault();
+        openPortfolioModal(Number(card.getAttribute('data-portfolio-idx')) || 0);
+      });
+    }
+
+    if (heroAlbumBtn) {
+      heroAlbumBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openPortfolioModal(0);
+      });
+    }
+
+    if (heroBox) {
+      heroBox.addEventListener('click', function (e) {
+        if (e.target.closest('#hero-album-btn')) return;
+        openPortfolioModal(5);
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeaderNavigation();
     initSmoothAnchors();
@@ -1312,6 +1501,7 @@
     initInstagramDmSimulation();
     initExploreLightbox();
     initBenefitsSwiper();
+    initSalonPortfolioLightbox();
     initSecondaryInteractions();
   });
 })();

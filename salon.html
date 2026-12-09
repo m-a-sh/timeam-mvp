@@ -4,7 +4,7 @@
   <title>تایمام — پروفایل سالن زیبایی سمیه بانو</title>
   <link rel="preload" href="./fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body class="bg-blush-surface text-on-blush-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-soft">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -377,13 +377,13 @@
           </div>
 
           <!-- Left Side (~55% / 7 cols): Single Hero Salon Image -->
-          <div class="lg:col-span-7 relative rounded-lg overflow-hidden border border-border-soft h-64 sm:h-96">
-            <img src="./images/salon-hero.webp" alt="فضای داخلی سالن زیبایی سمیه بانو" loading="eager" fetchpriority="high" class="w-full h-full object-cover">
+          <div id="hero-media-box" class="lg:col-span-7 relative rounded-lg overflow-hidden border border-border-soft h-64 sm:h-96 cursor-pointer group">
+            <img src="./images/salon-hero.webp" alt="فضای داخلی سالن زیبایی سمیه بانو" loading="eager" fetchpriority="high" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
             <!-- Floating Bottom-Left Album Button -->
-            <a href="#portfolio-gallery" class="absolute bottom-3 left-3 px-gutter-md py-2 rounded-full bg-burgundy/90 text-on-burgundy hover:bg-burgundy transition-colors shadow-md inline-flex items-center gap-1.5">
+            <button id="hero-album-btn" type="button" class="absolute bottom-3 left-3 px-gutter-md py-2 rounded-full bg-burgundy/90 text-on-burgundy hover:bg-burgundy transition-colors shadow-md inline-flex items-center gap-1.5">
               <span class="material-symbols-outlined text-body-lg" aria-hidden="true">photo_library</span>
               <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">مشاهده آلبوم تصاویر (۱۲)</span>
-            </a>
+            </button>
           </div>
         </div>
 
@@ -528,25 +528,25 @@
                 </a>
               </div>
 
-              <div class="flex overflow-x-auto gap-3 pb-1 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-gutter-md sm:pb-0 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
-                <div class="relative w-40 shrink-0 sm:w-auto aspect-[3/4] rounded-lg overflow-hidden border border-border-soft">
-                  <img src="./images/hair-balayage.webp" alt="نمونه‌کار بالیاژ" decoding="async" class="w-full h-full object-cover">
+              <div id="salon-portfolio-grid" class="flex overflow-x-auto gap-3 pb-1 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-gutter-md sm:pb-0 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
+                <div role="button" tabindex="0" data-portfolio-idx="0" class="portfolio-item relative w-40 shrink-0 sm:w-auto aspect-[3/4] rounded-lg overflow-hidden border border-border-soft cursor-pointer group">
+                  <img src="./images/hair-balayage.webp" alt="نمونه‌کار بالیاژ" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                   <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-burgundy/90 text-on-burgundy"><span data-design-text-token="label-sm" class="font-label text-label-sm">بالیاژ</span></span>
                 </div>
-                <div class="relative w-40 shrink-0 sm:w-auto aspect-[3/4] rounded-lg overflow-hidden border border-border-soft">
-                  <img src="./images/bridal-makeup.webp" alt="نمونه‌کار میکاپ عروس" decoding="async" class="w-full h-full object-cover">
+                <div role="button" tabindex="0" data-portfolio-idx="1" class="portfolio-item relative w-40 shrink-0 sm:w-auto aspect-[3/4] rounded-lg overflow-hidden border border-border-soft cursor-pointer group">
+                  <img src="./images/bridal-makeup.webp" alt="نمونه‌کار میکاپ عروس" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                   <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-burgundy/90 text-on-burgundy"><span data-design-text-token="label-sm" class="font-label text-label-sm">میکاپ عروس</span></span>
                 </div>
-                <div class="relative w-40 shrink-0 sm:w-auto aspect-[3/4] rounded-lg overflow-hidden border border-border-soft">
-                  <img src="./images/nail-art.webp" alt="نمونه‌کار طراحی ناخن" decoding="async" class="w-full h-full object-cover">
+                <div role="button" tabindex="0" data-portfolio-idx="2" class="portfolio-item relative w-40 shrink-0 sm:w-auto aspect-[3/4] rounded-lg overflow-hidden border border-border-soft cursor-pointer group">
+                  <img src="./images/nail-art.webp" alt="نمونه‌کار طراحی ناخن" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                   <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-burgundy/90 text-on-burgundy"><span data-design-text-token="label-sm" class="font-label text-label-sm">طراحی ناخن</span></span>
                 </div>
-                <div class="relative w-40 shrink-0 sm:w-auto aspect-[3/4] rounded-lg overflow-hidden border border-border-soft">
-                  <img src="./images/facial-skincare.webp" alt="نمونه‌کار فیشیال" decoding="async" class="w-full h-full object-cover">
+                <div role="button" tabindex="0" data-portfolio-idx="3" class="portfolio-item relative w-40 shrink-0 sm:w-auto aspect-[3/4] rounded-lg overflow-hidden border border-border-soft cursor-pointer group">
+                  <img src="./images/facial-skincare.webp" alt="نمونه‌کار فیشیال" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                   <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-burgundy/90 text-on-burgundy"><span data-design-text-token="label-sm" class="font-label text-label-sm">فیشیال پوست</span></span>
                 </div>
-                <div class="relative w-40 shrink-0 sm:w-auto aspect-[3/4] rounded-lg overflow-hidden border border-border-soft">
-                  <img src="./images/lash-brow.webp" alt="نمونه‌کار مژه و ابرو" decoding="async" class="w-full h-full object-cover">
+                <div role="button" tabindex="0" data-portfolio-idx="4" class="portfolio-item relative w-40 shrink-0 sm:w-auto aspect-[3/4] rounded-lg overflow-hidden border border-border-soft cursor-pointer group">
+                  <img src="./images/lash-brow.webp" alt="نمونه‌کار مژه و ابرو" decoding="async" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
                   <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-burgundy/90 text-on-burgundy"><span data-design-text-token="label-sm" class="font-label text-label-sm">مژه و ابرو</span></span>
                 </div>
               </div>
@@ -1446,5 +1446,5 @@
 
   </div>
 
-  <script src="./mvp.js?v=7"></script>
+  <script src="./mvp.js?v=8"></script>
 </body></html>
