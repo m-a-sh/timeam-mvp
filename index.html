@@ -984,11 +984,52 @@ img{max-width:100%}
 .phone-float.second{left:0;right:auto;top:auto;bottom:72px;max-width:210px}
 .product-caption{position:absolute;bottom:2px;font-size:12px;color:#FFD9E2;text-align:center;width:100%}
 
-.product-benefits{position:relative;z-index:1;margin:34px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.benefit-card{padding:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:16px}
-.benefit-card .icon{background:rgba(255,255,255,.14);color:#fff;margin-bottom:10px}
+.benefits-swiper-wrap{position:relative;z-index:1;margin:38px 0 0}
+.benefits-track-outer{
+  position:relative;
+  -webkit-mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+  mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
+}
+.product-benefits{
+  display:flex;flex-direction:row;gap:14px;overflow-x:auto;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;
+  padding:6px 14px 10px;cursor:grab;user-select:none;
+}
+.product-benefits::-webkit-scrollbar{display:none}
+.product-benefits.dragging{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing}
+.benefit-card{
+  flex:0 0 calc(28% - 11px);min-width:265px;scroll-snap-align:start;
+  padding:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+  border-radius:18px;transition:transform .22s,background-color .22s,border-color .22s,box-shadow .22s;
+}
+.benefit-card:hover{
+  transform:translateY(-3px);background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.32);box-shadow:0 14px 32px rgba(24,6,16,.24);
+}
+.benefit-card .icon{
+  width:40px;height:40px;border-radius:12px;
+  background:rgba(255,255,255,.14);color:#fff;margin-bottom:12px;
+}
+.benefit-card .icon svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .benefit-card b{font-size:14px;display:block;color:#fff}
 .benefit-card p{font-size:12.5px;color:#FFD9E2;margin:5px 0 0;line-height:1.7}
+.benefits-controls{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding:0 14px;
+}
+.benefits-dots{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.benefits-dot{
+  width:8px;height:8px;border:0;padding:0;border-radius:999px;
+  background:rgba(255,255,255,.32);transition:width .22s,background-color .22s;cursor:pointer;
+}
+.benefits-dot.active{width:24px;background:#FF80AB}
+.benefits-arrows{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.benefits-arrow{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;
+  font-size:18px;line-height:1;display:grid;place-items:center;
+  transition:background-color .18s,border-color .18s,transform .18s;
+}
+.benefits-arrow:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45);transform:translateY(-1px)}
 
 /* 11. Owner Growth CTA */
 .owner-cta{padding:58px 0;background:var(--paper)}
@@ -1083,6 +1124,10 @@ img{max-width:100%}
   .map-shell{grid-template-columns:minmax(330px,.9fr) minmax(0,1.1fr)}
 }
 
+@media(max-width:1024px){
+  .benefit-card{flex:0 0 calc(45% - 8px);min-width:0}
+}
+
 @media(max-width:860px){
   .container{width:min(100% - 32px,var(--max))}
   .nav{height:66px}
@@ -1114,7 +1159,6 @@ img{max-width:100%}
   .phone-frame{height:395px}
   .phone-float{right:0}
   .product-copy{grid-row:2}
-  .product-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
   .owner-card{grid-template-columns:1fr;padding:28px 22px}
   .owner-visual{max-width:440px;margin:0 auto;width:100%;transform:none}
   .journal-layout{grid-template-columns:1fr;gap:24px}
@@ -1159,7 +1203,8 @@ img{max-width:100%}
   .lb-nav{width:34px;height:34px;font-size:18px}
   .lb-nav.prev{right:8px}
   .lb-nav.next{left:8px}
-  .product-feature-highlights,.product-benefits{grid-template-columns:1fr}
+  .product-feature-highlights{grid-template-columns:1fr}
+  .benefit-card{flex:0 0 82%;min-width:0}
   .product-visual{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:0;padding-bottom:0}
   .phone-frame{width:min(310px,100%);height:390px;transform:none}
   .phone-float,.phone-float.second{position:static;max-width:100%;width:100%;padding:11px 13px}
@@ -1852,15 +1897,58 @@ img{max-width:100%}
         </div>
       </div>
 
-      <div class="product-benefits">
-        <div class="benefit-card"><span class="icon">▣</span><b>صفحه اختصاصی و QR سالن</b><p>معرفی سالن، تصاویر، آدرس، شبکه‌های اجتماعی و کد QR صفحه.</p></div>
-        <div class="benefit-card"><span class="icon">♧</span><b>بیعانه و پرداخت</b><p>سیاست بیعانه برای کل سالن یا خدمات و بررسی رسید پرداخت.</p></div>
-        <div class="benefit-card"><span class="icon">♧</span><b>اعلان و یادآوری خودکار</b><p>اعلان نوبت‌های جدید و یادآوری خودکار از طریق کانال‌های فعال.</p></div>
-        <div class="benefit-card"><span class="icon">☆</span><b>نظرات و اعتبار سالن</b><p>ثبت نظر پس از مراجعه، بررسی و پاسخ‌گویی سالن.</p></div>
-        <div class="benefit-card"><span class="icon">♙</span><b>کارکنان و کمیسیون</b><p>مدیریت تیم و تخصیص خدمات به پرسنل.</p></div>
-        <div class="benefit-card"><span class="icon">▤</span><b>حسابداری و گزارش‌ها</b><p>دسترسی مدیریتی به عملکرد و داده‌های سالن.</p></div>
-        <div class="benefit-card"><span class="icon">↗</span><b>بازاریابی و یادآوری خدمات</b><p>پیامک بازاریابی و یادآوری خدمات برای ارتباط دوباره با مشتریان.</p></div>
-        <div class="benefit-card"><span class="icon">♧</span><b>وفاداری و پیشنهادها</b><p>تخفیف ساعت‌های خلوت و دعوت از دوستان.</p></div>
+      <div class="benefits-swiper-wrap" aria-label="امکانات کامل پلتفرم مدیریت سالن">
+        <div class="benefits-track-outer">
+          <div class="product-benefits" id="benefitsTrack">
+            <article class="benefit-card">
+              <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM17 17h4v4M14 21h3M21 14v3"/></svg></span>
+              <b>صفحه اختصاصی و QR سالن</b>
+              <p>معرفی سالن، تصاویر، آدرس، شبکه‌های اجتماعی و کد QR صفحه.</p>
+            </article>
+            <article class="benefit-card">
+              <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></span>
+              <b>بیعانه و پرداخت</b>
+              <p>سیاست بیعانه برای کل سالن یا خدمات و بررسی رسید پرداخت.</p>
+            </article>
+            <article class="benefit-card">
+              <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+              <b>اعلان و یادآوری خودکار</b>
+              <p>اعلان نوبت‌های جدید و یادآوری خودکار از طریق کانال‌های فعال.</p>
+            </article>
+            <article class="benefit-card">
+              <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <b>نظرات و اعتبار سالن</b>
+              <p>ثبت نظر پس از مراجعه، بررسی و پاسخ‌گویی سالن.</p>
+            </article>
+            <article class="benefit-card">
+              <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <b>کارکنان و کمیسیون</b>
+              <p>مدیریت تیم و تخصیص خدمات به پرسنل.</p>
+            </article>
+            <article class="benefit-card">
+              <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg></span>
+              <b>حسابداری و گزارش‌ها</b>
+              <p>دسترسی مدیریتی به عملکرد و داده‌های سالن.</p>
+            </article>
+            <article class="benefit-card">
+              <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+              <b>بازاریابی و یادآوری خدمات</b>
+              <p>پیامک بازاریابی و یادآوری خدمات برای ارتباط دوباره با مشتریان.</p>
+            </article>
+            <article class="benefit-card">
+              <span class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+              <b>وفاداری و پیشنهادها</b>
+              <p>تخفیف ساعت‌های خلوت و دعوت از دوستان.</p>
+            </article>
+          </div>
+        </div>
+        <div class="benefits-controls">
+          <div class="benefits-dots" id="benefitsDots" role="tablist" aria-label="نشانگر اسلایدهای امکانات"></div>
+          <div class="benefits-arrows">
+            <button type="button" class="benefits-arrow" id="benefitsPrev" aria-label="امکان قبلی">›</button>
+            <button type="button" class="benefits-arrow" id="benefitsNext" aria-label="امکان بعدی">‹</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2363,6 +2451,6 @@ document.getElementById('zoomIn').addEventListener('click',()=>{zoom=Math.min(1.
 document.getElementById('zoomOut').addEventListener('click',()=>{zoom=Math.max(.85,zoom-.08);setZoom()});
 syncAreaOptions();renderResults();
 </script>
-<script src="./mvp.js?v=6"></script>
+<script src="./mvp.js?v=7"></script>
 </body>
 </html>

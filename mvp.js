@@ -1167,6 +1167,139 @@
     });
   }
 
+  // --- RTL Product Benefits Swiper / Carousel (Home #for-salons) ---
+  function initBenefitsSwiper() {
+    var track = document.getElementById('benefitsTrack');
+    var dotsWrap = document.getElementById('benefitsDots');
+    var prevBtn = document.getElementById('benefitsPrev');
+    var nextBtn = document.getElementById('benefitsNext');
+    if (!track) return;
+
+    var cards = track.querySelectorAll('.benefit-card');
+    if (!cards.length) return;
+
+    var activeIndex = 0;
+    var dots = [];
+    var isPaused = false;
+    var isDragging = false;
+    var startX = 0;
+    var startScroll = 0;
+    var scrollTick = null;
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = '';
+      for (var i = 0; i < cards.length; i++) {
+        (function (idx) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'benefits-dot' + (idx === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', 'امکان شماره ' + (idx + 1));
+          dot.addEventListener('click', function () {
+            scrollToIndex(idx);
+          });
+          dotsWrap.appendChild(dot);
+          dots.push(dot);
+        })(i);
+      }
+    }
+
+    function setActiveDot(idx) {
+      activeIndex = idx;
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].classList.toggle('active', i === idx);
+        dots[i].setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      }
+    }
+
+    function scrollToIndex(idx) {
+      var targetIdx = ((idx % cards.length) + cards.length) % cards.length;
+      var card = cards[targetIdx];
+      var trackRect = track.getBoundingClientRect();
+      var cardRect = card.getBoundingClientRect();
+      var delta = cardRect.right - (trackRect.right - 14);
+      track.scrollTo({ left: track.scrollLeft + delta, behavior: 'smooth' });
+      setActiveDot(targetIdx);
+    }
+
+    function detectActiveIndex() {
+      var trackRight = track.getBoundingClientRect().right - 14;
+      var bestIdx = 0;
+      var bestDist = Infinity;
+      for (var i = 0; i < cards.length; i++) {
+        var dist = Math.abs(cards[i].getBoundingClientRect().right - trackRight);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+      setActiveDot(bestIdx);
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        scrollToIndex(activeIndex - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        scrollToIndex(activeIndex + 1);
+      });
+    }
+
+    track.addEventListener('scroll', function () {
+      if (scrollTick) clearTimeout(scrollTick);
+      scrollTick = setTimeout(detectActiveIndex, 60);
+    }, { passive: true });
+
+    // Mouse click-and-drag support on desktop
+    track.addEventListener('mousedown', function (e) {
+      if (e.button !== 0) return;
+      isDragging = true;
+      isPaused = true;
+      startX = e.pageX;
+      startScroll = track.scrollLeft;
+      track.classList.add('dragging');
+    });
+
+    window.addEventListener('mousemove', function (e) {
+      if (!isDragging) return;
+      e.preventDefault();
+      var dx = e.pageX - startX;
+      track.scrollLeft = startScroll - dx;
+    });
+
+    function endDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      isPaused = false;
+      track.classList.remove('dragging');
+      detectActiveIndex();
+    }
+
+    window.addEventListener('mouseup', endDrag);
+    track.addEventListener('mouseleave', function () {
+      if (!isDragging) isPaused = false;
+    });
+    track.addEventListener('mouseenter', function () { isPaused = true; });
+    track.addEventListener('touchstart', function () { isPaused = true; }, { passive: true });
+    track.addEventListener('touchend', function () {
+      setTimeout(function () { isPaused = false; }, 1200);
+    }, { passive: true });
+
+    var wrap = track.closest('.benefits-swiper-wrap');
+    if (wrap) {
+      wrap.addEventListener('mouseenter', function () { isPaused = true; });
+      wrap.addEventListener('mouseleave', function () { isPaused = false; });
+      wrap.addEventListener('focusin', function () { isPaused = true; });
+      wrap.addEventListener('focusout', function () { isPaused = false; });
+    }
+
+    setInterval(function () {
+      if (isPaused || isDragging || document.hidden) return;
+      scrollToIndex((activeIndex + 1) % cards.length);
+    }, 4500);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeaderNavigation();
     initSmoothAnchors();
@@ -1178,6 +1311,7 @@
     initReviewForm();
     initInstagramDmSimulation();
     initExploreLightbox();
+    initBenefitsSwiper();
     initSecondaryInteractions();
   });
 })();
