@@ -4,7 +4,7 @@
   <title>تایمام — پروفایل سالن زیبایی سمیه بانو</title>
   <link rel="preload" href="./fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body class="bg-blush-surface text-on-blush-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-soft">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -376,19 +376,9 @@
             </div>
           </div>
 
-          <!-- Left Side (~55% / 7 cols): 3-Photo Bento Gallery Mosaic -->
-          <div class="lg:col-span-7 relative grid grid-cols-3 gap-gutter-sm min-h-[300px]">
-            <div class="col-span-2 rounded-lg overflow-hidden border border-border-soft">
-              <img src="./images/salon-hero.webp" alt="فضای داخلی سالن زیبایی سمیه بانو" loading="eager" fetchpriority="high" class="w-full h-full object-cover min-h-[300px]">
-            </div>
-            <div class="col-span-1 flex flex-col gap-gutter-sm">
-              <div class="flex-1 rounded-lg overflow-hidden border border-border-soft">
-                <img src="./images/hair-balayage.webp" alt="نمونه‌کار بالیاژ سمیه بانو" decoding="async" class="w-full h-full object-cover">
-              </div>
-              <div class="flex-1 rounded-lg overflow-hidden border border-border-soft">
-                <img src="./images/bridal-makeup.webp" alt="نمونه‌کار میکاپ سمیه بانو" decoding="async" class="w-full h-full object-cover">
-              </div>
-            </div>
+          <!-- Left Side (~55% / 7 cols): Single Hero Salon Image -->
+          <div class="lg:col-span-7 relative rounded-lg overflow-hidden border border-border-soft h-64 sm:h-96">
+            <img src="./images/salon-hero.webp" alt="فضای داخلی سالن زیبایی سمیه بانو" loading="eager" fetchpriority="high" class="w-full h-full object-cover">
             <!-- Floating Bottom-Left Album Button -->
             <a href="#portfolio-gallery" class="absolute bottom-3 left-3 px-gutter-md py-2 rounded-full bg-burgundy/90 text-on-burgundy hover:bg-burgundy transition-colors shadow-md inline-flex items-center gap-1.5">
               <span class="material-symbols-outlined text-body-lg" aria-hidden="true">photo_library</span>
@@ -1025,6 +1015,48 @@
               </div>
             </div>
 
+            <!-- 4.35 Direct Contact & QR Card ("راه‌های ارتباطی") -->
+            <div id="direct-contact" class="bg-surface rounded-xl border border-border-soft shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-r-4 border-primary pr-3">
+                راه‌های ارتباطی
+              </h2>
+
+              <!-- 2 Phone Reveal Boxes Side-by-Side -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="bg-primary-soft/70 border border-border-soft rounded-lg px-4 py-3 flex items-center justify-between gap-2">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">تلفن پذیرش</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums phone-label" dir="ltr">۰۲۶ ۳۴۴۱ ****</span>
+                  </div>
+                  <button type="button" data-phone="۰۲۶ ۳۴۴۱ ۸۸۲۰" class="reveal-phone px-3 py-1.5 rounded-full bg-surface border border-primary-tint text-primary hover:bg-primary hover:text-on-primary transition-colors font-label text-label-sm shrink-0">نمایش شماره</button>
+                </div>
+
+                <div class="bg-primary-soft/70 border border-border-soft rounded-lg px-4 py-3 flex items-center justify-between gap-2">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">شماره همراه مدیریت</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums phone-label" dir="ltr">۰۹۱۲ ۶۶۴ ****</span>
+                  </div>
+                  <button type="button" data-phone="۰۹۱۲ ۶۶۴ ۹۱۲۰" class="reveal-phone px-3 py-1.5 rounded-full bg-surface border border-primary-tint text-primary hover:bg-primary hover:text-on-primary transition-colors font-label text-label-sm shrink-0">نمایش شماره</button>
+                </div>
+              </div>
+
+              <!-- Instagram, WhatsApp & QR Code in 3-Column Row -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <a href="#" class="py-2.5 px-4 rounded-lg border border-border-subtle text-on-surface hover:border-primary hover:text-primary flex items-center justify-center gap-1.5 transition-colors">
+                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">photo_camera</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">اینستاگرام</span>
+                </a>
+                <a href="#" class="py-2.5 px-4 rounded-lg border border-border-subtle text-on-surface hover:border-primary hover:text-primary flex items-center justify-center gap-1.5 transition-colors">
+                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">chat</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">واتساپ</span>
+                </a>
+                <button type="button" class="py-2.5 px-4 rounded-lg bg-blush-surface border border-border-soft text-on-surface hover:border-primary hover:text-primary flex items-center justify-center gap-1.5 transition-colors">
+                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">qr_code_2</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">دریافت QR کد سالن</span>
+                </button>
+              </div>
+            </div>
+
             <!-- 4.4 Location & Navigation ("موقعیت مکانی و مسیریابی") -->
             <div id="location-map" class="bg-surface rounded-xl border border-border-soft shadow-sm p-gutter-xl flex flex-col gap-gutter-md">
               <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-r-4 border-primary pr-3">
@@ -1261,47 +1293,6 @@
               </div>
             </div>
 
-            <!-- 3. Direct Contact & QR Card ("راه‌های ارتباطی") -->
-            <div id="direct-contact" class="bg-surface rounded-xl border border-border-soft shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
-              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">راه‌های ارتباطی</h3>
-
-              <!-- Phone 1 -->
-              <div class="bg-primary-soft/70 border border-border-soft rounded-lg px-3 py-2 flex items-center justify-between gap-2">
-                <div class="flex flex-col">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">تلفن پذیرش</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums phone-label" dir="ltr">۰۲۶ ۳۴۴۱ ****</span>
-                </div>
-                <button type="button" data-phone="۰۲۶ ۳۴۴۱ ۸۸۲۰" class="reveal-phone px-3 py-1 rounded-full bg-surface border border-primary-tint text-primary hover:bg-primary hover:text-on-primary transition-colors font-label text-label-sm shrink-0">نمایش شماره</button>
-              </div>
-
-              <!-- Phone 2 -->
-              <div class="bg-primary-soft/70 border border-border-soft rounded-lg px-3 py-2 flex items-center justify-between gap-2">
-                <div class="flex flex-col">
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">شماره همراه مدیریت</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums phone-label" dir="ltr">۰۹۱۲ ۶۶۴ ****</span>
-                </div>
-                <button type="button" data-phone="۰۹۱۲ ۶۶۴ ۹۱۲۰" class="reveal-phone px-3 py-1 rounded-full bg-surface border border-primary-tint text-primary hover:bg-primary hover:text-on-primary transition-colors font-label text-label-sm shrink-0">نمایش شماره</button>
-              </div>
-
-              <!-- Instagram & WhatsApp Buttons -->
-              <div class="grid grid-cols-2 gap-gutter-sm">
-                <a href="#" class="py-2 px-3 rounded-lg border border-border-subtle text-on-surface hover:border-primary hover:text-primary flex items-center justify-center gap-1.5 transition-colors">
-                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">photo_camera</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md">اینستاگرام</span>
-                </a>
-                <a href="#" class="py-2 px-3 rounded-lg border border-border-subtle text-on-surface hover:border-primary hover:text-primary flex items-center justify-center gap-1.5 transition-colors">
-                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">chat</span>
-                  <span data-design-text-token="label-md" class="font-label text-label-md">واتساپ</span>
-                </a>
-              </div>
-
-              <!-- QR Code Button -->
-              <button type="button" class="w-full py-2 px-3 rounded-lg bg-blush-surface border border-border-soft text-on-surface hover:border-primary hover:text-primary flex items-center justify-center gap-1.5 transition-colors">
-                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">qr_code_2</span>
-                <span data-design-text-token="label-md" class="font-label text-label-md">دریافت QR کد سالن</span>
-              </button>
-            </div>
-
           </aside>
 
         </div>
@@ -1317,22 +1308,6 @@
         <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
         <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
       </svg>
-
-      <!-- Top SEO Local Links Strip -->
-      <div class="relative z-10 bg-burgundy-surface/55 border-b border-burgundy-soft/15 py-3.5">
-        <div class="max-w-7xl mx-auto px-gutter-xl flex flex-wrap items-center gap-2">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-burgundy-soft ml-1 shrink-0">جستجوهای پرطرفدار:</span>
-          <a href="./salon.html" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">سالن زیبایی جهانشهر کرج</a>
-          <a href="./salon.html" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">سالن زیبایی مهرشهر</a>
-          <a href="./salon.html?cat=nails#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">کاشت ناخن گوهردشت</a>
-          <a href="./salon.html?cat=hair#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">رنگ و لایت عظیمیه</a>
-          <a href="./salon.html?cat=makeup#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">میکاپ عروس سعادت‌آباد</a>
-          <a href="./salon.html" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">سالن زیبایی جردن</a>
-          <a href="./salon.html?cat=hair#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">کراتینه مو کرج</a>
-          <a href="./salon.html?cat=lashes#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">لیفت و لمینت مژه</a>
-          <a href="./salon.html?cat=skincare#services-booking" class="px-3 py-1 rounded-full bg-burgundy-surface/80 hover:bg-burgundy-surface border border-burgundy-soft/20 text-burgundy-soft hover:text-on-burgundy font-label text-label-sm transition-colors">فیشیال تخصصی پوست</a>
-        </div>
-      </div>
 
       <div class="max-w-7xl mx-auto px-gutter-xl pt-12 relative z-10 flex flex-col gap-12">
         <!-- Top Brand + B2B Promo Row -->
@@ -1471,5 +1446,5 @@
 
   </div>
 
-  <script src="./mvp.js"></script>
+  <script src="./mvp.js?v=7"></script>
 </body></html>
