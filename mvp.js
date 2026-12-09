@@ -1057,6 +1057,116 @@
     runCycle();
   }
 
+  // --- Interactive Explore Lightbox / Slider Modal (Home #explore) ---
+  function initExploreLightbox() {
+    var modal = document.getElementById('explore-lightbox');
+    var grid = document.getElementById('exploreGrid');
+    if (!modal || !grid) return;
+
+    var salonPillEl = modal.querySelector('.lb-salon-pill');
+    var counterEl = modal.querySelector('.lb-counter');
+    var closeBtn = modal.querySelector('.lb-close');
+    var stageImg = modal.querySelector('.lb-stage img');
+    var prevBtn = modal.querySelector('.lb-nav.prev');
+    var nextBtn = modal.querySelector('.lb-nav.next');
+    var bottomTitle = modal.querySelector('.lb-bottom-title');
+    var bottomCity = modal.querySelector('.lb-bottom-city');
+    var profileBtn = modal.querySelector('.lb-profile-btn');
+
+    var activeItems = [];
+    var currentIndex = 0;
+
+    function toFaDigits(n) {
+      var map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(n).replace(/\d/g, function (d) {
+        return map[Number(d)];
+      });
+    }
+
+    function getVisibleTiles() {
+      var all = grid.querySelectorAll('.work-tile');
+      var list = [];
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].style.display !== 'none') list.push(all[i]);
+      }
+      return list;
+    }
+
+    function renderSlide() {
+      if (!activeItems.length) return;
+      var tile = activeItems[currentIndex];
+      var img = tile.querySelector('img');
+      var nameEl = tile.querySelector('.work-pill strong');
+      var linkEl = tile.querySelector('.work-pill a');
+      var salonName = nameEl ? nameEl.textContent.trim() : 'سالن زیبایی تایمام';
+      var cityName = tile.getAttribute('data-city') || 'کرج';
+      var href = linkEl ? linkEl.getAttribute('href') : './salon.html';
+
+      if (salonPillEl) salonPillEl.textContent = salonName;
+      if (counterEl) counterEl.textContent = toFaDigits(currentIndex + 1) + ' از ' + toFaDigits(activeItems.length);
+      if (stageImg && img) {
+        stageImg.src = img.getAttribute('src');
+        stageImg.alt = img.getAttribute('alt') || salonName;
+      }
+      if (bottomTitle) bottomTitle.textContent = salonName;
+      if (bottomCity) bottomCity.textContent = cityName;
+      if (profileBtn) profileBtn.setAttribute('href', href);
+    }
+
+    function openLightbox(tile) {
+      activeItems = getVisibleTiles();
+      if (!activeItems.length) return;
+      currentIndex = activeItems.indexOf(tile);
+      if (currentIndex < 0) currentIndex = 0;
+      renderSlide();
+      modal.hidden = false;
+      modal.setAttribute('aria-hidden', 'false');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeLightbox() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    function stepSlide(delta) {
+      if (!activeItems.length) return;
+      currentIndex = (currentIndex + delta + activeItems.length) % activeItems.length;
+      renderSlide();
+    }
+
+    grid.addEventListener('click', function (e) {
+      if (e.target.closest('.work-pill a')) return;
+      var tile = e.target.closest('.work-tile');
+      if (!tile) return;
+      e.preventDefault();
+      openLightbox(tile);
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (prevBtn) prevBtn.addEventListener('click', function () { stepSlide(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { stepSlide(1); });
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowRight') {
+        stepSlide(-1);
+      } else if (e.key === 'ArrowLeft') {
+        stepSlide(1);
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeaderNavigation();
     initSmoothAnchors();
@@ -1067,6 +1177,7 @@
     initQrModalButton();
     initReviewForm();
     initInstagramDmSimulation();
+    initExploreLightbox();
     initSecondaryInteractions();
   });
 })();
