@@ -1489,6 +1489,458 @@
     }
   }
 
+  // --- B2B Product Page Interactions (for-salons.html) ---
+  function initForSalonsPage() {
+    // 1. Hero Dashboard Mockup Source Filter
+    var dashTabs = document.querySelectorAll('[data-dash-filter]');
+    var dashRows = document.querySelectorAll('#fs-dash-appts .fs-appt-row');
+    if (dashTabs.length && dashRows.length) {
+      for (var t = 0; t < dashTabs.length; t++) {
+        dashTabs[t].addEventListener('click', function () {
+          var filter = this.getAttribute('data-dash-filter') || 'all';
+          for (var j = 0; j < dashTabs.length; j++) {
+            var active = dashTabs[j] === this;
+            dashTabs[j].classList.toggle('is-active', active);
+            dashTabs[j].setAttribute('aria-selected', active ? 'true' : 'false');
+          }
+          for (var r = 0; r < dashRows.length; r++) {
+            var src = dashRows[r].getAttribute('data-source');
+            dashRows[r].style.display = (filter === 'all' || src === filter) ? 'flex' : 'none';
+          }
+        });
+      }
+    }
+
+    // 2. Interactive Instagram DM Phone Simulator (#ig-assistant)
+    var igChatBody = document.getElementById('fs-ig-chat-body');
+    var igTabs = document.querySelectorAll('[data-ig-scenario]');
+    var igReplayBtn = document.getElementById('fs-ig-replay');
+    var igModeLabel = document.getElementById('fs-ig-mode-label');
+
+    if (igChatBody && igTabs.length) {
+      var igTimers = [];
+      var currentScenario = 'booking';
+
+      var igScenarios = {
+        booking: {
+          modeLabel: 'دستیار هوشمند تایمام فعال',
+          steps: [
+            {
+              delay: 0,
+              type: 'customer',
+              text: 'سلام، برای فردا وقت بالیاژ و قیمتش رو می‌خواستم.'
+            },
+            { delay: 500, type: 'typing' },
+            {
+              delay: 1250,
+              type: 'ai',
+              img: './images/hair-balayage.webp',
+              imgAlt: 'نمونه‌کار بالیاژ روسی',
+              text: 'سلام! بالیاژ و آمبره روسی (۱۲۰ دقیقه) — ۳٬۵۰۰٬۰۰۰ تومان. فردا با الهام پورمند این ساعت‌ها آزاد است:',
+              chips: [{ label: '۱۱:۰۰', picked: true }, { label: '۱۶:۳۰', picked: false }]
+            },
+            {
+              delay: 2250,
+              type: 'customer',
+              text: 'ساعت ۱۱:۰۰ عالیه، شماره‌ام ۰۹۱۲۳۴۵۶۷۸۹'
+            },
+            { delay: 2700, type: 'typing' },
+            {
+              delay: 3450,
+              type: 'ai',
+              text: 'کد تأیید پیامکی به ۰۹۱۲۳۴۵۶۷۸۹ ارسال شد؛ لطفاً کد ۴ رقمی را بفرستید تا نوبت ثبت شود.'
+            },
+            {
+              delay: 4300,
+              type: 'customer',
+              text: '۴۸۲۹'
+            },
+            { delay: 4700, type: 'typing' },
+            {
+              delay: 5400,
+              type: 'success',
+              text: 'احراز هویت انجام شد. نوبت شما برای فردا ساعت ۱۱:۰۰ ثبت گردید (وضعیت: در انتظار بیعانه).'
+            }
+          ]
+        },
+        deposit: {
+          modeLabel: 'دریافت خودکار بیعانه و رسید',
+          steps: [
+            {
+              delay: 0,
+              type: 'ai',
+              text: 'برای قطعی شدن نوبت بالیاژ فردا ساعت ۱۱:۰۰، مبلغ ۵۰۰٬۰۰۰ تومان بیعانه به کارت ۶۰۳۷-۹۹۷۵-****-۱۲۳۴ (به نام سمیه بانو) واریز و تصویر رسید را ارسال کنید.'
+            },
+            {
+              delay: 950,
+              type: 'customer-receipt',
+              receiptTitle: 'تصویر رسید واریز بانکی',
+              receiptMeta: 'مبلغ ۵۰۰٬۰۰۰ تومان • پیگیری ۸۴۹۲۱۰',
+              text: 'رسید رو براتون فرستادم.'
+            },
+            { delay: 1450, type: 'typing' },
+            {
+              delay: 2250,
+              type: 'ai',
+              text: 'تصویر رسید دریافت شد و در پنل سالن ثبت گردید (وضعیت: در انتظار تایید مدیر).'
+            },
+            { delay: 3100, type: 'typing' },
+            {
+              delay: 3900,
+              type: 'success',
+              text: 'تایید سالن: بیعانه شما تایید شد و نوبت فردا ساعت ۱۱:۰۰ قطعی است. یادآوری پیامکی پیش از مراجعه ارسال می‌شود.'
+            }
+          ]
+        },
+        admin: {
+          modeLabel: 'دستیار هوشمند تایمام فعال',
+          steps: [
+            {
+              delay: 0,
+              type: 'customer',
+              text: 'میشه درباره ترکیب رنگ مناسب موهام با مشاور سالن صحبت کنم؟ ادمین'
+            },
+            { delay: 500, type: 'typing' },
+            {
+              delay: 1250,
+              type: 'ai',
+              modeUpdate: 'ادمین سالن متصل شد (پاسخ‌گویی دستی)',
+              text: 'درخواست شما به ادمین سالن ارجاع داده شد و اعلان فوری برای مدیر ارسال گردید. هوش مصنوعی این گفتگو موقتاً متوقف است.'
+            },
+            {
+              delay: 2450,
+              type: 'admin',
+              text: 'سلام، من سمیه هستم. لطفاً یک عکس از موهاتون در نور روز بفرستید تا دقیق راهنمایی‌تون کنم.'
+            },
+            {
+              delay: 3350,
+              type: 'system',
+              text: 'در صورت ۱۲ ساعت عدم فعالیت ادمین، دستیار هوشمند خودکار فعال می‌شود.'
+            }
+          ]
+        }
+      };
+
+      function clearIgTimers() {
+        for (var i = 0; i < igTimers.length; i++) clearTimeout(igTimers[i]);
+        igTimers = [];
+      }
+
+      function appendIgStep(step) {
+        var existingTyping = igChatBody.querySelector('.fs-typing-bubble');
+        if (existingTyping && existingTyping.parentNode) {
+          existingTyping.parentNode.removeChild(existingTyping);
+        }
+
+        if (step.modeUpdate && igModeLabel) {
+          igModeLabel.textContent = step.modeUpdate;
+        }
+
+        if (step.type === 'typing') {
+          var typingEl = document.createElement('div');
+          typingEl.className = 'fs-dm-bubble fs-dm-ai fs-typing-dots fs-typing-bubble';
+          typingEl.setAttribute('aria-label', 'در حال نوشتن');
+          typingEl.innerHTML = '<span></span><span></span><span></span>';
+          igChatBody.appendChild(typingEl);
+          igChatBody.scrollTop = igChatBody.scrollHeight;
+          return;
+        }
+
+        var bubble = document.createElement('div');
+        if (step.type === 'customer') {
+          bubble.className = 'fs-dm-bubble fs-dm-customer';
+          bubble.textContent = step.text;
+        } else if (step.type === 'customer-receipt') {
+          bubble.className = 'fs-dm-bubble fs-dm-customer';
+          bubble.innerHTML =
+            '<div class="fs-dm-receipt">' +
+            '  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>' +
+            '  <div><div style="font-weight:700;font-size:11.5px;color:#2A161A">' + step.receiptTitle + '</div>' +
+            '  <div style="font-size:10.5px;color:#73575C">' + step.receiptMeta + '</div></div>' +
+            '</div>' +
+            '<div>' + step.text + '</div>';
+        } else if (step.type === 'admin') {
+          bubble.className = 'fs-dm-bubble fs-dm-admin';
+          bubble.innerHTML = '<div style="font-size:10.5px;color:#FFD9E2;font-weight:700;margin-bottom:2px">پاسخ ادمین سالن</div><div>' + step.text + '</div>';
+        } else if (step.type === 'success') {
+          bubble.className = 'fs-dm-bubble fs-dm-success';
+          bubble.textContent = step.text;
+        } else if (step.type === 'system') {
+          bubble.className = 'fs-dm-system';
+          bubble.textContent = step.text;
+        } else {
+          bubble.className = 'fs-dm-bubble fs-dm-ai';
+          var html = '';
+          if (step.img) {
+            html += '<img class="fs-dm-img" src="' + step.img + '" alt="' + (step.imgAlt || '') + '">';
+          }
+          html += '<div>' + step.text + '</div>';
+          if (step.chips && step.chips.length) {
+            html += '<div class="fs-dm-chips">';
+            for (var c = 0; c < step.chips.length; c++) {
+              html += '<span class="fs-dm-chip' + (step.chips[c].picked ? ' is-picked' : '') + '">' + step.chips[c].label + '</span>';
+            }
+            html += '</div>';
+          }
+          bubble.innerHTML = html;
+        }
+
+        igChatBody.appendChild(bubble);
+        igChatBody.scrollTop = igChatBody.scrollHeight;
+      }
+
+      function playIgScenario(key) {
+        var scenario = igScenarios[key] || igScenarios.booking;
+        currentScenario = key;
+        clearIgTimers();
+        igChatBody.innerHTML = '';
+        if (igModeLabel) igModeLabel.textContent = scenario.modeLabel;
+
+        for (var i = 0; i < igTabs.length; i++) {
+          var isTarget = igTabs[i].getAttribute('data-ig-scenario') === key;
+          igTabs[i].classList.toggle('is-active', isTarget);
+          igTabs[i].setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        }
+
+        for (var s = 0; s < scenario.steps.length; s++) {
+          (function (stepItem) {
+            igTimers.push(setTimeout(function () {
+              appendIgStep(stepItem);
+            }, stepItem.delay));
+          })(scenario.steps[s]);
+        }
+      }
+
+      for (var k = 0; k < igTabs.length; k++) {
+        igTabs[k].addEventListener('click', function () {
+          playIgScenario(this.getAttribute('data-ig-scenario') || 'booking');
+        });
+      }
+      if (igReplayBtn) {
+        igReplayBtn.addEventListener('click', function () {
+          playIgScenario(currentScenario);
+        });
+      }
+
+      playIgScenario('booking');
+    }
+
+    // 3. Interactive AI Manager Chatbot (#ai-manager)
+    var mgrChat = document.getElementById('fs-mgr-chat');
+    var mgrChips = document.querySelectorAll('[data-mgr-prompt]');
+    if (mgrChat && mgrChips.length) {
+      var mgrTimer = null;
+      var demoDb = {
+        weekly: {
+          question: 'این هفته چند مشتری داشتم؟',
+          summary: 'بر اساس داده‌های ثبت‌شده این هفته در پنل سالن، در مجموع ۶۴ نوبت ثبت شده است:',
+          metrics: [
+            { label: 'تایید و انجام‌شده', value: '۴۸ نوبت' },
+            { label: 'در انتظار تایید', value: '۱۱ نوبت' },
+            { label: 'لغو / عدم حضور', value: '۵ نوبت' }
+          ],
+          rows: [
+            { label: 'ورودی از دایرکت اینستاگرام', value: '۲۶ مشتری' },
+            { label: 'ورودی از صفحه وب‌سایت و QR', value: '۳۸ مشتری' }
+          ]
+        },
+        revenue: {
+          question: 'درآمد این ماه چقدر بوده؟',
+          summary: 'مجموع درآمد خدمات انجام‌شده و تاییدشده این ماه تا این لحظه ۳۴۸٬۵۰۰٬۰۰۰ تومان است:',
+          metrics: [
+            { label: 'کل درآمد ماه', value: '۳۴۸٬۵۰۰٬۰۰۰ ت' },
+            { label: 'بیعانه تاییدشده', value: '۷۴٬۲۰۰٬۰۰۰ ت' },
+            { label: 'نوبت‌های تسویه‌شده', value: '۱۴۲ نوبت' }
+          ],
+          rows: [
+            { label: 'رنگ، بالیاژ و احیای مو', value: '۱۴۲٬۰۰۰٬۰۰۰ تومان' },
+            { label: 'میکاپ تخصصی و عروس', value: '۹۸٬۵۰۰٬۰۰۰ تومان' },
+            { label: 'خدمات ناخن و پاکسازی پوست', value: '۱۰۸٬۰۰۰٬۰۰۰ تومان' }
+          ]
+        },
+        pending: {
+          question: 'چند نوبت در انتظار تایید دارم؟',
+          summary: 'در حال حاضر ۳ نوبت دارای تصویر رسید بیعانه در صف بررسی شما قرار دارند:',
+          metrics: [
+            { label: 'در انتظار تایید', value: '۳ نوبت' },
+            { label: 'مجموع بیعانه‌های معلق', value: '۱٬۷۰۰٬۰۰۰ ت' },
+            { label: 'منبع اینستاگرام', value: '۲ مورد' }
+          ],
+          rows: [
+            { label: 'مریم رضایی • بالیاژ روسی (۱۱:۰۰)', value: '۵۰۰٬۰۰۰ ت • اینستاگرام' },
+            { label: 'هانیه موسوی • فیشیال عمقی (۱۴:۳۰)', value: '۳۰۰٬۰۰۰ ت • وب‌سایت' },
+            { label: 'غزل شریفی • میکاپ مهمانی (۱۷:۰۰)', value: '۹۰۰٬۰۰۰ ت • اینستاگرام' }
+          ]
+        }
+      };
+
+      function renderMgrResponse(key, immediate) {
+        var data = demoDb[key] || demoDb.weekly;
+        if (mgrTimer) {
+          clearTimeout(mgrTimer);
+          mgrTimer = null;
+        }
+
+        for (var i = 0; i < mgrChips.length; i++) {
+          mgrChips[i].classList.toggle('is-active', mgrChips[i].getAttribute('data-mgr-prompt') === key);
+        }
+
+        mgrChat.innerHTML = '';
+        var qEl = document.createElement('div');
+        qEl.className = 'fs-mgr-q';
+        qEl.textContent = data.question;
+        mgrChat.appendChild(qEl);
+
+        function appendAnswerCard() {
+          var typing = mgrChat.querySelector('.fs-typing-dots');
+          if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+
+          var card = document.createElement('div');
+          card.className = 'fs-mgr-a';
+
+          var html = '<div style="font-size:12px;font-weight:800;color:#C2185B;margin-bottom:4px">پاسخ دستیار مدیریتی (از دیتابیس سالن)</div>' +
+            '<p style="margin:0;font-size:13px;line-height:1.75;color:#2A161A">' + data.summary + '</p>' +
+            '<div class="fs-mgr-metrics">';
+          for (var m = 0; m < data.metrics.length; m++) {
+            html += '<div class="fs-mgr-metric"><small>' + data.metrics[m].label + '</small><strong>' + data.metrics[m].value + '</strong></div>';
+          }
+          html += '</div><div class="fs-mgr-rows">';
+          for (var r = 0; r < data.rows.length; r++) {
+            html += '<div class="fs-mgr-row"><span style="color:#594045">' + data.rows[r].label + '</span><strong style="color:#58092E;font-variant-numeric:tabular-nums">' + data.rows[r].value + '</strong></div>';
+          }
+          html += '</div>';
+          card.innerHTML = html;
+          mgrChat.appendChild(card);
+        }
+
+        if (immediate) {
+          appendAnswerCard();
+        } else {
+          var dots = document.createElement('div');
+          dots.className = 'fs-dm-bubble fs-dm-ai fs-typing-dots';
+          dots.setAttribute('aria-label', 'در حال محاسبه از دیتابیس');
+          dots.innerHTML = '<span></span><span></span><span></span>';
+          mgrChat.appendChild(dots);
+          mgrTimer = setTimeout(appendAnswerCard, 480);
+        }
+      }
+
+      for (var c = 0; c < mgrChips.length; c++) {
+        mgrChips[c].addEventListener('click', function () {
+          renderMgrResponse(this.getAttribute('data-mgr-prompt') || 'weekly', false);
+        });
+      }
+      renderMgrResponse('weekly', true);
+    }
+
+    // 4. Pricing Comparison Table Toggle
+    var toggleTableBtn = document.getElementById('fs-toggle-table');
+    var tableWrap = document.getElementById('fs-table-wrap');
+    if (toggleTableBtn && tableWrap) {
+      toggleTableBtn.addEventListener('click', function () {
+        var isExpanded = toggleTableBtn.getAttribute('aria-expanded') === 'true';
+        toggleTableBtn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+        tableWrap.classList.toggle('hidden', isExpanded);
+        toggleTableBtn.textContent = isExpanded ? 'مشاهده جدول مقایسه' : 'بستن جدول';
+      });
+    }
+
+    // 5. FAQ Accordion
+    var faqItems = document.querySelectorAll('#fs-faq-list .fs-faq-item');
+    for (var f = 0; f < faqItems.length; f++) {
+      (function (item) {
+        var btn = item.querySelector('.fs-faq-btn');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var isOpen = item.classList.contains('is-open');
+          for (var x = 0; x < faqItems.length; x++) {
+            faqItems[x].classList.remove('is-open');
+            var otherBtn = faqItems[x].querySelector('.fs-faq-btn');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          }
+          if (!isOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      })(faqItems[f]);
+    }
+
+    // 6. Salon Onboarding Modal ([data-salon-signup])
+    var signupBtns = document.querySelectorAll('[data-salon-signup]');
+    for (var b = 0; b < signupBtns.length; b++) {
+      signupBtns[b].addEventListener('click', function () {
+        var chosenPlan = this.getAttribute('data-salon-signup') || 'حرفه‌ای';
+        var modal = createModalShell('mvp-salon-signup-modal', 'max-w-lg');
+        modal.panel.innerHTML = [
+          '<div class="bg-blush-surface border-b border-border-soft px-6 py-4 flex items-center justify-between gap-3">',
+          '  <div>',
+          '    <h3 class="font-title text-title-md text-on-surface">ثبت رایگان سالن در تایمام</h3>',
+          '    <p class="font-label text-label-sm text-text-muted">شروع راه‌اندازی پنل مدیریت هوشمند سالن</p>',
+          '  </div>',
+          '  <button type="button" data-close-modal aria-label="بستن" class="w-9 h-9 rounded-full border border-border-subtle text-text-secondary hover:border-primary hover:text-primary flex items-center justify-center transition-colors">',
+          '    <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>',
+          '  </button>',
+          '</div>',
+          '<form id="mvp-salon-signup-form" class="p-6 flex flex-col gap-4">',
+          '  <div class="flex flex-col gap-1.5">',
+          '    <label for="signup-salon-name" class="font-label text-label-md text-on-surface">نام سالن زیبایی</label>',
+          '    <input id="signup-salon-name" type="text" required placeholder="مثلاً: سالن زیبایی سمیه بانو" class="w-full rounded-xl border border-border-subtle bg-blush-surface/50 px-4 py-2.5 text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-primary">',
+          '  </div>',
+          '  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">',
+          '    <div class="flex flex-col gap-1.5">',
+          '      <label for="signup-owner-phone" class="font-label text-label-md text-on-surface">شماره موبایل مدیر</label>',
+          '      <input id="signup-owner-phone" type="tel" dir="ltr" required placeholder="09123456789" class="w-full rounded-xl border border-border-subtle bg-blush-surface/50 px-4 py-2.5 text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:ring-primary text-left tabular-nums">',
+          '    </div>',
+          '    <div class="flex flex-col gap-1.5">',
+          '      <label for="signup-plan" class="font-label text-label-md text-on-surface">پلن انتخابی</label>',
+          '      <select id="signup-plan" class="w-full rounded-xl border border-border-subtle bg-blush-surface/50 px-4 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-primary">',
+          '        <option value="پایه">پلن پایه (۵٬۰۰۰٬۰۰۰ تومان/ماه)</option>',
+          '        <option value="حرفه‌ای">پلن حرفه‌ای (۸٬۰۰۰٬۰۰۰ تومان/ماه)</option>',
+          '      </select>',
+          '    </div>',
+          '  </div>',
+          '  <div class="flex items-center justify-end gap-2 pt-3 border-t border-border-soft">',
+          '    <button type="button" data-close-modal class="px-5 py-2.5 rounded-full border border-border-subtle text-text-secondary hover:border-primary hover:text-primary font-label text-label-md transition-colors">انصراف</button>',
+          '    <button type="submit" class="px-6 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md shadow-sm transition-colors">ثبت درخواست راه‌اندازی</button>',
+          '  </div>',
+          '</form>'
+        ].join('');
+
+        var planSelect = modal.panel.querySelector('#signup-plan');
+        if (planSelect) planSelect.value = chosenPlan;
+        var closeEls = modal.panel.querySelectorAll('[data-close-modal]');
+        for (var i = 0; i < closeEls.length; i++) closeEls[i].addEventListener('click', modal.close);
+
+        modal.panel.querySelector('#mvp-salon-signup-form').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var salonName = modal.panel.querySelector('#signup-salon-name').value.trim();
+          var ownerPhone = modal.panel.querySelector('#signup-owner-phone').value.trim();
+          var selectedPlan = planSelect ? planSelect.value : chosenPlan;
+          if (!salonName || ownerPhone.length < 10) {
+            showToast('لطفاً نام سالن و شماره موبایل معتبر وارد کنید.', 'error');
+            return;
+          }
+          modal.panel.innerHTML = [
+            '<div class="p-8 flex flex-col items-center text-center gap-4">',
+            '  <span class="w-16 h-16 rounded-full bg-primary-soft text-primary flex items-center justify-center">',
+            '    <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">check_circle</span>',
+            '  </span>',
+            '  <h3 class="font-headline text-title-lg text-on-surface">درخواست ثبت سالن دریافت شد!</h3>',
+            '  <p class="font-body text-body-md text-text-secondary max-w-sm">اطلاعات ورود به پنل و راهنمای راه‌اندازی برای <strong id="confirm-salon-name" class="text-on-surface"></strong> (پلن <span id="confirm-plan-name"></span>) به شماره <span id="confirm-owner-phone" dir="ltr" class="tabular-nums text-on-surface"></span> ارسال می‌شود.</p>',
+            '  <button type="button" data-close-modal class="mt-2 px-8 py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md shadow-sm transition-colors">متوجه شدم</button>',
+            '</div>'
+          ].join('');
+          modal.panel.querySelector('#confirm-salon-name').textContent = salonName;
+          modal.panel.querySelector('#confirm-plan-name').textContent = selectedPlan;
+          modal.panel.querySelector('#confirm-owner-phone').textContent = ownerPhone;
+          modal.panel.querySelector('[data-close-modal]').addEventListener('click', modal.close);
+          showToast('درخواست ثبت سالن «' + salonName + '» ثبت شد.');
+        });
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeaderNavigation();
     initSmoothAnchors();
@@ -1503,5 +1955,6 @@
     initBenefitsSwiper();
     initSalonPortfolioLightbox();
     initSecondaryInteractions();
+    initForSalonsPage();
   });
 })();
