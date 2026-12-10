@@ -1491,24 +1491,72 @@
 
   // --- B2B Product Page Interactions (for-salons.html) ---
   function initForSalonsPage() {
-    // 1. Hero Dashboard Mockup Source Filter
-    var dashTabs = document.querySelectorAll('[data-dash-filter]');
-    var dashRows = document.querySelectorAll('#fs-dash-appts .fs-appt-row');
-    if (dashTabs.length && dashRows.length) {
-      for (var t = 0; t < dashTabs.length; t++) {
-        dashTabs[t].addEventListener('click', function () {
-          var filter = this.getAttribute('data-dash-filter') || 'all';
-          for (var j = 0; j < dashTabs.length; j++) {
-            var active = dashTabs[j] === this;
-            dashTabs[j].classList.toggle('is-active', active);
-            dashTabs[j].setAttribute('aria-selected', active ? 'true' : 'false');
+    // 1. Interactive 3D Timeam Salon AI Hub (Mouse-Move Parallax + Hotspots)
+    var hubStage = document.getElementById('fs-ai-hub-stage');
+    var parallaxLayers = document.querySelectorAll('#fs-hub-scene [data-parallax-depth]');
+    var hubHotspots = document.querySelectorAll('[data-hub-hotspot]');
+    var hubChipBtns = document.querySelectorAll('[data-hub-trigger]');
+    var hubTooltipText = document.getElementById('fs-hub-tooltip-text');
+
+    if (hubStage && parallaxLayers.length) {
+      var prefersReducedMotion = false;
+      try {
+        prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (err) {}
+
+      if (!prefersReducedMotion) {
+        hubStage.addEventListener('mousemove', function (e) {
+          var rect = hubStage.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var nx = ((e.clientX - rect.left) / rect.width) - 0.5;
+          var ny = ((e.clientY - rect.top) / rect.height) - 0.5;
+          for (var i = 0; i < parallaxLayers.length; i++) {
+            var depth = parseFloat(parallaxLayers[i].getAttribute('data-parallax-depth')) || 12;
+            var tx = Math.round(nx * depth * 10) / 10;
+            var ty = Math.round(ny * depth * 10) / 10;
+            parallaxLayers[i].style.transform = 'translate3d(' + tx + 'px, ' + ty + 'px, 0)';
           }
-          for (var r = 0; r < dashRows.length; r++) {
-            var src = dashRows[r].getAttribute('data-source');
-            dashRows[r].style.display = (filter === 'all' || src === filter) ? 'flex' : 'none';
+        });
+
+        hubStage.addEventListener('mouseleave', function () {
+          for (var i = 0; i < parallaxLayers.length; i++) {
+            parallaxLayers[i].style.transform = 'translate3d(0px, 0px, 0)';
           }
         });
       }
+    }
+
+    function activateHubHotspot(key) {
+      var targetTooltip = '';
+      for (var i = 0; i < hubHotspots.length; i++) {
+        var hKey = hubHotspots[i].getAttribute('data-hub-hotspot');
+        var isMatch = hKey === key;
+        hubHotspots[i].classList.toggle('is-active', isMatch);
+        if (isMatch) {
+          targetTooltip = hubHotspots[i].getAttribute('data-hub-tooltip') || '';
+        }
+      }
+      for (var c = 0; c < hubChipBtns.length; c++) {
+        hubChipBtns[c].classList.toggle('is-active', hubChipBtns[c].getAttribute('data-hub-trigger') === key);
+      }
+      if (hubTooltipText && targetTooltip) {
+        hubTooltipText.textContent = targetTooltip;
+      }
+    }
+
+    for (var h = 0; h < hubHotspots.length; h++) {
+      (function (btn) {
+        var key = btn.getAttribute('data-hub-hotspot') || 'core';
+        btn.addEventListener('mouseenter', function () { activateHubHotspot(key); });
+        btn.addEventListener('focus', function () { activateHubHotspot(key); });
+        btn.addEventListener('click', function () { activateHubHotspot(key); });
+      })(hubHotspots[h]);
+    }
+
+    for (var hc = 0; hc < hubChipBtns.length; hc++) {
+      hubChipBtns[hc].addEventListener('click', function () {
+        activateHubHotspot(this.getAttribute('data-hub-trigger') || 'core');
+      });
     }
 
     // 2. Interactive Instagram DM Phone Simulator (#ig-assistant)

@@ -226,181 +226,508 @@
       font-weight: 500;
     }
 
-    /* Interactive Glassmorphic Dashboard Mockup */
-    .fs-dash-card {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 217, 226, 0.24);
-      border-radius: 26px;
-      padding: 18px;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 32px 72px rgba(18, 2, 10, 0.45);
-    }
-
-    .fs-dash-inner {
-      background: #FFFBFD;
-      border-radius: 20px;
-      border: 1px solid var(--fs-border);
-      padding: 18px;
-      color: var(--fs-ink);
-    }
-
-    .fs-dash-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--fs-border);
-    }
-
-    .fs-dash-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .fs-dash-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #C2185B, #58092E);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-
-    .fs-dash-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #166534;
-      background: #DCFCE7;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .fs-dash-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #16A34A;
-    }
-
-    .fs-dash-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .fs-stat-box {
-      background: var(--fs-blush);
-      border: 1px solid var(--fs-border);
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
-
-    .fs-stat-label {
-      font-size: 11.5px;
-      color: var(--fs-muted-soft);
-      display: block;
-      margin-bottom: 3px;
-    }
-
-    .fs-stat-val {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--fs-burgundy);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .fs-dash-filters {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .fs-dash-tabs {
-      display: inline-flex;
-      gap: 5px;
-      background: var(--fs-blush);
-      border: 1px solid var(--fs-border);
-      padding: 3px;
-      border-radius: 999px;
-    }
-
-    .fs-dash-tab {
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--fs-muted);
-      transition: background-color 0.15s, color 0.15s;
-    }
-
-    .fs-dash-tab.is-active {
-      background: var(--fs-magenta);
-      color: #FFFFFF;
-    }
-
-    .fs-appt-list {
+    /* Interactive 3D Timeam Salon AI Hub */
+    .fs-hub-stage {
+      position: relative;
+      min-height: 490px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      user-select: none;
     }
 
-    .fs-appt-row {
+    .fs-hub-scene {
+      position: relative;
+      width: min(500px, 100%);
+      height: 440px;
+      transform-style: preserve-3d;
+    }
+
+    /* Volumetric light rays */
+    .fs-hub-rays {
+      position: absolute;
+      inset: -30px 10px 30px;
+      background:
+        conic-gradient(from 165deg at 50% 82%, transparent 0deg, rgba(255, 133, 164, 0.16) 14deg, transparent 28deg, rgba(194, 24, 91, 0.22) 44deg, transparent 62deg);
+      filter: blur(14px);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    /* Ambient floating particles */
+    .fs-hub-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fs-particle {
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(circle, #FFD9E2 0%, rgba(255, 133, 164, 0) 70%);
+      animation: fsParticleRise 5.5s ease-in-out infinite;
+    }
+
+    .fs-particle.p1 { width: 7px; height: 7px; right: 16%; bottom: 26%; animation-delay: 0s; }
+    .fs-particle.p2 { width: 5px; height: 5px; left: 22%; bottom: 32%; animation-delay: 1.2s; }
+    .fs-particle.p3 { width: 8px; height: 8px; right: 32%; top: 20%; animation-delay: 2.1s; }
+    .fs-particle.p4 { width: 6px; height: 6px; left: 36%; top: 14%; animation-delay: 0.7s; }
+    .fs-particle.p5 { width: 5px; height: 5px; right: 10%; top: 44%; animation-delay: 2.9s; }
+    .fs-particle.p6 { width: 6px; height: 6px; left: 12%; bottom: 48%; animation-delay: 1.8s; }
+
+    /* Dark-wine 3D Pedestal */
+    .fs-hub-pedestal {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: 82%;
+      height: 76px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(194, 24, 91, 0.55) 0%, rgba(88, 9, 46, 0.85) 55%, rgba(46, 4, 24, 0.96) 100%);
+      border: 1.5px solid rgba(255, 180, 200, 0.42);
+      box-shadow:
+        0 20px 55px rgba(10, 1, 6, 0.75),
+        0 0 40px rgba(194, 24, 91, 0.35),
+        inset 0 4px 16px rgba(255, 217, 226, 0.28);
+      pointer-events: none;
+    }
+
+    .fs-hub-pedestal::after {
+      content: "";
+      position: absolute;
+      inset: 10px 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 200, 214, 0.25);
+    }
+
+    /* Parallax layer wrapper */
+    .fs-parallax-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: transform 0.14s ease-out;
+      will-change: transform;
+    }
+
+    /* Floating Translucent Glassmorphic Arches */
+    .fs-glass-arch {
+      position: absolute;
+      left: 50%;
+      top: 34px;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 310px;
+      border-radius: 140px 140px 28px 28px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 133, 164, 0.06) 55%, rgba(46, 4, 24, 0.25) 100%);
+      border: 1.5px solid rgba(255, 210, 224, 0.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 24px 50px rgba(20, 2, 12, 0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .fs-glass-arch-inner {
+      position: absolute;
+      left: 50%;
+      top: 56px;
+      transform: translateX(-50%);
+      width: 224px;
+      height: 268px;
+      border-radius: 112px 112px 22px 22px;
+      border: 1px solid rgba(246, 179, 198, 0.38);
+      background: radial-gradient(circle at 50% 42%, rgba(194, 24, 91, 0.24), transparent 72%);
+    }
+
+    /* Orbiting Neon Light Trails & Pulse Rings */
+    .fs-orbit-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 340px;
+      height: 340px;
+      margin-left: -170px;
+      margin-top: -175px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 175, 200, 0.45);
+      transform: rotateX(72deg) rotateZ(-14deg);
+      box-shadow: 0 0 24px rgba(255, 133, 164, 0.22);
+      animation: fsOrbitSpin 18s linear infinite;
+    }
+
+    .fs-orbit-ring.secondary {
+      width: 290px;
+      height: 290px;
+      margin-left: -145px;
+      margin-top: -145px;
+      border-style: solid;
+      border-color: rgba(194, 24, 91, 0.45) rgba(255, 217, 226, 0.14) rgba(255, 133, 164, 0.55) rgba(255, 217, 226, 0.14);
+      transform: rotateX(68deg) rotateZ(24deg);
+      animation-direction: reverse;
+      animation-duration: 14s;
+    }
+
+    .fs-pulse-ring {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 120px;
+      height: 120px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 133, 164, 0.65);
+      animation: fsPulseRing 3s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+    }
+
+    .fs-pulse-ring.delay {
+      animation-delay: 1.5s;
+    }
+
+    /* Floating Core & Plates */
+    .fs-float-el {
+      animation: float 5.4s ease-in-out infinite;
+    }
+
+    .fs-float-slow {
+      animation: float 6.4s ease-in-out infinite;
+      animation-delay: -1.8s;
+    }
+
+    .fs-float-fast {
+      animation: float 4.8s ease-in-out infinite;
+      animation-delay: -0.9s;
+    }
+
+    /* Interactive Hub Hotspots */
+    .fs-hotspot {
+      position: absolute;
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 6;
+      outline: none;
+    }
+
+    .fs-hotspot-core {
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      width: 150px;
+      height: 150px;
+      display: grid;
+      place-items: center;
+    }
+
+    .fs-hotspot-phone {
+      right: 14px;
+      top: 108px;
+      width: 144px;
+    }
+
+    .fs-hotspot-calendar {
+      left: 16px;
+      top: 56px;
+      width: 152px;
+    }
+
+    .fs-hotspot-coins {
+      left: 28px;
+      bottom: 62px;
+      width: 142px;
+    }
+
+    /* Crystalline Flower Card */
+    .fs-flower-core {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 133, 164, 0.36) 0%, rgba(194, 24, 91, 0.14) 58%, transparent 74%);
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 0 28px rgba(255, 133, 164, 0.55));
+      transition: transform 0.24s ease, filter 0.24s ease;
+    }
+
+    .fs-hotspot:hover .fs-flower-core,
+    .fs-hotspot.is-active .fs-flower-core {
+      transform: scale(1.07);
+      filter: drop-shadow(0 0 38px rgba(255, 133, 164, 0.85));
+    }
+
+    /* 3D Glowing Smartphone */
+    .fs-3d-phone {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.22), rgba(46, 4, 24, 0.88));
+      border: 1.5px solid rgba(255, 195, 212, 0.58);
+      border-radius: 22px;
+      padding: 6px;
+      box-shadow:
+        -12px 20px 40px rgba(15, 2, 8, 0.6),
+        0 0 26px rgba(194, 24, 91, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transform: rotateY(-16deg) rotateX(6deg) rotateZ(3deg);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .fs-hotspot:hover .fs-3d-phone,
+    .fs-hotspot.is-active .fs-3d-phone {
+      transform: rotateY(-8deg) rotateX(3deg) rotateZ(1deg) scale(1.04);
+      box-shadow: -12px 24px 48px rgba(15, 2, 8, 0.65), 0 0 36px rgba(255, 133, 164, 0.7);
+    }
+
+    .fs-3d-phone-screen {
+      background: linear-gradient(180deg, #FFF7FA 0%, #FFEAF1 100%);
+      border-radius: 16px;
+      padding: 9px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--fs-ink);
+    }
+
+    .fs-3d-dm-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #FAD6E3;
+    }
+
+    .fs-3d-dm-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #C2185B, #58092E);
+      flex-shrink: 0;
+    }
+
+    .fs-3d-dm-b1 {
+      align-self: flex-start;
+      background: #EFE7EA;
+      border-radius: 9px;
+      padding: 4px 7px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #4A3238;
+    }
+
+    .fs-3d-dm-b2 {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #C2185B, #8F003F);
+      border-radius: 9px;
+      padding: 4px 7px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .fs-3d-dm-slots {
+      display: flex;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+
+    .fs-3d-dm-slots span {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 700;
+      background: #FFFFFF;
+      border: 1px solid #C2185B;
+      color: #C2185B;
+    }
+
+    /* 3D Glass Calendar Plate */
+    .fs-3d-calendar {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.24), rgba(255, 217, 226, 0.08));
+      border: 1.5px solid rgba(255, 210, 224, 0.52);
+      border-radius: 20px;
+      padding: 11px;
+      backdrop-filter: blur(14px);
+      box-shadow:
+        10px 18px 36px rgba(15, 2, 8, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transform: rotateY(15deg) rotateX(8deg) rotateZ(-3deg);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .fs-hotspot:hover .fs-3d-calendar,
+    .fs-hotspot.is-active .fs-3d-calendar {
+      transform: rotateY(6deg) rotateX(3deg) rotateZ(-1deg) scale(1.05);
+      box-shadow: 10px 22px 44px rgba(15, 2, 8, 0.5), 0 0 32px rgba(255, 133, 164, 0.55);
+    }
+
+    .fs-cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FFE6EE;
+    }
+
+    .fs-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .fs-cal-cell {
+      height: 18px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 217, 226, 0.16);
+      display: grid;
+      place-items: center;
+      font-size: 9px;
+      color: #FFD9E2;
+      font-weight: 600;
+    }
+
+    .fs-cal-cell.is-booked {
+      background: #C2185B;
+      border-color: #FF85A4;
+      color: #FFFFFF;
+      box-shadow: 0 0 10px rgba(194, 24, 91, 0.7);
+    }
+
+    /* 3D Rose-Gold Payment Coins */
+    .fs-3d-coins {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.18), rgba(88, 9, 46, 0.55));
+      border: 1.5px solid rgba(255, 200, 215, 0.48);
+      border-radius: 18px;
+      padding: 10px 12px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 16px 34px rgba(15, 2, 8, 0.45), 0 0 22px rgba(194, 24, 91, 0.35);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .fs-hotspot:hover .fs-3d-coins,
+    .fs-hotspot.is-active .fs-3d-coins {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 20px 42px rgba(15, 2, 8, 0.52), 0 0 32px rgba(255, 133, 164, 0.65);
+    }
+
+    .fs-coin-stack {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .fs-coin {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFD4DF 0%, #E07A9E 48%, #9A1E4F 100%);
+      border: 1.5px solid #FFE8EE;
+      box-shadow: 0 4px 12px rgba(194, 24, 91, 0.5);
+      display: grid;
+      place-items: center;
+      color: #2E0418;
+    }
+
+    .fs-coin.c1 { top: 0; right: 0; z-index: 2; }
+    .fs-coin.c2 { bottom: 0; left: 0; opacity: 0.92; background: linear-gradient(135deg, #F8BBD0 0%, #C2185B 100%); color: #FFFFFF; }
+
+    /* Hotspot Pin Dot & Glass Tooltip */
+    .fs-pin-dot {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FF85A4;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(194, 24, 91, 0.45);
+      animation: fsPinBeacon 2s infinite;
+    }
+
+    .fs-hotspot-core .fs-pin-dot {
+      top: 8px;
+      right: 12px;
+    }
+
+    .fs-hub-tooltip-bar {
+      margin-top: 8px;
+      width: min(460px, 100%);
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: rgba(46, 4, 24, 0.78);
+      border: 1px solid rgba(255, 180, 200, 0.36);
+      backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: #FFFFFF;
-      border: 1px solid var(--fs-border);
-      transition: border-color 0.15s, transform 0.15s;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      box-shadow: 0 12px 30px rgba(10, 1, 6, 0.35);
+      transition: border-color 0.2s, background-color 0.2s;
     }
 
-    .fs-appt-row:hover {
-      border-color: #F48FB1;
+    .fs-hub-tooltip-bar.has-active {
+      border-color: #FF85A4;
+      background: rgba(88, 9, 46, 0.92);
     }
 
-    .fs-appt-main {
-      min-width: 0;
-    }
-
-    .fs-appt-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--fs-ink);
+    .fs-hub-chip-nav {
       display: flex;
-      align-items: center;
-      gap: 6px;
       flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
     }
 
-    .fs-appt-meta {
-      font-size: 11.5px;
-      color: var(--fs-muted-soft);
-      margin-top: 2px;
+    .fs-hub-chip-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #FFD9E2;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 217, 226, 0.2);
+      transition: all 0.16s;
     }
 
-    .fs-appt-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+    .fs-hub-chip-btn:hover,
+    .fs-hub-chip-btn.is-active {
+      background: var(--fs-magenta);
+      border-color: #FF85A4;
+      color: #FFFFFF;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    @keyframes fsOrbitSpin {
+      from { transform: rotateX(72deg) rotateZ(0deg); }
+      to { transform: rotateX(72deg) rotateZ(360deg); }
+    }
+
+    @keyframes fsPulseRing {
+      0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.75; }
+      100% { transform: translate(-50%, -50%) scale(1.75); opacity: 0; }
+    }
+
+    @keyframes fsPinBeacon {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 133, 164, 0.15); }
+    }
+
+    @keyframes fsParticleRise {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.25; }
+      50% { transform: translateY(-24px) scale(1.3); opacity: 0.85; }
     }
 
     .fs-source-tag {
@@ -424,28 +751,9 @@
       white-space: nowrap;
     }
 
-    .fs-status-deposit {
-      background: #FEF3C7;
-      color: #92400E;
-    }
-
     .fs-status-confirmed {
       background: #DCFCE7;
       color: #166534;
-    }
-
-    .fs-status-done {
-      background: #F3E8FF;
-      color: #6B21A8;
-    }
-
-    .fs-dash-foot {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--fs-muted-soft);
     }
 
     /* 2. Pain vs Solution */
@@ -1422,7 +1730,6 @@
         padding: 26px 18px;
         border-radius: 22px;
       }
-      .fs-dash-stats,
       .fs-mgr-metrics {
         grid-template-columns: 1fr;
       }
@@ -1431,6 +1738,51 @@
       }
       .fs-cta-banner {
         padding: 38px 20px;
+      }
+      .fs-hub-stage {
+        min-height: 410px;
+      }
+      .fs-hub-scene {
+        height: 360px;
+      }
+      .fs-glass-arch {
+        width: 220px;
+        height: 255px;
+      }
+      .fs-glass-arch-inner {
+        width: 175px;
+        height: 215px;
+      }
+      .fs-orbit-ring {
+        width: 270px;
+        height: 270px;
+        margin-left: -135px;
+        margin-top: -135px;
+      }
+      .fs-orbit-ring.secondary {
+        width: 230px;
+        height: 230px;
+        margin-left: -115px;
+        margin-top: -115px;
+      }
+      .fs-hotspot-phone {
+        right: 2px;
+        top: 86px;
+        width: 122px;
+      }
+      .fs-hotspot-calendar {
+        left: 2px;
+        top: 32px;
+        width: 128px;
+      }
+      .fs-hotspot-coins {
+        left: 6px;
+        bottom: 42px;
+        width: 128px;
+      }
+      .fs-flower-core {
+        width: 108px;
+        height: 108px;
       }
     }
   </style>
@@ -1757,7 +2109,7 @@
               </h1>
 
               <p class="fs-hero-sub">
-                یک سیستم یکپارچه برای مدیریت نوبت‌ها، مشتریان، پرسنل، بیعانه و درآمد سالن — همراه با دستیار هوشمند اینستاگرام و دستیار گزارش‌گیری فارسی مدیر سالن.
+                یک سیستم یکپارچه برای مدیریت نوبت‌ها، مشتریان، پرسنل، بیعانه و درآمد سالن — همراه با دستیار هوشمند پاسخگوی مشتریان در اینستاگرام و دستیار گزارش‌گیری فارسی مدیر سالن.
               </p>
 
               <div class="fs-hero-ctas">
@@ -1801,107 +2153,152 @@
               </div>
             </div>
 
-            <!-- Left Side: Interactive Glassmorphic Dashboard Mockup -->
-            <div class="fs-dash-card" aria-label="پیش‌نمایش تعاملی پنل مدیریت هوشمند سالن تایمام">
-              <div class="fs-dash-inner">
-                <div class="fs-dash-head">
-                  <div class="fs-dash-brand">
-                    <div class="fs-dash-logo" aria-hidden="true">ت</div>
-                    <div>
-                      <div style="font-size:14px;font-weight:800;color:var(--fs-ink)">پنل مدیریت سالن سمیه بانو</div>
-                      <div style="font-size:11.5px;color:var(--fs-muted-soft)">اتصال هم‌زمان وب‌سایت و دایرکت اینستاگرام</div>
+            <!-- Left Side: Interactive 3D Timeam Salon AI Hub -->
+            <div class="fs-hub-stage" id="fs-ai-hub-stage" aria-label="اکوسیستم سه‌بعدی تعاملی تایمام">
+              <div class="fs-hub-scene" id="fs-hub-scene">
+                <div class="fs-hub-rays" aria-hidden="true"></div>
+                <div class="fs-hub-particles" aria-hidden="true">
+                  <span class="fs-particle p1"></span>
+                  <span class="fs-particle p2"></span>
+                  <span class="fs-particle p3"></span>
+                  <span class="fs-particle p4"></span>
+                  <span class="fs-particle p5"></span>
+                  <span class="fs-particle p6"></span>
+                </div>
+
+                <!-- Back Layer: Translucent Glassmorphic Arches & Pedestal -->
+                <div class="fs-parallax-layer" data-parallax-depth="10" aria-hidden="true">
+                  <div class="fs-glass-arch"></div>
+                  <div class="fs-glass-arch-inner"></div>
+                  <div class="fs-hub-pedestal"></div>
+                </div>
+
+                <!-- Mid Layer: Orbiting Neon Light Trails & Pulse Rings -->
+                <div class="fs-parallax-layer" data-parallax-depth="18" aria-hidden="true">
+                  <div class="fs-orbit-ring"></div>
+                  <div class="fs-orbit-ring secondary"></div>
+                  <div class="fs-pulse-ring"></div>
+                  <div class="fs-pulse-ring delay"></div>
+                </div>
+
+                <!-- Hotspot 1: Central Crystalline Blooming Flower Core -->
+                <div class="fs-parallax-layer" data-parallax-depth="26">
+                  <button type="button" class="fs-hotspot fs-hotspot-core is-active" data-hub-hotspot="core" data-hub-tooltip="هوش مصنوعی تایمام: مدیریت یکپارچه سالن" aria-label="هوش مصنوعی تایمام: مدیریت یکپارچه سالن">
+                    <span class="fs-pin-dot" aria-hidden="true"></span>
+                    <div class="fs-flower-core fs-float-el">
+                      <svg width="108" height="108" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="fsPetalA" x1="20" y1="10" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFE4EC" stop-opacity="0.95"/>
+                            <stop offset="50%" stop-color="#FF85A4" stop-opacity="0.88"/>
+                            <stop offset="100%" stop-color="#C2185B" stop-opacity="0.95"/>
+                          </linearGradient>
+                          <linearGradient id="fsPetalB" x1="100" y1="10" x2="20" y2="110" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+                            <stop offset="55%" stop-color="#F48FB1" stop-opacity="0.72"/>
+                            <stop offset="100%" stop-color="#8F003F" stop-opacity="0.9"/>
+                          </linearGradient>
+                          <radialGradient id="fsCoreGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="45%" stop-color="#FFD9E2"/>
+                            <stop offset="100%" stop-color="#C2185B"/>
+                          </radialGradient>
+                        </defs>
+                        <circle cx="60" cy="60" r="52" stroke="rgba(255,217,226,0.45)" stroke-width="1.2"/>
+                        <path d="M60 12C70 30 78 42 60 58C42 42 50 30 60 12Z" fill="url(#fsPetalA)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+                        <path d="M60 108C50 90 42 78 60 62C78 78 70 90 60 108Z" fill="url(#fsPetalA)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+                        <path d="M12 60C30 50 42 42 58 60C42 78 30 70 12 60Z" fill="url(#fsPetalB)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+                        <path d="M108 60C90 70 78 78 62 60C78 42 90 50 108 60Z" fill="url(#fsPetalB)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+                        <path d="M26 26C42 32 50 42 57 57C42 50 32 42 26 26Z" fill="rgba(255,217,226,0.65)" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+                        <path d="M94 26C88 42 78 50 63 57C70 42 78 32 94 26Z" fill="rgba(255,217,226,0.65)" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+                        <path d="M26 94C32 78 42 70 57 63C50 78 42 88 26 94Z" fill="rgba(255,133,164,0.65)" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+                        <path d="M94 94C78 88 70 78 63 63C78 70 88 78 94 94Z" fill="rgba(255,133,164,0.65)" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+                        <circle cx="60" cy="60" r="11" fill="url(#fsCoreGlow)" stroke="#FFFFFF" stroke-width="1.5"/>
+                      </svg>
                     </div>
-                  </div>
-                  <span class="fs-dash-status">
-                    <span class="fs-dash-dot" aria-hidden="true"></span>
-                    <span>دستیار دایرکت فعال</span>
-                  </span>
+                  </button>
                 </div>
 
-                <!-- Live Daily Stats Row -->
-                <div class="fs-dash-stats">
-                  <div class="fs-stat-box">
-                    <span class="fs-stat-label">نوبت‌های امروز</span>
-                    <span class="fs-stat-val">۱۸</span>
-                  </div>
-                  <div class="fs-stat-box">
-                    <span class="fs-stat-label">در انتظار تایید</span>
-                    <span class="fs-stat-val" style="color:var(--fs-magenta)">۳</span>
-                  </div>
-                  <div class="fs-stat-box">
-                    <span class="fs-stat-label">درآمد امروز</span>
-                    <span class="fs-stat-val">۲۴٬۵۰۰٬۰۰۰ تومان</span>
-                  </div>
-                </div>
-
-                <!-- Interactive Filter Tabs for Mockup -->
-                <div class="fs-dash-filters">
-                  <span style="font-size:12px;font-weight:700;color:var(--fs-ink)">نوبت‌های ثبت‌شده امروز</span>
-                  <div class="fs-dash-tabs" role="tablist" aria-label="فیلتر منبع نوبت‌ها">
-                    <button type="button" class="fs-dash-tab is-active" data-dash-filter="all" role="tab" aria-selected="true">همه</button>
-                    <button type="button" class="fs-dash-tab" data-dash-filter="instagram" role="tab" aria-selected="false">اینستاگرام</button>
-                    <button type="button" class="fs-dash-tab" data-dash-filter="website" role="tab" aria-selected="false">وب‌سایت</button>
-                  </div>
-                </div>
-
-                <!-- Mini Appointment List -->
-                <div class="fs-appt-list" id="fs-dash-appts">
-                  <div class="fs-appt-row" data-source="instagram">
-                    <div class="fs-appt-main">
-                      <div class="fs-appt-title">
-                        <span>مریم رضایی</span>
-                        <span style="font-weight:500;color:var(--fs-muted-soft)">• بالیاژ روسی</span>
+                <!-- Hotspot 2: Glass Calendar Plate (Upper Left) -->
+                <div class="fs-parallax-layer" data-parallax-depth="34">
+                  <button type="button" class="fs-hotspot fs-hotspot-calendar" data-hub-hotspot="calendar" data-hub-tooltip="تقویم هوشمند: زمان‌بندی و مدیریت خودکار نوبت‌ها" aria-label="تقویم هوشمند: زمان‌بندی و مدیریت خودکار نوبت‌ها">
+                    <span class="fs-pin-dot" aria-hidden="true"></span>
+                    <div class="fs-3d-calendar fs-float-slow">
+                      <div class="fs-cal-head">
+                        <span>تقویم هوشمند</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                       </div>
-                      <div class="fs-appt-meta">ساعت ۱۱:۰۰ • متخصص: الهام پورمند • بیعانه ۵۰۰٬۰۰۰ تومان</div>
-                    </div>
-                    <div class="fs-appt-badges">
-                      <span class="fs-source-tag">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
-                        اینستاگرام
-                      </span>
-                      <span class="fs-status-badge fs-status-deposit">در انتظار بیعانه</span>
-                    </div>
-                  </div>
-
-                  <div class="fs-appt-row" data-source="website">
-                    <div class="fs-appt-main">
-                      <div class="fs-appt-title">
-                        <span>سارا احمدی</span>
-                        <span style="font-weight:500;color:var(--fs-muted-soft)">• میکاپ تخصصی VIP</span>
+                      <div class="fs-cal-grid" aria-hidden="true">
+                        <span class="fs-cal-cell">۱۰</span>
+                        <span class="fs-cal-cell is-booked">۱۱</span>
+                        <span class="fs-cal-cell">۱۲</span>
+                        <span class="fs-cal-cell is-booked">۱۳</span>
+                        <span class="fs-cal-cell">۱۴</span>
+                        <span class="fs-cal-cell">۱۵</span>
+                        <span class="fs-cal-cell is-booked">۱۶</span>
+                        <span class="fs-cal-cell">۱۷</span>
                       </div>
-                      <div class="fs-appt-meta">ساعت ۱۳:۳۰ • متخصص: سارا محمدی • رسید تایید شد</div>
                     </div>
-                    <div class="fs-appt-badges">
-                      <span class="fs-source-tag">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
-                        وب‌سایت
-                      </span>
-                      <span class="fs-status-badge fs-status-confirmed">تایید شده</span>
-                    </div>
-                  </div>
-
-                  <div class="fs-appt-row" data-source="instagram">
-                    <div class="fs-appt-main">
-                      <div class="fs-appt-title">
-                        <span>نازنین کریمی</span>
-                        <span style="font-weight:500;color:var(--fs-muted-soft)">• کاشت ژل و فرنچ</span>
-                      </div>
-                      <div class="fs-appt-meta">ساعت ۱۶:۰۰ • متخصص: نگین راد • تسویه کامل</div>
-                    </div>
-                    <div class="fs-appt-badges">
-                      <span class="fs-source-tag">
-                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
-                        اینستاگرام
-                      </span>
-                      <span class="fs-status-badge fs-status-done">انجام شده</span>
-                    </div>
-                  </div>
+                  </button>
                 </div>
 
-                <div class="fs-dash-foot">
-                  <span>داده‌های نمایشی برای معرفی محیط پنل سالن</span>
-                  <span style="color:var(--fs-magenta);font-weight:700">همگام‌سازی لحظه‌ای اسلات‌ها</span>
+                <!-- Hotspot 3: Glowing 3D Smartphone with Instagram DM (Right) -->
+                <div class="fs-parallax-layer" data-parallax-depth="42">
+                  <button type="button" class="fs-hotspot fs-hotspot-phone" data-hub-hotspot="phone" data-hub-tooltip="دستیار اینستاگرام: پاسخ‌دهی و رزرو خودکار دایرکت" aria-label="دستیار اینستاگرام: پاسخ‌دهی و رزرو خودکار دایرکت">
+                    <span class="fs-pin-dot" aria-hidden="true"></span>
+                    <div class="fs-3d-phone fs-float-fast">
+                      <div class="fs-3d-phone-screen">
+                        <div class="fs-3d-dm-bar">
+                          <span class="fs-3d-dm-dot" aria-hidden="true"></span>
+                          <span style="font-size:10px;font-weight:800;color:#2E0418">دایرکت تایمام</span>
+                        </div>
+                        <div class="fs-3d-dm-b1">وقت بالیاژ فردا؟</div>
+                        <div class="fs-3d-dm-b2">۱۱:۰۰ آزاد است ✓</div>
+                        <div class="fs-3d-dm-slots" aria-hidden="true">
+                          <span>۱۱:۰۰</span>
+                          <span>۱۶:۳۰</span>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
                 </div>
+
+                <!-- Hotspot 4: Coins / Payment Tokens (Lower Left) -->
+                <div class="fs-parallax-layer" data-parallax-depth="30">
+                  <button type="button" class="fs-hotspot fs-hotspot-coins" data-hub-hotspot="coins" data-hub-tooltip="سیستم بیعانه و پرداخت آنلاین" aria-label="سیستم بیعانه و پرداخت آنلاین">
+                    <span class="fs-pin-dot" aria-hidden="true"></span>
+                    <div class="fs-3d-coins fs-float-el">
+                      <div class="fs-coin-stack" aria-hidden="true">
+                        <span class="fs-coin c1">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                        </span>
+                        <span class="fs-coin c2">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>
+                        </span>
+                      </div>
+                      <div style="text-align:right">
+                        <div style="font-size:11px;font-weight:800;color:#FFFFFF">بیعانه امن</div>
+                        <div style="font-size:10px;color:#FFD9E2">تایید خودکار رسید</div>
+                      </div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Active Hotspot Tooltip Output Bar -->
+              <div class="fs-hub-tooltip-bar has-active" id="fs-hub-tooltip-bar" aria-live="polite">
+                <span style="display:inline-flex;align-items:center;gap:8px;font-weight:700">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF85A4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  <span id="fs-hub-tooltip-text">هوش مصنوعی تایمام: مدیریت یکپارچه سالن</span>
+                </span>
+                <span style="font-size:11px;color:#FFD9E2;white-space:nowrap">هاب تعاملی</span>
+              </div>
+
+              <div class="fs-hub-chip-nav" aria-label="انتخاب بخش‌های هاب هوش مصنوعی">
+                <button type="button" class="fs-hub-chip-btn is-active" data-hub-trigger="core">هسته مرکزی</button>
+                <button type="button" class="fs-hub-chip-btn" data-hub-trigger="phone">دستیار اینستاگرام</button>
+                <button type="button" class="fs-hub-chip-btn" data-hub-trigger="calendar">تقویم هوشمند</button>
+                <button type="button" class="fs-hub-chip-btn" data-hub-trigger="coins">بیعانه آنلاین</button>
               </div>
             </div>
           </div>
@@ -2266,40 +2663,79 @@
             </article>
 
             <!-- 6. Public Salon Profile & Reviews -->
-            <article class="fs-bento-card fs-bento-6">
+            <article class="fs-bento-card fs-bento-4">
               <div class="fs-bento-top">
                 <span class="fs-icon-badge" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 </span>
                 <div>
                   <h3>۶. پروفایل اختصاصی و اعتبار سالن</h3>
-                  <p>صفحه اختصاصی همراه با گالری نمونه‌کارها، نقشه، چند شماره تماس با برچسب مجزا، کد QR و نظرات واقعی مشتریان پس از انجام نوبت با امکان تایید و پاسخ سالن.</p>
+                  <p>صفحه اختصاصی با گالری نمونه‌کارها، نقشه، شماره‌های تماس برچسب‌دار، کد QR و نظرات واقعی مشتریان پس از انجام نوبت.</p>
                 </div>
               </div>
             </article>
 
             <!-- 7. Smart Notifications -->
-            <article class="fs-bento-card fs-bento-6">
+            <article class="fs-bento-card fs-bento-4">
               <div class="fs-bento-top">
                 <span class="fs-icon-badge" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                 </span>
                 <div>
                   <h3>۷. اعلان‌ها و یادآوری‌های هوشمند</h3>
-                  <p>اطلاع‌رسانی خودکار از طریق پیامک، ایمیل و اعلان درون‌برنامه‌ای با قابلیت شخصی‌سازی کانال‌ها و زمان ارسال یادآوری پیش از نوبت.</p>
+                  <p>اطلاع‌رسانی خودکار پیامکی، ایمیلی و درون‌برنامه‌ای با قابلیت شخصی‌سازی کانال‌ها و زمان ارسال یادآوری پیش از نوبت.</p>
                 </div>
               </div>
             </article>
 
-            <!-- 8. Fast Auth & Onboarding (Wide full row) -->
-            <article class="fs-bento-card" style="grid-column:1 / -1">
-              <div class="fs-bento-top" style="align-items:center">
+            <!-- 8. Fast Auth & Onboarding -->
+            <article class="fs-bento-card fs-bento-4">
+              <div class="fs-bento-top">
                 <span class="fs-icon-badge" aria-hidden="true">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 </span>
-                <div style="flex:1">
+                <div>
                   <h3>۸. ورود و احراز هویت سریع</h3>
-                  <p>ورود آسان با ایمیل یا کد یکبار مصرف پیامکی، ثبت‌نام خودکار مشتری در زمان رزرو اول و مسیر ورود و داشبورد کاملاً جداگانه برای صاحب سالن.</p>
+                  <p>ورود با ایمیل یا کد یکبار مصرف پیامکی، ثبت‌نام خودکار مشتری در رزرو اول و مسیر جداگانه ورود مدیر سالن.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9. Accounting & Reports -->
+            <article class="fs-bento-card fs-bento-4">
+              <div class="fs-bento-top">
+                <span class="fs-icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg>
+                </span>
+                <div>
+                  <h3>۹. حسابداری و گزارش‌های دقیق</h3>
+                  <p>مشاهده لحظه‌ای درآمد خدمات، مجموع بیعانه‌های تاییدشده و آمار عملکرد تیم در پنل مدیریت.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 10. Marketing & Service Reminders -->
+            <article class="fs-bento-card fs-bento-4">
+              <div class="fs-bento-top">
+                <span class="fs-icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </span>
+                <div>
+                  <h3>۱۰. بازاریابی و یادآوری خدمات</h3>
+                  <p>ارسال پیامک بازاریابی و یادآوری دوره‌ای برای ارتباط دوباره با مراجعان و یادآوری ترمیم خدمات.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 11. Loyalty & Offers -->
+            <article class="fs-bento-card fs-bento-4">
+              <div class="fs-bento-top">
+                <span class="fs-icon-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                </span>
+                <div>
+                  <h3>۱۱. وفاداری و پیشنهادهای ویژه</h3>
+                  <p>تعریف تخفیف ساعت‌های خلوت سالن و مشوق دعوت از دوستان برای بازگشت بیشتر مشتریان.</p>
                 </div>
               </div>
             </article>
@@ -2760,5 +3196,5 @@
 
   </div>
 
-  <script src="./mvp.js?v=11"></script>
+  <script src="./mvp.js?v=12"></script>
 </body></html>
