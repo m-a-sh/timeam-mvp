@@ -2011,9 +2011,8 @@
         rating: '۵.۰',
         ratingNum: 5.0,
         featuredRank: 1,
-        pos: [27, 36],
-        lat: 35.8295,
-        lng: 50.9762
+        lat: 35.826,
+        lng: 50.976
       },
       {
         id: 's2',
@@ -2031,9 +2030,8 @@
         rating: '۵.۰',
         ratingNum: 5.0,
         featuredRank: 2,
-        pos: [18, 25],
-        lat: 35.8535,
-        lng: 50.9720
+        lat: 35.852,
+        lng: 50.967
       },
       {
         id: 's3',
@@ -2051,9 +2049,8 @@
         rating: '۴.۹',
         ratingNum: 4.9,
         featuredRank: 3,
-        pos: [33, 21],
-        lat: 35.8398,
-        lng: 51.0092
+        lat: 35.845,
+        lng: 51.002
       },
       {
         id: 's4',
@@ -2071,9 +2068,8 @@
         rating: '۵.۰',
         ratingNum: 5.0,
         featuredRank: 4,
-        pos: [25, 42],
-        lat: 35.8260,
-        lng: 50.9805
+        lat: 35.829,
+        lng: 50.981
       },
       {
         id: 's5',
@@ -2091,9 +2087,8 @@
         rating: '۴.۹',
         ratingNum: 4.9,
         featuredRank: 5,
-        pos: [13, 47],
-        lat: 35.8045,
-        lng: 50.9035
+        lat: 35.805,
+        lng: 50.905
       },
       {
         id: 's6',
@@ -2111,9 +2106,8 @@
         rating: '۴.۸',
         ratingNum: 4.8,
         featuredRank: 6,
-        pos: [36, 28],
-        lat: 35.8425,
-        lng: 51.0020
+        lat: 35.849,
+        lng: 51.007
       },
       {
         id: 's7',
@@ -2131,9 +2125,8 @@
         rating: '۴.۹',
         ratingNum: 4.9,
         featuredRank: 7,
-        pos: [16, 56],
-        lat: 35.8090,
-        lng: 50.9180
+        lat: 35.810,
+        lng: 50.917
       },
       {
         id: 's8',
@@ -2151,9 +2144,8 @@
         rating: '۵.۰',
         ratingNum: 5.0,
         featuredRank: 8,
-        pos: [56, 30],
-        lat: 35.7805,
-        lng: 51.3755
+        lat: 35.782,
+        lng: 51.375
       },
       {
         id: 's9',
@@ -2171,9 +2163,8 @@
         rating: '۴.۹',
         ratingNum: 4.9,
         featuredRank: 9,
-        pos: [67, 42],
-        lat: 35.7690,
-        lng: 51.4160
+        lat: 35.768,
+        lng: 51.418
       },
       {
         id: 's10',
@@ -2191,9 +2182,8 @@
         rating: '۴.۹',
         ratingNum: 4.9,
         featuredRank: 10,
-        pos: [61, 49],
-        lat: 35.7575,
-        lng: 51.4095
+        lat: 35.757,
+        lng: 51.410
       },
       {
         id: 's11',
@@ -2211,9 +2201,8 @@
         rating: '۵.۰',
         ratingNum: 5.0,
         featuredRank: 11,
-        pos: [69, 20],
-        lat: 35.8095,
-        lng: 51.4190
+        lat: 35.808,
+        lng: 51.415
       },
       {
         id: 's12',
@@ -2231,9 +2220,8 @@
         rating: '۴.۹',
         ratingNum: 4.9,
         featuredRank: 12,
-        pos: [82, 34],
-        lat: 36.3220,
-        lng: 59.5120
+        lat: 36.322,
+        lng: 59.505
       },
       {
         id: 's13',
@@ -2251,9 +2239,8 @@
         rating: '۴.۸',
         ratingNum: 4.8,
         featuredRank: 13,
-        pos: [85, 48],
-        lat: 36.2905,
-        lng: 59.5660
+        lat: 36.288,
+        lng: 59.568
       },
       {
         id: 's14',
@@ -2271,9 +2258,8 @@
         rating: '۵.۰',
         ratingNum: 5.0,
         featuredRank: 14,
-        pos: [48, 72],
-        lat: 32.6285,
-        lng: 51.6670
+        lat: 32.618,
+        lng: 51.668
       },
       {
         id: 's15',
@@ -2291,9 +2277,8 @@
         rating: '۴.۹',
         ratingNum: 4.9,
         featuredRank: 15,
-        pos: [56, 79],
-        lat: 32.6345,
-        lng: 51.6545
+        lat: 32.635,
+        lng: 51.656
       }
     ];
 
@@ -2324,7 +2309,7 @@
       pmu: 'آرایش دائم'
     };
 
-    var DEMO_CENTER = { lat: 35.8390, lng: 51.0065 };
+    var DEMO_CENTER = { lat: 35.845, lng: 51.002 };
 
     var state = {
       query: '',
@@ -2341,11 +2326,16 @@
       page: 1,
       pageSize: 9,
       selectedId: 's1',
-      zoom: 1,
-      panX: 0,
-      panY: 0,
-      moveSearch: true
+      moveSearch: true,
+      compareIds: []
     };
+
+    var leafletMap = null;
+    var markersLayer = null;
+    var markersById = {};
+    var userMarker = null;
+    var suppressMoveEndFilter = false;
+    var lastMapFilteredIds = '';
 
     // DOM Elements
     var searchForm = document.getElementById('dirSearchForm');
@@ -2379,9 +2369,8 @@
     var mapSideList = document.getElementById('mapSideList');
     var mapSideEmpty = document.getElementById('mapSideEmpty');
     var mapListCount = document.getElementById('mapListCount');
-    var mapCanvas = document.getElementById('mapCanvas');
-    var mapInner = document.getElementById('mapInner');
-    var mapPinsLayer = document.getElementById('mapPinsLayer');
+    var leafletMapEl = document.getElementById('leafletMap');
+    var mapFallbackNotice = document.getElementById('mapFallbackNotice');
     var moveSearchToggle = document.getElementById('moveSearchToggle');
     var mapLocateFloatBtn = document.getElementById('mapLocateFloatBtn');
     var mapZoomInBtn = document.getElementById('mapZoomIn');
@@ -2400,6 +2389,15 @@
     var previewRevealBtn = document.getElementById('mapPreviewRevealBtn');
     var previewCloseBtn = document.getElementById('mapPreviewClose');
     var previewRouteBtn = document.getElementById('mapPreviewRouteBtn');
+
+    var compareDock = document.getElementById('compareDock');
+    var compareCountText = document.getElementById('compareCountText');
+    var compareThumbs = document.getElementById('compareThumbs');
+    var compareClearBtn = document.getElementById('compareClearBtn');
+    var compareOpenBtn = document.getElementById('compareOpenBtn');
+    var compareModal = document.getElementById('compareModal');
+    var compareModalGrid = document.getElementById('compareModalGrid');
+    var compareModalClose = document.getElementById('compareModalClose');
 
     function toFaDigits(value) {
       var map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
@@ -2473,15 +2471,6 @@
       return list;
     }
 
-    function isPinInViewport(salon) {
-      if (!state.moveSearch || !mapCanvas) return true;
-      var w = mapCanvas.clientWidth || 720;
-      var h = mapCanvas.clientHeight || 620;
-      var sx = (salon.pos[0] - 50) * state.zoom + 50 + (state.panX / w) * 100;
-      var sy = (salon.pos[1] - 50) * state.zoom + 50 + (state.panY / h) * 100;
-      return sx >= -4 && sx <= 104 && sy >= -4 && sy <= 104;
-    }
-
     function updateSummaryUI(filtered) {
       var total = filtered.length;
       if (heroActiveCounter) {
@@ -2515,17 +2504,146 @@
       }
     }
 
+    function updateCompareUI() {
+      var pills = gridEl.querySelectorAll('.directory-compare-pill');
+      for (var i = 0; i < pills.length; i++) {
+        var cid = pills[i].getAttribute('data-compare-id');
+        var active = state.compareIds.indexOf(cid) !== -1;
+        pills[i].classList.toggle('active', active);
+        pills[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+        pills[i].innerHTML = active
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>در مقایسه</span>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>مقایسه</span>';
+      }
+
+      if (!compareDock) return;
+      var count = state.compareIds.length;
+      compareDock.hidden = count === 0;
+      if (compareCountText) {
+        compareCountText.textContent = toFaDigits(count) + ' از ۳ سالن';
+      }
+      if (compareThumbs) {
+        compareThumbs.innerHTML = state.compareIds.map(function (id) {
+          var s = SALONS.find(function (item) { return item.id === id; });
+          if (!s) return '';
+          return [
+            '<div class="compare-thumb-item">',
+            '  <img src="' + s.img + '" alt="' + s.name + '">',
+            '  <span class="compare-thumb-name">' + s.name + '</span>',
+            '  <button type="button" class="compare-thumb-remove" data-compare-remove="' + s.id + '" aria-label="حذف ' + s.name + '">',
+            '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+            '  </button>',
+            '</div>'
+          ].join('');
+        }).join('');
+      }
+    }
+
+    function toggleCompareSalon(id) {
+      var idx = state.compareIds.indexOf(id);
+      if (idx !== -1) {
+        state.compareIds.splice(idx, 1);
+      } else {
+        if (state.compareIds.length >= 3) {
+          showToast('حداکثر ۳ سالن را می‌توانید هم‌زمان مقایسه کنید.', 'error');
+          return;
+        }
+        state.compareIds.push(id);
+      }
+      updateCompareUI();
+      if (compareModal && !compareModal.hidden) {
+        if (state.compareIds.length === 0) {
+          closeCompareModal();
+        } else {
+          renderCompareModal();
+        }
+      }
+    }
+
+    function renderCompareModal() {
+      if (!compareModalGrid) return;
+      var salonsToCompare = state.compareIds.map(function (id) {
+        var found = SALONS.find(function (item) { return item.id === id; });
+        if (!found) return null;
+        var dist = haversineKm(state.userLatLng.lat, state.userLatLng.lng, found.lat, found.lng);
+        return Object.assign({}, found, { distanceKm: dist });
+      }).filter(Boolean);
+
+      compareModalGrid.style.setProperty('--compare-cols', String(Math.max(1, salonsToCompare.length)));
+      var showDist = state.nearMe || state.sort === 'nearest';
+
+      compareModalGrid.innerHTML = salonsToCompare.map(function (s) {
+        var distBlock = showDist
+          ? '<div class="compare-spec-block"><span class="compare-spec-label">فاصله تا شما</span><span class="compare-spec-val" style="color:var(--tm-magenta)">' + formatDistanceKm(s.distanceKm) + '</span></div>'
+          : '';
+        var tagsHtml = s.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+        return [
+          '<div class="compare-col-card">',
+          '  <div class="compare-col-media">',
+          '    <img src="' + s.img + '" alt="' + s.name + '">',
+          '    <button type="button" class="compare-col-remove" data-compare-remove="' + s.id + '" aria-label="حذف از مقایسه">',
+          '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+          '    </button>',
+          '  </div>',
+          '  <div class="compare-col-body">',
+          '    <div class="compare-col-head">',
+          '      <h3>' + s.name + '</h3>',
+          '      <span class="directory-rating-pill"><span class="star" aria-hidden="true">★</span><span>' + s.rating + '</span></span>',
+          '    </div>',
+          '    <div class="compare-spec-block">',
+          '      <span class="compare-spec-label">شهر و محله</span>',
+          '      <span class="compare-spec-val">' + s.city + '، ' + s.area + '</span>',
+          '    </div>',
+          distBlock,
+          '    <div class="compare-spec-block">',
+          '      <span class="compare-spec-label">تخصص‌ها و خدمات</span>',
+          '      <div class="directory-service-tags">' + tagsHtml + '</div>',
+          '    </div>',
+          '    <div class="compare-col-footer">',
+          '      <div class="directory-phone-row">',
+          '        <span class="directory-phone-num" dir="ltr">',
+          '          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+          '          <span class="dir-phone-text">' + s.maskedPhone + '</span>',
+          '        </span>',
+          '        <button type="button" class="directory-reveal-btn" data-full-phone="' + s.fullPhone + '">نمایش شماره</button>',
+          '      </div>',
+          '      <a class="directory-profile-btn" href="./salon.html">مشاهده پروفایل</a>',
+          '    </div>',
+          '  </div>',
+          '</div>'
+        ].join('');
+      }).join('');
+    }
+
+    function openCompareModal() {
+      if (!compareModal || state.compareIds.length === 0) return;
+      renderCompareModal();
+      compareModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCompareModal() {
+      if (!compareModal) return;
+      compareModal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
     function buildDirectoryCardHtml(s) {
       var showDist = state.nearMe || state.sort === 'nearest';
       var distHtml = showDist
         ? '<span class="directory-distance-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span>' + formatDistanceKm(s.distanceKm) + '</span></span>'
         : '';
       var tagsHtml = s.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+      var isCompared = state.compareIds.indexOf(s.id) !== -1;
+      var compareLabel = isCompared
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>در مقایسه</span>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>مقایسه</span>';
       return [
         '<article class="directory-card" data-id="' + s.id + '">',
         '  <div class="directory-media">',
         '    <img src="' + s.img + '" alt="تصویر نمونه سالن ' + s.name + '" decoding="async">',
         '    <span class="directory-gender-pill">زنانه</span>',
+        '    <button type="button" class="directory-compare-pill' + (isCompared ? ' active' : '') + '" data-compare-id="' + s.id + '" aria-pressed="' + (isCompared ? 'true' : 'false') + '">' + compareLabel + '</button>',
         '    <span class="directory-avatar-badge" aria-hidden="true">' + s.badge + '</span>',
         '  </div>',
         '  <div class="directory-card-body">',
@@ -2612,9 +2730,79 @@
       }
     }
 
-    function applyMapTransform() {
-      if (!mapInner) return;
-      mapInner.style.transform = 'translate(' + state.panX + 'px, ' + state.panY + 'px) scale(' + state.zoom + ')';
+    function createPinIcon(isActive) {
+      return L.divIcon({
+        className: 'tm-leaflet-pin-wrap',
+        html: '<div class="tm-leaflet-pin' + (isActive ? ' active' : '') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>',
+        iconSize: [32, 38],
+        iconAnchor: [16, 36]
+      });
+    }
+
+    function updateActiveMarkerIcons(activeId) {
+      Object.keys(markersById).forEach(function (id) {
+        var marker = markersById[id];
+        if (!marker) return;
+        marker.setIcon(createPinIcon(id === activeId));
+        marker.setZIndexOffset(id === activeId ? 600 : 0);
+      });
+    }
+
+    function updateUserMarkerOnMap() {
+      if (!leafletMap || typeof L === 'undefined') return;
+      if (state.nearMe) {
+        var icon = L.divIcon({
+          className: 'tm-leaflet-pin-wrap',
+          html: '<div class="tm-user-pulse-marker" title="موقعیت شما"></div>',
+          iconSize: [16, 16],
+          iconAnchor: [8, 8]
+        });
+        if (!userMarker) {
+          userMarker = L.marker([state.userLatLng.lat, state.userLatLng.lng], { icon: icon, interactive: false, zIndexOffset: 500 }).addTo(leafletMap);
+        } else {
+          userMarker.setLatLng([state.userLatLng.lat, state.userLatLng.lng]);
+          userMarker.setIcon(icon);
+        }
+      } else if (userMarker) {
+        leafletMap.removeLayer(userMarker);
+        userMarker = null;
+      }
+    }
+
+    function ensureLeafletMap() {
+      if (leafletMap) return true;
+      if (!leafletMapEl || typeof L === 'undefined') {
+        if (mapFallbackNotice) mapFallbackNotice.hidden = false;
+        return false;
+      }
+      if (mapFallbackNotice) mapFallbackNotice.hidden = true;
+
+      leafletMap = L.map(leafletMapEl, {
+        center: [35.826, 51.12],
+        zoom: 10,
+        zoomControl: false,
+        attributionControl: true
+      });
+
+      L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        subdomains: 'abc',
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(leafletMap);
+
+      markersLayer = L.layerGroup().addTo(leafletMap);
+
+      leafletMap.on('moveend', function () {
+        if (suppressMoveEndFilter) {
+          suppressMoveEndFilter = false;
+          return;
+        }
+        if (state.view === 'map' && state.moveSearch) {
+          renderSideListFromBounds(getFilteredSalons(), false);
+        }
+      });
+
+      return true;
     }
 
     function openPreviewForSalon(salon) {
@@ -2646,28 +2834,23 @@
       for (var i = 0; i < rows.length; i++) {
         rows[i].classList.toggle('selected', rows[i].getAttribute('data-id') === salon.id);
       }
-      var pins = mapPinsLayer.querySelectorAll('.map-pin');
-      for (var j = 0; j < pins.length; j++) {
-        pins[j].classList.toggle('active', pins[j].getAttribute('data-pin') === salon.id);
+      updateActiveMarkerIcons(salon.id);
+    }
+
+    function renderSideListFromBounds(filtered, openFirst) {
+      var visibleSalons = filtered;
+      if (leafletMap && state.moveSearch && typeof L !== 'undefined') {
+        var bounds = leafletMap.getBounds();
+        visibleSalons = filtered.filter(function (s) {
+          return bounds.contains([s.lat, s.lng]);
+        });
       }
-    }
 
-    function panToSalon(salon) {
-      if (!salon || !mapCanvas) return;
-      if (state.zoom <= 1 && state.panX === 0 && state.panY === 0) return;
-      var w = mapCanvas.clientWidth || 720;
-      var h = mapCanvas.clientHeight || 620;
-      var dxPct = 50 - salon.pos[0];
-      var dyPct = 50 - salon.pos[1];
-      state.panX = Math.max(-220, Math.min(220, (dxPct / 100) * w * state.zoom));
-      state.panY = Math.max(-180, Math.min(180, (dyPct / 100) * h * state.zoom));
-      applyMapTransform();
-    }
-
-    function renderMapView(filtered, openFirst) {
-      var visibleSalons = filtered.filter(isPinInViewport);
       mapListCount.textContent = toFaDigits(visibleSalons.length) + ' سالن';
       mapSideEmpty.hidden = visibleSalons.length > 0;
+      if (state.view === 'map') {
+        resultsSummary.textContent = toFaDigits(visibleSalons.length) + ' سالن روی نقشه';
+      }
 
       var showDist = state.nearMe || state.sort === 'nearest';
       mapSideList.innerHTML = visibleSalons.map(function (s) {
@@ -2689,20 +2872,65 @@
         ].join('');
       }).join('');
 
-      mapPinsLayer.innerHTML = filtered.map(function (s) {
-        var isActive = s.id === state.selectedId;
-        var inView = visibleSalons.some(function (v) { return v.id === s.id; });
-        return '<button class="map-pin' + (isActive ? ' active' : '') + (inView ? '' : ' hidden') + '" type="button" data-pin="' + s.id + '" style="left:' + s.pos[0] + '%;top:' + s.pos[1] + '%" aria-label="' + s.name + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>';
-      }).join('');
-
       var activeSalon = visibleSalons.find(function (s) { return s.id === state.selectedId; }) || visibleSalons[0];
       if (activeSalon) {
         if (openFirst !== false) {
           openPreviewForSalon(activeSalon);
         }
-      } else {
+      } else if (openFirst !== false) {
         previewCard.hidden = true;
       }
+    }
+
+    function syncLeafletMarkers(filtered, fitMap) {
+      var hasLeaflet = ensureLeafletMap();
+      var currentIds = filtered.map(function (s) { return s.id; }).join(',');
+      var shouldFit = fitMap || currentIds !== lastMapFilteredIds;
+      lastMapFilteredIds = currentIds;
+
+      if (hasLeaflet && markersLayer) {
+        markersLayer.clearLayers();
+        markersById = {};
+
+        filtered.forEach(function (salon) {
+          var marker = L.marker([salon.lat, salon.lng], {
+            icon: createPinIcon(salon.id === state.selectedId),
+            title: salon.name
+          });
+          marker.on('click', function () {
+            openPreviewForSalon(salon);
+            var targetRow = mapSideList.querySelector('.salon-row[data-id="' + salon.id + '"]');
+            if (targetRow) {
+              targetRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+          marker.addTo(markersLayer);
+          markersById[salon.id] = marker;
+        });
+
+        updateUserMarkerOnMap();
+
+        if (shouldFit && filtered.length > 0) {
+          var latLngs = filtered.map(function (s) { return [s.lat, s.lng]; });
+          if (state.nearMe) {
+            latLngs.push([state.userLatLng.lat, state.userLatLng.lng]);
+          }
+          var bounds = L.latLngBounds(latLngs);
+          suppressMoveEndFilter = true;
+          if (filtered.length === 1) {
+            leafletMap.flyTo([filtered[0].lat, filtered[0].lng], 14, { duration: 0.7 });
+          } else {
+            leafletMap.flyToBounds(bounds, { padding: [52, 52], maxZoom: 13, duration: 0.7 });
+          }
+          setTimeout(function () { suppressMoveEndFilter = false; }, 900);
+        }
+      }
+    }
+
+    function renderMapView(filtered, options) {
+      var opts = options || {};
+      syncLeafletMarkers(filtered, Boolean(opts.fitBounds));
+      renderSideListFromBounds(filtered, opts.openPreview !== false);
     }
 
     function renderAll(options) {
@@ -2711,7 +2939,7 @@
       updateSummaryUI(filtered);
       renderGridView(filtered);
       if (state.view === 'map') {
-        renderMapView(filtered, opts.openPreview);
+        renderMapView(filtered, { openPreview: opts.openPreview, fitBounds: opts.fitBounds });
       }
     }
 
@@ -2730,8 +2958,17 @@
       var filtered = getFilteredSalons();
       updateSummaryUI(filtered);
       if (isMap) {
-        applyMapTransform();
-        renderMapView(filtered, true);
+        renderMapView(filtered, { openPreview: true, fitBounds: true });
+        if (leafletMap) {
+          requestAnimationFrame(function () {
+            leafletMap.invalidateSize();
+            setTimeout(function () {
+              if (leafletMap) leafletMap.invalidateSize();
+            }, 180);
+          });
+        }
+      } else {
+        renderGridView(filtered);
       }
     }
 
@@ -2750,7 +2987,7 @@
         state.nearMeLabel = 'موقعیت شما: کرج، عظیمیه (نمایشی) — سالن‌ها بر اساس کمترین فاصله مرتب شدند';
         nearMeStatusText.textContent = state.nearMeLabel;
         state.page = 1;
-        renderAll();
+        renderAll({ fitBounds: state.view === 'map' });
       };
 
       if (navigator.geolocation) {
@@ -2775,7 +3012,7 @@
               state.nearMeLabel = 'موقعیت شما شناسایی شد — سالن‌ها بر اساس کمترین فاصله مرتب شدند';
               nearMeStatusText.textContent = state.nearMeLabel;
               state.page = 1;
-              renderAll();
+              renderAll({ fitBounds: state.view === 'map' });
               showToast('سالن‌های نزدیک به موقعیت شما مرتب شدند.');
             } else {
               finishFallback();
@@ -2809,7 +3046,7 @@
         sortSelect.value = 'recommended';
       }
       state.page = 1;
-      renderAll();
+      renderAll({ fitBounds: state.view === 'map' });
       showToast('حالت «نزدیک من» غیرفعال شد.');
     }
 
@@ -2821,9 +3058,6 @@
       state.chip = 'all';
       state.sort = 'recommended';
       state.page = 1;
-      state.zoom = 1;
-      state.panX = 0;
-      state.panY = 0;
 
       searchInput.value = '';
       citySelect.value = 'همه شهرها';
@@ -2846,12 +3080,11 @@
         });
       }
 
-      applyMapTransform();
-      renderAll();
+      renderAll({ fitBounds: true, openPreview: true });
       showToast('تمامی فیلترها پاک شدند.');
     }
 
-    // Hero 3D Radar Mouse Parallax
+    // Hero 3D Showcase Mouse Parallax
     var heroSection = document.getElementById('directory-hero');
     var radarStage = document.getElementById('heroRadarStage');
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2860,16 +3093,16 @@
         var rect = heroSection.getBoundingClientRect();
         var nx = (e.clientX - rect.left) / rect.width - 0.5;
         var ny = (e.clientY - rect.top) / rect.height - 0.5;
-        radarStage.style.setProperty('--px', (nx * 14).toFixed(1) + 'px');
+        radarStage.style.setProperty('--px', (nx * 16).toFixed(1) + 'px');
         radarStage.style.setProperty('--py', (ny * 10).toFixed(1) + 'px');
         radarStage.style.setProperty('--rx', (4 - ny * 8).toFixed(1) + 'deg');
-        radarStage.style.setProperty('--ry', (-6 + nx * 10).toFixed(1) + 'deg');
+        radarStage.style.setProperty('--ry', (8 + nx * 10).toFixed(1) + 'deg');
       });
       heroSection.addEventListener('mouseleave', function () {
         radarStage.style.setProperty('--px', '0px');
         radarStage.style.setProperty('--py', '0px');
         radarStage.style.setProperty('--rx', '4deg');
-        radarStage.style.setProperty('--ry', '-6deg');
+        radarStage.style.setProperty('--ry', '8deg');
       });
     }
 
@@ -2878,14 +3111,14 @@
       e.preventDefault();
       state.query = searchInput.value;
       state.page = 1;
-      renderAll();
+      renderAll({ fitBounds: true });
       smoothScrollToTarget(resultsToolbar);
     });
 
     searchInput.addEventListener('input', function () {
       state.query = searchInput.value;
       state.page = 1;
-      renderAll();
+      renderAll({ fitBounds: true });
     });
 
     citySelect.addEventListener('change', function () {
@@ -2893,17 +3126,13 @@
       state.area = 'همه محله‌ها';
       syncAreasForCity();
       state.page = 1;
-      state.zoom = 1;
-      state.panX = 0;
-      state.panY = 0;
-      applyMapTransform();
-      renderAll();
+      renderAll({ fitBounds: true, openPreview: true });
     });
 
     areaSelect.addEventListener('change', function () {
       state.area = areaSelect.value;
       state.page = 1;
-      renderAll();
+      renderAll({ fitBounds: true, openPreview: true });
     });
 
     categorySelect.addEventListener('change', function () {
@@ -2913,7 +3142,7 @@
         c.classList.toggle('active', c.getAttribute('data-chip') === 'all');
       });
       state.page = 1;
-      renderAll();
+      renderAll({ fitBounds: true });
     });
 
     quickChips.forEach(function (btn) {
@@ -2924,7 +3153,7 @@
         categorySelect.value = 'all';
         quickChips.forEach(function (c) { c.classList.toggle('active', c === btn); });
         state.page = 1;
-        renderAll();
+        renderAll({ fitBounds: true });
       });
     });
 
@@ -2946,7 +3175,7 @@
         state.radius = btn.getAttribute('data-radius') || 'all';
         radiusBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
         state.page = 1;
-        renderAll();
+        renderAll({ fitBounds: true });
       });
     });
 
@@ -2957,8 +3186,15 @@
     viewListBtn.addEventListener('click', function () { setView('list'); });
     viewMapBtn.addEventListener('click', function () { setView('map'); });
 
-    // Card Phone Reveal (Event Delegation on Grid)
+    // Card Phone Reveal & Compare Toggle (Event Delegation on Grid)
     gridEl.addEventListener('click', function (e) {
+      var compareBtn = e.target.closest('.directory-compare-pill');
+      if (compareBtn) {
+        var compareId = compareBtn.getAttribute('data-compare-id');
+        if (compareId) toggleCompareSalon(compareId);
+        return;
+      }
+
       var btn = e.target.closest('.directory-reveal-btn');
       if (!btn) return;
       var full = btn.getAttribute('data-full-phone');
@@ -2976,7 +3212,63 @@
       }
     });
 
-    // Map Bidirectional Interactions
+    // Compare Dock & Modal Events
+    if (compareThumbs) {
+      compareThumbs.addEventListener('click', function (e) {
+        var removeBtn = e.target.closest('[data-compare-remove]');
+        if (!removeBtn) return;
+        toggleCompareSalon(removeBtn.getAttribute('data-compare-remove'));
+      });
+    }
+    if (compareClearBtn) {
+      compareClearBtn.addEventListener('click', function () {
+        state.compareIds = [];
+        updateCompareUI();
+        closeCompareModal();
+      });
+    }
+    if (compareOpenBtn) {
+      compareOpenBtn.addEventListener('click', openCompareModal);
+    }
+    if (compareModalClose) {
+      compareModalClose.addEventListener('click', closeCompareModal);
+    }
+    if (compareModal) {
+      compareModal.addEventListener('click', function (e) {
+        if (e.target === compareModal) {
+          closeCompareModal();
+          return;
+        }
+        var removeBtn = e.target.closest('[data-compare-remove]');
+        if (removeBtn) {
+          toggleCompareSalon(removeBtn.getAttribute('data-compare-remove'));
+          return;
+        }
+        var revBtn = e.target.closest('.directory-reveal-btn');
+        if (revBtn) {
+          var full = revBtn.getAttribute('data-full-phone');
+          var row = revBtn.closest('.directory-phone-row');
+          var textEl = row ? row.querySelector('.dir-phone-text') : null;
+          if (textEl && full) {
+            textEl.textContent = full;
+            revBtn.textContent = 'کپی شد';
+            revBtn.disabled = true;
+            revBtn.style.opacity = '0.72';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(full).catch(function () {});
+            }
+            showToast('شماره تماس سالن نمایش داده شد.');
+          }
+        }
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && compareModal && !compareModal.hidden) {
+        closeCompareModal();
+      }
+    });
+
+    // Map Side-List Click -> Smooth Leaflet flyTo & Open Preview Card
     mapSideList.addEventListener('click', function (e) {
       if (e.target.closest('a')) return;
       var row = e.target.closest('.salon-row');
@@ -2986,25 +3278,12 @@
       if (salon) {
         var dist = haversineKm(state.userLatLng.lat, state.userLatLng.lng, salon.lat, salon.lng);
         salon = Object.assign({}, salon, { distanceKm: dist });
-        panToSalon(salon);
-        openPreviewForSalon(salon);
-      }
-    });
-
-    mapPinsLayer.addEventListener('click', function (e) {
-      var pin = e.target.closest('.map-pin');
-      if (!pin) return;
-      e.stopPropagation();
-      var id = pin.getAttribute('data-pin');
-      var salon = SALONS.find(function (s) { return s.id === id; });
-      if (salon) {
-        var dist = haversineKm(state.userLatLng.lat, state.userLatLng.lng, salon.lat, salon.lng);
-        salon = Object.assign({}, salon, { distanceKm: dist });
-        openPreviewForSalon(salon);
-        var targetRow = mapSideList.querySelector('.salon-row[data-id="' + id + '"]');
-        if (targetRow) {
-          targetRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (leafletMap) {
+          suppressMoveEndFilter = true;
+          leafletMap.flyTo([salon.lat, salon.lng], 14, { duration: 0.8 });
+          setTimeout(function () { suppressMoveEndFilter = false; }, 1000);
         }
+        openPreviewForSalon(salon);
       }
     });
 
@@ -3032,73 +3311,31 @@
 
     moveSearchToggle.addEventListener('change', function () {
       state.moveSearch = moveSearchToggle.checked;
-      renderMapView(getFilteredSalons(), false);
+      renderSideListFromBounds(getFilteredSalons(), false);
     });
 
     mapLocateFloatBtn.addEventListener('click', function () {
-      state.zoom = 1.25;
-      state.panX = 110;
-      state.panY = 120;
-      applyMapTransform();
       activateNearMe();
+      if (leafletMap) {
+        suppressMoveEndFilter = true;
+        leafletMap.flyTo([state.userLatLng.lat, state.userLatLng.lng], 13, { duration: 0.8 });
+        setTimeout(function () { suppressMoveEndFilter = false; }, 1000);
+      }
     });
 
     mapZoomInBtn.addEventListener('click', function () {
-      state.zoom = Math.min(1.85, Math.round((state.zoom + 0.16) * 100) / 100);
-      applyMapTransform();
-      if (state.moveSearch) renderMapView(getFilteredSalons(), false);
+      if (leafletMap) leafletMap.zoomIn();
     });
 
     mapZoomOutBtn.addEventListener('click', function () {
-      state.zoom = Math.max(0.85, Math.round((state.zoom - 0.16) * 100) / 100);
-      if (state.zoom <= 1) {
-        state.panX = 0;
-        state.panY = 0;
-      }
-      applyMapTransform();
-      if (state.moveSearch) renderMapView(getFilteredSalons(), false);
+      if (leafletMap) leafletMap.zoomOut();
     });
 
     mapZoomResetBtn.addEventListener('click', function () {
-      state.zoom = 1;
-      state.panX = 0;
-      state.panY = 0;
-      applyMapTransform();
-      renderMapView(getFilteredSalons(), true);
-    });
-
-    // Pointer Drag Pan on Map Canvas
-    var dragging = false;
-    var dragStartX = 0;
-    var dragStartY = 0;
-    var panStartX = 0;
-    var panStartY = 0;
-
-    mapCanvas.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('.map-pin, .map-top-bar, .map-controls, .map-preview-card')) return;
-      dragging = true;
-      dragStartX = e.clientX;
-      dragStartY = e.clientY;
-      panStartX = state.panX;
-      panStartY = state.panY;
-      mapCanvas.classList.add('grabbing');
-    });
-
-    window.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      var dx = e.clientX - dragStartX;
-      var dy = e.clientY - dragStartY;
-      state.panX = Math.max(-280, Math.min(280, panStartX + dx));
-      state.panY = Math.max(-220, Math.min(220, panStartY + dy));
-      applyMapTransform();
-    });
-
-    window.addEventListener('pointerup', function () {
-      if (!dragging) return;
-      dragging = false;
-      mapCanvas.classList.remove('grabbing');
-      if (state.moveSearch && state.view === 'map') {
-        renderMapView(getFilteredSalons(), false);
+      var filtered = getFilteredSalons();
+      if (leafletMap && typeof L !== 'undefined' && filtered.length > 0) {
+        var bounds = L.latLngBounds(filtered.map(function (s) { return [s.lat, s.lng]; }));
+        leafletMap.flyToBounds(bounds, { padding: [52, 52], maxZoom: 13, duration: 0.7 });
       }
     });
 
@@ -3113,7 +3350,7 @@
           state.area = 'همه محله‌ها';
           syncAreasForCity();
           state.page = 1;
-          renderAll();
+          renderAll({ fitBounds: true, openPreview: true });
         }
       });
     }
@@ -3148,6 +3385,8 @@
       searchInput.value = urlQuery;
     }
 
+    updateCompareUI();
+
     if (urlView === 'map') {
       setView('map');
     } else {
@@ -3156,7 +3395,7 @@
 
     if (urlNear === '1') {
       activateNearMe();
-    } else {
+    } else if (urlView !== 'map') {
       renderAll({ openPreview: true });
     }
   }
