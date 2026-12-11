@@ -1989,6 +1989,1178 @@
     }
   }
 
+  // --- Comprehensive Salons Directory & Split Map Page (salons.html) ---
+  function initSalonsDirectoryPage() {
+    var gridEl = document.getElementById('dirGrid');
+    if (!gridEl) return;
+
+    var SALONS = [
+      {
+        id: 's1',
+        name: 'سالن زیبایی سمیه بانو',
+        city: 'کرج',
+        area: 'جهانشهر',
+        address: 'کرج، جهانشهر، بلوار مولانا، نبش کسری شمالی، ساختمان آفتاب',
+        categories: ['hair', 'makeup', 'pmu'],
+        chips: ['balayage', 'bridal', 'pmu'],
+        tags: ['رنگ و بالیاژ', 'احیا و کراتین', 'میکاپ'],
+        maskedPhone: '۰۹۱۲ *** ۹۱۲۰',
+        fullPhone: '۰۹۱۲ ۶۶۴ ۹۱۲۰',
+        img: './images/salon-hero.webp',
+        badge: 'س',
+        rating: '۵.۰',
+        ratingNum: 5.0,
+        featuredRank: 1,
+        pos: [27, 36],
+        lat: 35.8295,
+        lng: 50.9762
+      },
+      {
+        id: 's2',
+        name: 'آتلیه مو رخ‌نگار',
+        city: 'کرج',
+        area: 'گوهردشت',
+        address: 'کرج، گوهردشت، بلوار آزادی، بین خیابان هفتم و هشتم غربی',
+        categories: ['hair'],
+        chips: ['balayage'],
+        tags: ['بالیاژ روسی', 'آمبره', 'هیرتراپی'],
+        maskedPhone: '۰۹۱۲ *** ۴۰۷۲',
+        fullPhone: '۰۹۱۲ ۳۶۴ ۴۰۷۲',
+        img: './images/hair-balayage.webp',
+        badge: 'ر',
+        rating: '۵.۰',
+        ratingNum: 5.0,
+        featuredRank: 2,
+        pos: [18, 25],
+        lat: 35.8535,
+        lng: 50.9720
+      },
+      {
+        id: 's3',
+        name: 'استودیو ناخن ماهور',
+        city: 'کرج',
+        area: 'عظیمیه',
+        address: 'کرج، عظیمیه، بلوار طالقانی شمالی، نبش خیابان نسترن، پلاک ۱۸',
+        categories: ['nails', 'lashes'],
+        chips: ['nails', 'lash'],
+        tags: ['کاشت ژل', 'طراحی فرنچ', 'لمینت ناخن'],
+        maskedPhone: '۰۹۱۹ *** ۸۴۷۴',
+        fullPhone: '۰۹۱۹ ۲۶۵ ۸۴۷۴',
+        img: './images/nail-art.webp',
+        badge: 'م',
+        rating: '۴.۹',
+        ratingNum: 4.9,
+        featuredRank: 3,
+        pos: [33, 21],
+        lat: 35.8398,
+        lng: 51.0092
+      },
+      {
+        id: 's4',
+        name: 'سالن عروس پرنسا',
+        city: 'کرج',
+        area: 'جهانشهر',
+        address: 'کرج، جهانشهر، میدان مدنی، خیابان ارکیده، پلاک ۴۲، طبقه ۲',
+        categories: ['makeup', 'hair'],
+        chips: ['bridal'],
+        tags: ['میکاپ VIP عروس', 'شینیون اروپایی'],
+        maskedPhone: '۰۹۱۲ *** ۵۱۱۸',
+        fullPhone: '۰۹۱۲ ۴۰۸ ۵۱۱۸',
+        img: './images/bridal-makeup.webp',
+        badge: 'پ',
+        rating: '۵.۰',
+        ratingNum: 5.0,
+        featuredRank: 4,
+        pos: [25, 42],
+        lat: 35.8260,
+        lng: 50.9805
+      },
+      {
+        id: 's5',
+        name: 'کلینیک زیبایی رز سفید',
+        city: 'کرج',
+        area: 'مهرشهر',
+        address: 'کرج، مهرشهر، بلوار شهرداری، فاز ۲، نبش خیابان ۲۱۲ غربی',
+        categories: ['skin'],
+        chips: ['facial'],
+        tags: ['فیشیال تخصصی', 'پاکسازی پوست', 'آبرسانی'],
+        maskedPhone: '۰۹۳۵ *** ۲۱۹۰',
+        fullPhone: '۰۹۳۵ ۷۴۱ ۲۱۹۰',
+        img: './images/facial-skincare.webp',
+        badge: 'ر',
+        rating: '۴.۹',
+        ratingNum: 4.9,
+        featuredRank: 5,
+        pos: [13, 47],
+        lat: 35.8045,
+        lng: 50.9035
+      },
+      {
+        id: 's6',
+        name: 'استودیو مژه و ابرو پرنیان',
+        city: 'کرج',
+        area: 'عظیمیه',
+        address: 'کرج، عظیمیه، میدان مهران، برج میلاد، طبقه چهارم، واحد ۱۱',
+        categories: ['lashes', 'pmu'],
+        chips: ['lash', 'pmu'],
+        tags: ['لیفت مژه', 'اکستنشن والیوم', 'لمینت ابرو'],
+        maskedPhone: '۰۹۱۰ *** ۳۳۸۱',
+        fullPhone: '۰۹۱۰ ۹۴۲ ۳۳۸۱',
+        img: './images/lash-brow.webp',
+        badge: 'پ',
+        rating: '۴.۸',
+        ratingNum: 4.8,
+        featuredRank: 6,
+        pos: [36, 28],
+        lat: 35.8425,
+        lng: 51.0020
+      },
+      {
+        id: 's7',
+        name: 'آکادمی زیبایی تارا',
+        city: 'کرج',
+        area: 'مهرشهر',
+        address: 'کرج، مهرشهر، بلوار ارم، روبه‌روی باغ سیب، مجتمع یاس',
+        categories: ['hair', 'nails'],
+        chips: ['balayage', 'nails'],
+        tags: ['کراتینه سرد', 'بوتاکس مو', 'کاشت ناخن'],
+        maskedPhone: '۰۹۱۲ *** ۷۷۴۵',
+        fullPhone: '۰۹۱۲ ۲۶۳ ۷۷۴۵',
+        img: './images/hair-keratin.webp',
+        badge: 'ت',
+        rating: '۴.۹',
+        ratingNum: 4.9,
+        featuredRank: 7,
+        pos: [16, 56],
+        lat: 35.8090,
+        lng: 50.9180
+      },
+      {
+        id: 's8',
+        name: 'آتلیه زیبایی رز آبی',
+        city: 'تهران',
+        area: 'سعادت‌آباد',
+        address: 'تهران، سعادت‌آباد، بلوار دریا، نبش خیابان مطهری، پلاک ۶۴',
+        categories: ['hair', 'makeup'],
+        chips: ['balayage', 'bridal'],
+        tags: ['آمبره روسی', 'بالیاژ', 'احیای مو'],
+        maskedPhone: '۰۹۱۲ *** ۸۸۳۰',
+        fullPhone: '۰۹۱۲ ۳۱۴ ۸۸۳۰',
+        img: './images/hair-balayage.webp',
+        badge: 'ر',
+        rating: '۵.۰',
+        ratingNum: 5.0,
+        featuredRank: 8,
+        pos: [56, 30],
+        lat: 35.7805,
+        lng: 51.3755
+      },
+      {
+        id: 's9',
+        name: 'استودیو ماهور جردن',
+        city: 'تهران',
+        area: 'جردن',
+        address: 'تهران، بلوار ناهید شرقی، خیابان جردن، برج صبا، طبقه ۳',
+        categories: ['nails', 'lashes'],
+        chips: ['nails', 'lash'],
+        tags: ['کاشت ناخن', 'لیفت مژه', 'ژلیش روسی'],
+        maskedPhone: '۰۹۱۲ *** ۶۵۰۴',
+        fullPhone: '۰۹۱۲ ۷۹۰ ۶۵۰۴',
+        img: './images/nail-art.webp',
+        badge: 'م',
+        rating: '۴.۹',
+        ratingNum: 4.9,
+        featuredRank: 9,
+        pos: [67, 42],
+        lat: 35.7690,
+        lng: 51.4160
+      },
+      {
+        id: 's10',
+        name: 'خانه زیبایی و آرایش دائم ونک',
+        city: 'تهران',
+        area: 'ونک',
+        address: 'تهران، میدان ونک، خیابان ملاصدرا، نبش شیراز شمالی، پلاک ۵۲',
+        categories: ['pmu', 'lashes', 'skin'],
+        chips: ['pmu', 'lash', 'facial'],
+        tags: ['میکروبلیدینگ', 'شیدینگ لب', 'فیشیال'],
+        maskedPhone: '۰۹۱۹ *** ۴۲۱۰',
+        fullPhone: '۰۹۱۹ ۶۵۳ ۴۲۱۰',
+        img: './images/specialist-elham.webp',
+        badge: 'و',
+        rating: '۴.۹',
+        ratingNum: 4.9,
+        featuredRank: 10,
+        pos: [61, 49],
+        lat: 35.7575,
+        lng: 51.4095
+      },
+      {
+        id: 's11',
+        name: 'عمارت عروس زعفرانیه',
+        city: 'تهران',
+        area: 'زعفرانیه',
+        address: 'تهران، زعفرانیه، خیابان مقدس اردبیلی، نبش پسیان، پلاک ۱۹',
+        categories: ['makeup', 'hair'],
+        chips: ['bridal', 'balayage'],
+        tags: ['پکیج VIP عروس', 'گریم تخصصی', 'شینیون'],
+        maskedPhone: '۰۹۱۰ *** ۹۹۱۷',
+        fullPhone: '۰۹۱۰ ۴۳۸ ۹۹۱۷',
+        img: './images/bridal-makeup.webp',
+        badge: 'ز',
+        rating: '۵.۰',
+        ratingNum: 5.0,
+        featuredRank: 11,
+        pos: [69, 20],
+        lat: 35.8095,
+        lng: 51.4190
+      },
+      {
+        id: 's12',
+        name: 'مرکز زیبایی آوا',
+        city: 'مشهد',
+        area: 'وکیل‌آباد',
+        address: 'مشهد، بلوار وکیل‌آباد، بین هاشمیه و هنرستان، پلاک ۲۴',
+        categories: ['skin', 'makeup'],
+        chips: ['facial', 'bridal'],
+        tags: ['فیشیال تخصصی', 'لیزر و جوانسازی', 'میکاپ'],
+        maskedPhone: '۰۹۱۵ *** ۲۸۴۰',
+        fullPhone: '۰۹۱۵ ۳۱۲ ۲۸۴۰',
+        img: './images/laser-clinic.webp',
+        badge: 'آ',
+        rating: '۴.۹',
+        ratingNum: 4.9,
+        featuredRank: 12,
+        pos: [82, 34],
+        lat: 36.3220,
+        lng: 59.5120
+      },
+      {
+        id: 's13',
+        name: 'استودیو تخصصی مو و ناخن الینا',
+        city: 'مشهد',
+        area: 'احمدآباد',
+        address: 'مشهد، بلوار احمدآباد، خیابان عارف، نبش عارف ۴، طبقه ۲',
+        categories: ['hair', 'nails'],
+        chips: ['balayage', 'nails'],
+        tags: ['رنگ و بالیاژ', 'کاشت ناخن', 'پدیکور'],
+        maskedPhone: '۰۹۱۵ *** ۷۳۹۱',
+        fullPhone: '۰۹۱۵ ۵۰۴ ۷۳۹۱',
+        img: './images/hair-keratin.webp',
+        badge: 'ا',
+        rating: '۴.۸',
+        ratingNum: 4.8,
+        featuredRank: 13,
+        pos: [85, 48],
+        lat: 36.2905,
+        lng: 59.5660
+      },
+      {
+        id: 's14',
+        name: 'استودیو زیبایی ترمه',
+        city: 'اصفهان',
+        area: 'مرداویج',
+        address: 'اصفهان، خیابان مرداویج، شیخ صدوق جنوبی، کوچه ۱۲',
+        categories: ['hair', 'makeup'],
+        chips: ['balayage', 'bridal'],
+        tags: ['میکاپ عروس', 'رنگ و لایت', 'شینیون'],
+        maskedPhone: '۰۹۱۳ *** ۵۷۲۰',
+        fullPhone: '۰۹۱۳ ۴۱۱ ۵۷۲۰',
+        img: './images/salon-interior-2.webp',
+        badge: 'ت',
+        rating: '۵.۰',
+        ratingNum: 5.0,
+        featuredRank: 14,
+        pos: [48, 72],
+        lat: 32.6285,
+        lng: 51.6670
+      },
+      {
+        id: 's15',
+        name: 'کلینیک پوست و زیبایی جلفا',
+        city: 'اصفهان',
+        area: 'جلفا',
+        address: 'اصفهان، محله جلفا، خیابان نظر میانی، مجتمع رز، واحد ۸',
+        categories: ['skin', 'pmu', 'lashes'],
+        chips: ['facial', 'pmu', 'lash'],
+        tags: ['فیشیال پوست', 'آرایش دائم', 'لیفت مژه'],
+        maskedPhone: '۰۹۱۳ *** ۶۱۲۸',
+        fullPhone: '۰۹۱۳ ۸۴۹ ۶۱۲۸',
+        img: './images/facial-skincare.webp',
+        badge: 'ج',
+        rating: '۴.۹',
+        ratingNum: 4.9,
+        featuredRank: 15,
+        pos: [56, 79],
+        lat: 32.6345,
+        lng: 51.6545
+      }
+    ];
+
+    var CITY_AREAS = {
+      'کرج': ['گوهردشت', 'عظیمیه', 'جهانشهر', 'مهرشهر'],
+      'تهران': ['سعادت‌آباد', 'جردن', 'ونک', 'زعفرانیه'],
+      'مشهد': ['وکیل‌آباد', 'احمدآباد'],
+      'اصفهان': ['مرداویج', 'جلفا']
+    };
+
+    var CATEGORY_LABELS = {
+      all: 'همه خدمات',
+      hair: 'خدمات مو',
+      nails: 'خدمات ناخن',
+      makeup: 'میکاپ و عروس',
+      skin: 'پوست و فیشیال',
+      lashes: 'ابرو و مژه',
+      pmu: 'آرایش دائم'
+    };
+
+    var CHIP_LABELS = {
+      all: 'همه',
+      balayage: 'رنگ و بالیاژ',
+      nails: 'کاشت ناخن',
+      bridal: 'میکاپ عروس',
+      facial: 'فیشیال پوست',
+      lash: 'لیفت و لمینت مژه',
+      pmu: 'آرایش دائم'
+    };
+
+    var DEMO_CENTER = { lat: 35.8390, lng: 51.0065 };
+
+    var state = {
+      query: '',
+      city: 'همه شهرها',
+      area: 'همه محله‌ها',
+      category: 'all',
+      chip: 'all',
+      sort: 'recommended',
+      nearMe: false,
+      radius: 'all',
+      userLatLng: { lat: DEMO_CENTER.lat, lng: DEMO_CENTER.lng },
+      nearMeLabel: 'موقعیت شما: کرج، عظیمیه (نمایشی) — سالن‌ها بر اساس کمترین فاصله مرتب شدند',
+      view: 'list',
+      page: 1,
+      pageSize: 9,
+      selectedId: 's1',
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      moveSearch: true
+    };
+
+    // DOM Elements
+    var searchForm = document.getElementById('dirSearchForm');
+    var searchInput = document.getElementById('dirSearchInput');
+    var citySelect = document.getElementById('dirCitySelect');
+    var areaSelect = document.getElementById('dirAreaSelect');
+    var categorySelect = document.getElementById('dirCategorySelect');
+    var sortSelect = document.getElementById('dirSortSelect');
+    var nearMeBtn = document.getElementById('nearMeBtn');
+    var nearMeBar = document.getElementById('nearMeBar');
+    var nearMeStatusText = document.getElementById('nearMeStatusText');
+    var radiusBtns = Array.prototype.slice.call(document.querySelectorAll('.near-radius-btn'));
+    var exitNearMeBtn = document.getElementById('exitNearMeBtn');
+    var quickChips = Array.prototype.slice.call(document.querySelectorAll('.quick-chip'));
+    var clearFiltersBtn = document.getElementById('clearFiltersBtn');
+    var emptyResetBtn = document.getElementById('emptyResetBtn');
+    var mapEmptyResetBtn = document.getElementById('mapEmptyResetBtn');
+
+    var heroActiveCounter = document.getElementById('heroActiveCounter');
+    var resultsToolbar = document.getElementById('resultsToolbar');
+    var resultsSummary = document.getElementById('resultsSummary');
+    var activeContextBadge = document.getElementById('activeContextBadge');
+
+    var viewListBtn = document.getElementById('viewListBtn');
+    var viewMapBtn = document.getElementById('viewMapBtn');
+    var gridView = document.getElementById('gridView');
+    var mapView = document.getElementById('mapView');
+    var emptyStateEl = document.getElementById('dirEmptyState');
+    var paginationEl = document.getElementById('dirPagination');
+
+    var mapSideList = document.getElementById('mapSideList');
+    var mapSideEmpty = document.getElementById('mapSideEmpty');
+    var mapListCount = document.getElementById('mapListCount');
+    var mapCanvas = document.getElementById('mapCanvas');
+    var mapInner = document.getElementById('mapInner');
+    var mapPinsLayer = document.getElementById('mapPinsLayer');
+    var moveSearchToggle = document.getElementById('moveSearchToggle');
+    var mapLocateFloatBtn = document.getElementById('mapLocateFloatBtn');
+    var mapZoomInBtn = document.getElementById('mapZoomIn');
+    var mapZoomOutBtn = document.getElementById('mapZoomOut');
+    var mapZoomResetBtn = document.getElementById('mapZoomReset');
+
+    var previewCard = document.getElementById('mapPreviewCard');
+    var previewImg = document.getElementById('mapPreviewImg');
+    var previewBadge = document.getElementById('mapPreviewBadge');
+    var previewDist = document.getElementById('mapPreviewDist');
+    var previewRating = document.getElementById('mapPreviewRating');
+    var previewTitle = document.getElementById('mapPreviewTitle');
+    var previewAddress = document.getElementById('mapPreviewAddress');
+    var previewTags = document.getElementById('mapPreviewTags');
+    var previewPhoneText = document.getElementById('mapPreviewPhoneText');
+    var previewRevealBtn = document.getElementById('mapPreviewRevealBtn');
+    var previewCloseBtn = document.getElementById('mapPreviewClose');
+    var previewRouteBtn = document.getElementById('mapPreviewRouteBtn');
+
+    function toFaDigits(value) {
+      var map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(value).replace(/\d/g, function (d) { return map[Number(d)]; });
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      var R = 6371;
+      var dLat = (lat2 - lat1) * Math.PI / 180;
+      var dLng = (lng2 - lng1) * Math.PI / 180;
+      var a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function formatDistanceKm(km) {
+      var rounded = km < 10 ? Math.round(km * 10) / 10 : Math.round(km);
+      return toFaDigits(rounded) + ' کیلومتر تا شما';
+    }
+
+    function syncAreasForCity() {
+      var areas = state.city === 'همه شهرها'
+        ? Object.keys(CITY_AREAS).reduce(function (acc, c) { return acc.concat(CITY_AREAS[c]); }, [])
+        : (CITY_AREAS[state.city] || []);
+      areaSelect.innerHTML = '<option value="همه محله‌ها">همه محله‌ها</option>' +
+        areas.map(function (a) { return '<option value="' + a + '">' + a + '</option>'; }).join('');
+      if (areas.indexOf(state.area) !== -1) {
+        areaSelect.value = state.area;
+      } else {
+        state.area = 'همه محله‌ها';
+        areaSelect.value = 'همه محله‌ها';
+      }
+    }
+
+    function getFilteredSalons() {
+      var q = state.query.trim().toLowerCase();
+      var list = SALONS.map(function (s) {
+        var dist = haversineKm(state.userLatLng.lat, state.userLatLng.lng, s.lat, s.lng);
+        return Object.assign({}, s, { distanceKm: dist });
+      }).filter(function (s) {
+        if (state.city !== 'همه شهرها' && s.city !== state.city) return false;
+        if (state.area !== 'همه محله‌ها' && s.area !== state.area) return false;
+        if (state.category !== 'all' && s.categories.indexOf(state.category) === -1) return false;
+        if (state.chip !== 'all' && s.chips.indexOf(state.chip) === -1) return false;
+        if (state.nearMe && state.radius !== 'all') {
+          var maxKm = Number(state.radius);
+          if (s.distanceKm > maxKm) return false;
+        }
+        if (q) {
+          var haystack = (s.name + ' ' + s.city + ' ' + s.area + ' ' + s.address + ' ' + s.tags.join(' ')).toLowerCase();
+          var tokens = q.split(/\s+/).filter(Boolean);
+          var matched = tokens.every(function (t) { return haystack.indexOf(t) !== -1; });
+          if (!matched) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === 'nearest' || state.nearMe && state.sort === 'recommended') {
+        list.sort(function (a, b) { return a.distanceKm - b.distanceKm; });
+      } else if (state.sort === 'rating') {
+        list.sort(function (a, b) {
+          if (b.ratingNum !== a.ratingNum) return b.ratingNum - a.ratingNum;
+          return a.featuredRank - b.featuredRank;
+        });
+      } else {
+        list.sort(function (a, b) { return a.featuredRank - b.featuredRank; });
+      }
+
+      return list;
+    }
+
+    function isPinInViewport(salon) {
+      if (!state.moveSearch || !mapCanvas) return true;
+      var w = mapCanvas.clientWidth || 720;
+      var h = mapCanvas.clientHeight || 620;
+      var sx = (salon.pos[0] - 50) * state.zoom + 50 + (state.panX / w) * 100;
+      var sy = (salon.pos[1] - 50) * state.zoom + 50 + (state.panY / h) * 100;
+      return sx >= -4 && sx <= 104 && sy >= -4 && sy <= 104;
+    }
+
+    function updateSummaryUI(filtered) {
+      var total = filtered.length;
+      if (heroActiveCounter) {
+        heroActiveCounter.textContent = toFaDigits(total) + ' سالن فعال';
+      }
+
+      var contextParts = [];
+      contextParts.push(state.city === 'همه شهرها' ? 'همه شهرها' : state.city + (state.area !== 'همه محله‌ها' ? '، ' + state.area : ''));
+      if (state.chip !== 'all') {
+        contextParts.push(CHIP_LABELS[state.chip] || 'خدمت انتخابی');
+      } else {
+        contextParts.push(CATEGORY_LABELS[state.category] || 'همه خدمات');
+      }
+      if (state.nearMe) {
+        contextParts.push(state.radius === 'all' ? 'اطراف من' : 'تا ' + toFaDigits(state.radius) + ' کیلومتر');
+      }
+      if (activeContextBadge) {
+        activeContextBadge.textContent = contextParts.join(' · ');
+      }
+
+      if (state.view === 'list') {
+        if (!total) {
+          resultsSummary.textContent = '۰ سالن یافت شد';
+        } else {
+          var start = (state.page - 1) * state.pageSize + 1;
+          var end = Math.min(total, state.page * state.pageSize);
+          resultsSummary.textContent = 'نمایش ' + toFaDigits(start) + ' تا ' + toFaDigits(end) + ' از ' + toFaDigits(total) + ' سالن';
+        }
+      } else {
+        resultsSummary.textContent = toFaDigits(total) + ' سالن روی نقشه';
+      }
+    }
+
+    function buildDirectoryCardHtml(s) {
+      var showDist = state.nearMe || state.sort === 'nearest';
+      var distHtml = showDist
+        ? '<span class="directory-distance-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg><span>' + formatDistanceKm(s.distanceKm) + '</span></span>'
+        : '';
+      var tagsHtml = s.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+      return [
+        '<article class="directory-card" data-id="' + s.id + '">',
+        '  <div class="directory-media">',
+        '    <img src="' + s.img + '" alt="تصویر نمونه سالن ' + s.name + '" decoding="async">',
+        '    <span class="directory-gender-pill">زنانه</span>',
+        '    <span class="directory-avatar-badge" aria-hidden="true">' + s.badge + '</span>',
+        '  </div>',
+        '  <div class="directory-card-body">',
+        '    <div class="directory-top-row">',
+        distHtml,
+        '      <span class="directory-rating-pill"><span class="star" aria-hidden="true">★</span><span>' + s.rating + '</span></span>',
+        '    </div>',
+        '    <h3 class="directory-salon-name">' + s.name + '</h3>',
+        '    <p class="directory-address">',
+        '      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+        '      <span>' + s.address + '</span>',
+        '    </p>',
+        '    <div class="directory-service-tags">' + tagsHtml + '</div>',
+        '    <div class="directory-phone-row">',
+        '      <span class="directory-phone-num" dir="ltr">',
+        '        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+        '        <span class="dir-phone-text">' + s.maskedPhone + '</span>',
+        '      </span>',
+        '      <button type="button" class="directory-reveal-btn" data-full-phone="' + s.fullPhone + '">نمایش شماره</button>',
+        '    </div>',
+        '    <div class="directory-actions">',
+        '      <a class="directory-profile-btn" href="./salon.html">مشاهده پروفایل</a>',
+        '      <a class="directory-ig-btn" href="./salon.html" aria-label="اینستاگرام ' + s.name + '">',
+        '        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+        '      </a>',
+        '    </div>',
+        '  </div>',
+        '</article>'
+      ].join('');
+    }
+
+    function renderGridView(filtered) {
+      var pages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+      state.page = Math.min(state.page, pages);
+      var startIdx = (state.page - 1) * state.pageSize;
+      var visible = filtered.slice(startIdx, startIdx + state.pageSize);
+
+      gridEl.innerHTML = visible.map(buildDirectoryCardHtml).join('');
+      emptyStateEl.hidden = filtered.length > 0;
+      paginationEl.innerHTML = '';
+
+      if (filtered.length > 0) {
+        var prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'directory-page';
+        prevBtn.setAttribute('aria-label', 'صفحه قبلی');
+        prevBtn.disabled = state.page === 1;
+        prevBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+        prevBtn.addEventListener('click', function () {
+          state.page = Math.max(1, state.page - 1);
+          renderAll();
+          smoothScrollToTarget(resultsToolbar);
+        });
+        paginationEl.appendChild(prevBtn);
+
+        for (var p = 1; p <= pages; p++) {
+          (function (pageNum) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'directory-page' + (pageNum === state.page ? ' active' : '');
+            btn.textContent = toFaDigits(pageNum);
+            btn.setAttribute('aria-label', 'صفحه ' + toFaDigits(pageNum));
+            btn.addEventListener('click', function () {
+              state.page = pageNum;
+              renderAll();
+              smoothScrollToTarget(resultsToolbar);
+            });
+            paginationEl.appendChild(btn);
+          })(p);
+        }
+
+        var nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'directory-page';
+        nextBtn.setAttribute('aria-label', 'صفحه بعدی');
+        nextBtn.disabled = state.page === pages;
+        nextBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+        nextBtn.addEventListener('click', function () {
+          state.page = Math.min(pages, state.page + 1);
+          renderAll();
+          smoothScrollToTarget(resultsToolbar);
+        });
+        paginationEl.appendChild(nextBtn);
+      }
+    }
+
+    function applyMapTransform() {
+      if (!mapInner) return;
+      mapInner.style.transform = 'translate(' + state.panX + 'px, ' + state.panY + 'px) scale(' + state.zoom + ')';
+    }
+
+    function openPreviewForSalon(salon) {
+      if (!salon || !previewCard) return;
+      state.selectedId = salon.id;
+      previewImg.src = salon.img;
+      previewImg.alt = 'تصویر نمونه سالن ' + salon.name;
+      previewBadge.textContent = salon.badge;
+      previewRating.textContent = salon.rating;
+      previewTitle.textContent = salon.name;
+      previewAddress.textContent = salon.address;
+      previewTags.innerHTML = salon.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+      previewPhoneText.textContent = salon.maskedPhone;
+      previewRevealBtn.setAttribute('data-full-phone', salon.fullPhone);
+      previewRevealBtn.textContent = 'نمایش شماره';
+      previewRevealBtn.disabled = false;
+      previewRevealBtn.style.opacity = '1';
+
+      if (state.nearMe || state.sort === 'nearest') {
+        previewDist.textContent = formatDistanceKm(salon.distanceKm);
+        previewDist.hidden = false;
+      } else {
+        previewDist.hidden = true;
+      }
+
+      previewCard.hidden = false;
+
+      var rows = mapSideList.querySelectorAll('.salon-row');
+      for (var i = 0; i < rows.length; i++) {
+        rows[i].classList.toggle('selected', rows[i].getAttribute('data-id') === salon.id);
+      }
+      var pins = mapPinsLayer.querySelectorAll('.map-pin');
+      for (var j = 0; j < pins.length; j++) {
+        pins[j].classList.toggle('active', pins[j].getAttribute('data-pin') === salon.id);
+      }
+    }
+
+    function panToSalon(salon) {
+      if (!salon || !mapCanvas) return;
+      if (state.zoom <= 1 && state.panX === 0 && state.panY === 0) return;
+      var w = mapCanvas.clientWidth || 720;
+      var h = mapCanvas.clientHeight || 620;
+      var dxPct = 50 - salon.pos[0];
+      var dyPct = 50 - salon.pos[1];
+      state.panX = Math.max(-220, Math.min(220, (dxPct / 100) * w * state.zoom));
+      state.panY = Math.max(-180, Math.min(180, (dyPct / 100) * h * state.zoom));
+      applyMapTransform();
+    }
+
+    function renderMapView(filtered, openFirst) {
+      var visibleSalons = filtered.filter(isPinInViewport);
+      mapListCount.textContent = toFaDigits(visibleSalons.length) + ' سالن';
+      mapSideEmpty.hidden = visibleSalons.length > 0;
+
+      var showDist = state.nearMe || state.sort === 'nearest';
+      mapSideList.innerHTML = visibleSalons.map(function (s) {
+        var distBadge = showDist ? '<span class="salon-row-dist">' + formatDistanceKm(s.distanceKm) + '</span>' : '';
+        var tagsHtml = s.tags.slice(0, 2).map(function (t) { return '<span>' + t + '</span>'; }).join('');
+        return [
+          '<article class="salon-row' + (s.id === state.selectedId ? ' selected' : '') + '" data-id="' + s.id + '">',
+          '  <img src="' + s.img + '" alt="' + s.name + '" decoding="async">',
+          '  <div class="salon-meta">',
+          '    <div class="salon-meta-top"><h3>' + s.name + '</h3></div>',
+          '    <p>' + s.city + '، ' + s.area + ' · ★ ' + s.rating + '</p>',
+          '    <div class="salon-tags">' + tagsHtml + '</div>',
+          '    <div class="salon-links">',
+          '      <a href="./salon.html">مشاهده پروفایل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></a>',
+          distBadge,
+          '    </div>',
+          '  </div>',
+          '</article>'
+        ].join('');
+      }).join('');
+
+      mapPinsLayer.innerHTML = filtered.map(function (s) {
+        var isActive = s.id === state.selectedId;
+        var inView = visibleSalons.some(function (v) { return v.id === s.id; });
+        return '<button class="map-pin' + (isActive ? ' active' : '') + (inView ? '' : ' hidden') + '" type="button" data-pin="' + s.id + '" style="left:' + s.pos[0] + '%;top:' + s.pos[1] + '%" aria-label="' + s.name + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>';
+      }).join('');
+
+      var activeSalon = visibleSalons.find(function (s) { return s.id === state.selectedId; }) || visibleSalons[0];
+      if (activeSalon) {
+        if (openFirst !== false) {
+          openPreviewForSalon(activeSalon);
+        }
+      } else {
+        previewCard.hidden = true;
+      }
+    }
+
+    function renderAll(options) {
+      var opts = options || {};
+      var filtered = getFilteredSalons();
+      updateSummaryUI(filtered);
+      renderGridView(filtered);
+      if (state.view === 'map') {
+        renderMapView(filtered, opts.openPreview);
+      }
+    }
+
+    function setView(viewName) {
+      state.view = viewName === 'map' ? 'map' : 'list';
+      var isMap = state.view === 'map';
+
+      viewListBtn.classList.toggle('active', !isMap);
+      viewListBtn.setAttribute('aria-selected', !isMap ? 'true' : 'false');
+      viewMapBtn.classList.toggle('active', isMap);
+      viewMapBtn.setAttribute('aria-selected', isMap ? 'true' : 'false');
+
+      gridView.hidden = isMap;
+      mapView.hidden = !isMap;
+
+      var filtered = getFilteredSalons();
+      updateSummaryUI(filtered);
+      if (isMap) {
+        applyMapTransform();
+        renderMapView(filtered, true);
+      }
+    }
+
+    function activateNearMe() {
+      state.nearMe = true;
+      state.sort = 'nearest';
+      sortSelect.value = 'nearest';
+      nearMeBtn.classList.add('active');
+      nearMeBtn.setAttribute('aria-pressed', 'true');
+      nearMeBar.hidden = false;
+      nearMeStatusText.textContent = 'در حال دریافت موقعیت مکانی شما...';
+
+      var finishFallback = function () {
+        if (!state.nearMe) return;
+        state.userLatLng = { lat: DEMO_CENTER.lat, lng: DEMO_CENTER.lng };
+        state.nearMeLabel = 'موقعیت شما: کرج، عظیمیه (نمایشی) — سالن‌ها بر اساس کمترین فاصله مرتب شدند';
+        nearMeStatusText.textContent = state.nearMeLabel;
+        state.page = 1;
+        renderAll();
+      };
+
+      if (navigator.geolocation) {
+        var settled = false;
+        var fallbackTimer = setTimeout(function () {
+          if (!settled) {
+            settled = true;
+            finishFallback();
+          }
+        }, 1600);
+
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            if (settled || !state.nearMe) return;
+            settled = true;
+            clearTimeout(fallbackTimer);
+            var lat = pos.coords.latitude;
+            var lng = pos.coords.longitude;
+            var insideIran = lat >= 24 && lat <= 40 && lng >= 44 && lng <= 64;
+            if (insideIran) {
+              state.userLatLng = { lat: lat, lng: lng };
+              state.nearMeLabel = 'موقعیت شما شناسایی شد — سالن‌ها بر اساس کمترین فاصله مرتب شدند';
+              nearMeStatusText.textContent = state.nearMeLabel;
+              state.page = 1;
+              renderAll();
+              showToast('سالن‌های نزدیک به موقعیت شما مرتب شدند.');
+            } else {
+              finishFallback();
+            }
+          },
+          function () {
+            if (settled) return;
+            settled = true;
+            clearTimeout(fallbackTimer);
+            finishFallback();
+          },
+          { timeout: 1500, maximumAge: 60000 }
+        );
+      } else {
+        finishFallback();
+      }
+      renderAll();
+    }
+
+    function deactivateNearMe() {
+      state.nearMe = false;
+      state.radius = 'all';
+      nearMeBtn.classList.remove('active');
+      nearMeBtn.setAttribute('aria-pressed', 'false');
+      nearMeBar.hidden = true;
+      radiusBtns.forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-radius') === 'all');
+      });
+      if (state.sort === 'nearest') {
+        state.sort = 'recommended';
+        sortSelect.value = 'recommended';
+      }
+      state.page = 1;
+      renderAll();
+      showToast('حالت «نزدیک من» غیرفعال شد.');
+    }
+
+    function resetAllFilters() {
+      state.query = '';
+      state.city = 'همه شهرها';
+      state.area = 'همه محله‌ها';
+      state.category = 'all';
+      state.chip = 'all';
+      state.sort = 'recommended';
+      state.page = 1;
+      state.zoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+
+      searchInput.value = '';
+      citySelect.value = 'همه شهرها';
+      syncAreasForCity();
+      categorySelect.value = 'all';
+      sortSelect.value = 'recommended';
+
+      quickChips.forEach(function (c) {
+        c.classList.toggle('active', c.getAttribute('data-chip') === 'all');
+      });
+
+      if (state.nearMe) {
+        state.nearMe = false;
+        state.radius = 'all';
+        nearMeBtn.classList.remove('active');
+        nearMeBtn.setAttribute('aria-pressed', 'false');
+        nearMeBar.hidden = true;
+        radiusBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-radius') === 'all');
+        });
+      }
+
+      applyMapTransform();
+      renderAll();
+      showToast('تمامی فیلترها پاک شدند.');
+    }
+
+    // Hero 3D Radar Mouse Parallax
+    var heroSection = document.getElementById('directory-hero');
+    var radarStage = document.getElementById('heroRadarStage');
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (heroSection && radarStage && !reduceMotion) {
+      heroSection.addEventListener('mousemove', function (e) {
+        var rect = heroSection.getBoundingClientRect();
+        var nx = (e.clientX - rect.left) / rect.width - 0.5;
+        var ny = (e.clientY - rect.top) / rect.height - 0.5;
+        radarStage.style.setProperty('--px', (nx * 14).toFixed(1) + 'px');
+        radarStage.style.setProperty('--py', (ny * 10).toFixed(1) + 'px');
+        radarStage.style.setProperty('--rx', (4 - ny * 8).toFixed(1) + 'deg');
+        radarStage.style.setProperty('--ry', (-6 + nx * 10).toFixed(1) + 'deg');
+      });
+      heroSection.addEventListener('mouseleave', function () {
+        radarStage.style.setProperty('--px', '0px');
+        radarStage.style.setProperty('--py', '0px');
+        radarStage.style.setProperty('--rx', '4deg');
+        radarStage.style.setProperty('--ry', '-6deg');
+      });
+    }
+
+    // Event Listeners
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      state.query = searchInput.value;
+      state.page = 1;
+      renderAll();
+      smoothScrollToTarget(resultsToolbar);
+    });
+
+    searchInput.addEventListener('input', function () {
+      state.query = searchInput.value;
+      state.page = 1;
+      renderAll();
+    });
+
+    citySelect.addEventListener('change', function () {
+      state.city = citySelect.value;
+      state.area = 'همه محله‌ها';
+      syncAreasForCity();
+      state.page = 1;
+      state.zoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+      applyMapTransform();
+      renderAll();
+    });
+
+    areaSelect.addEventListener('change', function () {
+      state.area = areaSelect.value;
+      state.page = 1;
+      renderAll();
+    });
+
+    categorySelect.addEventListener('change', function () {
+      state.category = categorySelect.value;
+      state.chip = 'all';
+      quickChips.forEach(function (c) {
+        c.classList.toggle('active', c.getAttribute('data-chip') === 'all');
+      });
+      state.page = 1;
+      renderAll();
+    });
+
+    quickChips.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var chip = btn.getAttribute('data-chip') || 'all';
+        state.chip = chip;
+        state.category = 'all';
+        categorySelect.value = 'all';
+        quickChips.forEach(function (c) { c.classList.toggle('active', c === btn); });
+        state.page = 1;
+        renderAll();
+      });
+    });
+
+    sortSelect.addEventListener('change', function () {
+      state.sort = sortSelect.value;
+      state.page = 1;
+      renderAll();
+    });
+
+    nearMeBtn.addEventListener('click', function () {
+      if (state.nearMe) deactivateNearMe();
+      else activateNearMe();
+    });
+
+    exitNearMeBtn.addEventListener('click', deactivateNearMe);
+
+    radiusBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.radius = btn.getAttribute('data-radius') || 'all';
+        radiusBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        state.page = 1;
+        renderAll();
+      });
+    });
+
+    clearFiltersBtn.addEventListener('click', resetAllFilters);
+    emptyResetBtn.addEventListener('click', resetAllFilters);
+    mapEmptyResetBtn.addEventListener('click', resetAllFilters);
+
+    viewListBtn.addEventListener('click', function () { setView('list'); });
+    viewMapBtn.addEventListener('click', function () { setView('map'); });
+
+    // Card Phone Reveal (Event Delegation on Grid)
+    gridEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('.directory-reveal-btn');
+      if (!btn) return;
+      var full = btn.getAttribute('data-full-phone');
+      var row = btn.closest('.directory-phone-row');
+      var textEl = row ? row.querySelector('.dir-phone-text') : null;
+      if (textEl && full) {
+        textEl.textContent = full;
+        btn.textContent = 'کپی شد';
+        btn.disabled = true;
+        btn.style.opacity = '0.72';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(full).catch(function () {});
+        }
+        showToast('شماره تماس سالن نمایش داده شد.');
+      }
+    });
+
+    // Map Bidirectional Interactions
+    mapSideList.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      var row = e.target.closest('.salon-row');
+      if (!row) return;
+      var id = row.getAttribute('data-id');
+      var salon = SALONS.find(function (s) { return s.id === id; });
+      if (salon) {
+        var dist = haversineKm(state.userLatLng.lat, state.userLatLng.lng, salon.lat, salon.lng);
+        salon = Object.assign({}, salon, { distanceKm: dist });
+        panToSalon(salon);
+        openPreviewForSalon(salon);
+      }
+    });
+
+    mapPinsLayer.addEventListener('click', function (e) {
+      var pin = e.target.closest('.map-pin');
+      if (!pin) return;
+      e.stopPropagation();
+      var id = pin.getAttribute('data-pin');
+      var salon = SALONS.find(function (s) { return s.id === id; });
+      if (salon) {
+        var dist = haversineKm(state.userLatLng.lat, state.userLatLng.lng, salon.lat, salon.lng);
+        salon = Object.assign({}, salon, { distanceKm: dist });
+        openPreviewForSalon(salon);
+        var targetRow = mapSideList.querySelector('.salon-row[data-id="' + id + '"]');
+        if (targetRow) {
+          targetRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    });
+
+    previewCloseBtn.addEventListener('click', function () {
+      previewCard.hidden = true;
+    });
+
+    previewRevealBtn.addEventListener('click', function () {
+      var full = previewRevealBtn.getAttribute('data-full-phone');
+      if (full) {
+        previewPhoneText.textContent = full;
+        previewRevealBtn.textContent = 'کپی شد';
+        previewRevealBtn.disabled = true;
+        previewRevealBtn.style.opacity = '0.72';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(full).catch(function () {});
+        }
+        showToast('شماره تماس سالن نمایش داده شد.');
+      }
+    });
+
+    previewRouteBtn.addEventListener('click', function () {
+      showToast('مسیریابی روی نقشه در حال آماده‌سازی برای نسخه نهایی است.');
+    });
+
+    moveSearchToggle.addEventListener('change', function () {
+      state.moveSearch = moveSearchToggle.checked;
+      renderMapView(getFilteredSalons(), false);
+    });
+
+    mapLocateFloatBtn.addEventListener('click', function () {
+      state.zoom = 1.25;
+      state.panX = 110;
+      state.panY = 120;
+      applyMapTransform();
+      activateNearMe();
+    });
+
+    mapZoomInBtn.addEventListener('click', function () {
+      state.zoom = Math.min(1.85, Math.round((state.zoom + 0.16) * 100) / 100);
+      applyMapTransform();
+      if (state.moveSearch) renderMapView(getFilteredSalons(), false);
+    });
+
+    mapZoomOutBtn.addEventListener('click', function () {
+      state.zoom = Math.max(0.85, Math.round((state.zoom - 0.16) * 100) / 100);
+      if (state.zoom <= 1) {
+        state.panX = 0;
+        state.panY = 0;
+      }
+      applyMapTransform();
+      if (state.moveSearch) renderMapView(getFilteredSalons(), false);
+    });
+
+    mapZoomResetBtn.addEventListener('click', function () {
+      state.zoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+      applyMapTransform();
+      renderMapView(getFilteredSalons(), true);
+    });
+
+    // Pointer Drag Pan on Map Canvas
+    var dragging = false;
+    var dragStartX = 0;
+    var dragStartY = 0;
+    var panStartX = 0;
+    var panStartY = 0;
+
+    mapCanvas.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.map-pin, .map-top-bar, .map-controls, .map-preview-card')) return;
+      dragging = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      panStartX = state.panX;
+      panStartY = state.panY;
+      mapCanvas.classList.add('grabbing');
+    });
+
+    window.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - dragStartX;
+      var dy = e.clientY - dragStartY;
+      state.panX = Math.max(-280, Math.min(280, panStartX + dx));
+      state.panY = Math.max(-220, Math.min(220, panStartY + dy));
+      applyMapTransform();
+    });
+
+    window.addEventListener('pointerup', function () {
+      if (!dragging) return;
+      dragging = false;
+      mapCanvas.classList.remove('grabbing');
+      if (state.moveSearch && state.view === 'map') {
+        renderMapView(getFilteredSalons(), false);
+      }
+    });
+
+    // Sync Header City Selector Pill clicks to Directory City Select
+    var headerCityOpts = document.querySelectorAll('[data-city-option]');
+    for (var hc = 0; hc < headerCityOpts.length; hc++) {
+      headerCityOpts[hc].addEventListener('click', function () {
+        var chosen = this.getAttribute('data-city-option');
+        if (chosen && CITY_AREAS[chosen]) {
+          state.city = chosen;
+          citySelect.value = chosen;
+          state.area = 'همه محله‌ها';
+          syncAreasForCity();
+          state.page = 1;
+          renderAll();
+        }
+      });
+    }
+
+    // Parse URL Parameters (?city=...&area=...&cat=...&view=map&near=1&q=...)
+    var params = new URLSearchParams(window.location.search);
+    var urlCity = params.get('city');
+    var urlArea = params.get('area');
+    var urlCat = params.get('cat');
+    var urlView = params.get('view');
+    var urlNear = params.get('near');
+    var urlQuery = params.get('q');
+
+    if (urlCity && (urlCity === 'همه شهرها' || CITY_AREAS[urlCity])) {
+      state.city = urlCity;
+      citySelect.value = urlCity;
+    }
+    syncAreasForCity();
+    if (urlArea) {
+      var hasArea = Array.prototype.some.call(areaSelect.options, function (opt) { return opt.value === urlArea; });
+      if (hasArea) {
+        state.area = urlArea;
+        areaSelect.value = urlArea;
+      }
+    }
+    if (urlCat && CATEGORY_LABELS[urlCat]) {
+      state.category = urlCat;
+      categorySelect.value = urlCat;
+    }
+    if (urlQuery) {
+      state.query = urlQuery;
+      searchInput.value = urlQuery;
+    }
+
+    if (urlView === 'map') {
+      setView('map');
+    } else {
+      setView('list');
+    }
+
+    if (urlNear === '1') {
+      activateNearMe();
+    } else {
+      renderAll({ openPreview: true });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeaderNavigation();
     initSmoothAnchors();
@@ -2004,5 +3176,6 @@
     initSalonPortfolioLightbox();
     initSecondaryInteractions();
     initForSalonsPage();
+    initSalonsDirectoryPage();
   });
 })();

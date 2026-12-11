@@ -1,0 +1,2881 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#58092E">
+  <meta name="description" content="فهرست جامع سالن‌های زیبایی تایمام — جست‌وجوی هوشمند سالن‌های زیبایی بر اساس شهر، محله، نوع خدمت، نزدیک‌ترین فاصله و نمایش تعاملی روی نقشه.">
+  <title>تایمام — جست‌وجوی جامع سالن‌های زیبایی و نقشه</title>
+  <link rel="preload" href="./fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=8">
+  <style>
+    :root {
+      --tm-magenta: #C2185B;
+      --tm-magenta-hover: #8F003F;
+      --tm-burgundy: #58092E;
+      --tm-dark-wine: #2E0418;
+      --tm-blush: #FFF7FA;
+      --tm-white: #FFFFFF;
+      --tm-border: #FCE4EC;
+      --tm-border-strong: #FED9DF;
+      --tm-ink: #2A161A;
+      --tm-muted: #594045;
+      --tm-muted-soft: #73575C;
+      --tm-pink-soft: #FFECEE;
+      --tm-shadow-soft: 0 10px 28px rgba(88, 9, 46, 0.06);
+      --tm-shadow: 0 16px 40px rgba(88, 9, 46, 0.11);
+    }
+
+    html, body {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: var(--tm-blush);
+      color: var(--tm-ink);
+    }
+
+    .dir-container {
+      width: min(1280px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* 1. Compact Flagship Hero */
+    .dir-hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 14% 20%, rgba(194, 24, 91, 0.13), transparent 44%),
+        radial-gradient(circle at 86% 18%, rgba(88, 9, 46, 0.10), transparent 46%),
+        linear-gradient(165deg, #FFF7FA 0%, #FCE4EC 62%, #F6D0DF 100%);
+      border-bottom: 1px solid var(--tm-border-strong);
+      overflow: hidden;
+    }
+
+    .dir-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 28px;
+      align-items: center;
+      padding: 28px 0 88px;
+    }
+
+    .dir-breadcrumb {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--tm-muted-soft);
+      margin-bottom: 14px;
+    }
+
+    .dir-breadcrumb a {
+      color: var(--tm-muted);
+      transition: color 0.15s;
+    }
+
+    .dir-breadcrumb a:hover {
+      color: var(--tm-magenta);
+    }
+
+    .dir-breadcrumb svg {
+      width: 14px;
+      height: 14px;
+      color: var(--tm-muted-soft);
+      flex-shrink: 0;
+    }
+
+    .dir-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--tm-border-strong);
+      color: var(--tm-magenta);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(88, 9, 46, 0.05);
+    }
+
+    .dir-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--tm-magenta);
+      box-shadow: 0 0 0 4px rgba(194, 24, 91, 0.16);
+    }
+
+    .dir-hero-title {
+      font-size: clamp(28px, 3.2vw, 42px);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--tm-dark-wine);
+      margin: 0 0 10px;
+      text-wrap: balance;
+    }
+
+    .dir-hero-sub {
+      font-size: 15.5px;
+      line-height: 1.8;
+      color: var(--tm-muted);
+      max-width: 58ch;
+      margin: 0 0 16px;
+    }
+
+    .dir-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dir-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--tm-burgundy);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(88, 9, 46, 0.18);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dir-live-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF85A4;
+      position: relative;
+    }
+
+    .dir-live-pulse::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 133, 164, 0.65);
+      animation: radarPulse 2s ease-out infinite;
+    }
+
+    .dir-hero-chip-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(254, 217, 223, 0.9);
+      color: var(--tm-burgundy);
+      font-size: 12.5px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+
+    /* 3D Glassmorphic Location Radar & Pin Visual */
+    .dir-radar-stage {
+      perspective: 960px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 220px;
+      position: relative;
+      --px: 0px;
+      --py: 0px;
+      --rx: 4deg;
+      --ry: -6deg;
+    }
+
+    .dir-radar-card {
+      position: relative;
+      width: 310px;
+      height: 210px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 236, 238, 0.48));
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 26px 54px rgba(88, 9, 46, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transform: rotateX(var(--rx)) rotateY(var(--ry)) translate3d(var(--px), var(--py), 0);
+      transition: transform 0.22s ease-out;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .dir-radar-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(194, 24, 91, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(194, 24, 91, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(circle at center, black 42%, transparent 86%);
+      pointer-events: none;
+    }
+
+    .dir-radar-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(194, 24, 91, 0.25);
+      pointer-events: none;
+    }
+
+    .dir-radar-ring.r1 { width: 88px; height: 88px; border-style: solid; border-color: rgba(194, 24, 91, 0.22); }
+    .dir-radar-ring.r2 { width: 142px; height: 142px; animation: radarSpin 26s linear infinite; }
+    .dir-radar-ring.r3 { width: 202px; height: 202px; border-color: rgba(88, 9, 46, 0.14); }
+
+    .dir-radar-pulse {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(194, 24, 91, 0.24), transparent 70%);
+      animation: radarPulse 2.6s ease-out infinite;
+    }
+
+    .dir-radar-pin-wrap {
+      position: relative;
+      z-index: 3;
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #C2185B, #8F003F);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 30px rgba(194, 24, 91, 0.40);
+      animation: floatPin 3.6s ease-in-out infinite;
+    }
+
+    .dir-radar-pin-wrap svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .dir-radar-float {
+      position: absolute;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--tm-border);
+      box-shadow: 0 12px 26px rgba(88, 9, 46, 0.12);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tm-dark-wine);
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dir-radar-float.f-top {
+      top: 10px;
+      right: -12px;
+      animation: floatTagA 4.2s ease-in-out infinite;
+    }
+
+    .dir-radar-float.f-bottom {
+      bottom: 12px;
+      left: -14px;
+      color: var(--tm-magenta);
+      animation: floatTagB 4.6s ease-in-out infinite;
+    }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      75% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatPin {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes floatTagA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes floatTagB {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(5px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dir-radar-ring.r2,
+      .dir-radar-pulse,
+      .dir-radar-pin-wrap,
+      .dir-radar-float.f-top,
+      .dir-radar-float.f-bottom,
+      .dir-live-pulse::after {
+        animation: none !important;
+      }
+      .dir-radar-card {
+        transform: none !important;
+      }
+    }
+
+    /* 2. Elevated Glassmorphic Search & Filter Dock */
+    .dir-dock-wrap {
+      position: relative;
+      z-index: 20;
+      margin-top: -58px;
+      margin-bottom: 22px;
+    }
+
+    .dir-dock {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--tm-border);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(88, 9, 46, 0.11);
+      padding: 18px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dir-dock-row1 {
+      display: grid;
+      grid-template-columns: minmax(190px, 1.45fr) minmax(130px, 0.9fr) minmax(145px, 1fr) minmax(150px, 1.05fr) auto auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .dir-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border-strong);
+      border-radius: 14px;
+      padding: 0 12px;
+      min-height: 48px;
+      min-width: 0;
+      transition: border-color 0.16s, box-shadow 0.16s, background-color 0.16s;
+    }
+
+    .dir-field:focus-within {
+      background: #FFFFFF;
+      border-color: var(--tm-magenta);
+      box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.12);
+    }
+
+    .dir-field svg {
+      width: 18px;
+      height: 18px;
+      color: var(--tm-magenta);
+      flex-shrink: 0;
+    }
+
+    .dir-field-inner {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+      padding: 5px 0;
+    }
+
+    .dir-field-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--tm-muted-soft);
+      line-height: 1.2;
+    }
+
+    .dir-field input,
+    .dir-field select {
+      width: 100%;
+      min-width: 0;
+      border: 0 !important;
+      outline: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tm-ink);
+      line-height: 1.5;
+    }
+
+    .dir-field select {
+      padding-left: 20px !important;
+      padding-right: 0 !important;
+      background-position: left 0 center !important;
+      cursor: pointer;
+    }
+
+    .dir-field input::placeholder {
+      font-weight: 500;
+      color: var(--tm-muted-soft);
+    }
+
+    .dir-btn-search {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 22px;
+      min-height: 48px;
+      border-radius: 14px;
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid var(--tm-magenta);
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(194, 24, 91, 0.24);
+      transition: background-color 0.16s, transform 0.16s;
+    }
+
+    .dir-btn-search:hover {
+      background: var(--tm-magenta-hover);
+      border-color: var(--tm-magenta-hover);
+      transform: translateY(-1px);
+    }
+
+    .dir-btn-near {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 18px;
+      min-height: 48px;
+      border-radius: 14px;
+      background: var(--tm-blush);
+      color: var(--tm-magenta);
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1.5px solid var(--tm-magenta);
+      white-space: nowrap;
+      transition: all 0.16s;
+    }
+
+    .dir-btn-near:hover {
+      background: var(--tm-pink-soft);
+    }
+
+    .dir-btn-near.active {
+      background: var(--tm-burgundy);
+      border-color: var(--tm-burgundy);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(88, 9, 46, 0.22);
+    }
+
+    .dir-btn-near svg,
+    .dir-btn-search svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Row 2: Quick Service Chips & Reset */
+    .dir-dock-row2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--tm-border);
+    }
+
+    .dir-chips-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 0;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dir-chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--tm-border-strong);
+      background: #FFFFFF;
+      color: var(--tm-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.16s;
+      flex-shrink: 0;
+    }
+
+    .quick-chip:hover {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+      background: var(--tm-blush);
+    }
+
+    .quick-chip.active {
+      background: var(--tm-magenta);
+      border-color: var(--tm-magenta);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(194, 24, 91, 0.22);
+    }
+
+    .dir-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--tm-border-strong);
+      background: var(--tm-blush);
+      color: var(--tm-burgundy);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s;
+    }
+
+    .dir-reset-btn:hover {
+      background: var(--tm-pink-soft);
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    .dir-reset-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Near Me Interactive Status Bar */
+    .near-me-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(90deg, #FFECEE 0%, #FFF7FA 100%);
+      border: 1.5px solid #FED9DF;
+      border-radius: 18px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(194, 24, 91, 0.08);
+    }
+
+    .near-me-bar[hidden] {
+      display: none;
+    }
+
+    .near-me-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tm-burgundy);
+    }
+
+    .near-me-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .near-me-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .near-me-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .near-radius-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .near-radius-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tm-muted);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .near-radius-btn.active {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+    }
+
+    .near-exit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border-strong);
+      color: var(--tm-burgundy);
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+
+    .near-exit-btn:hover {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    .near-exit-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* 3. Prominent View Switcher Toolbar */
+    .dir-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      border-radius: 20px;
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--tm-shadow-soft);
+    }
+
+    .dir-summary-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .dir-summary-text {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dir-context-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--tm-pink-soft);
+      border: 1px solid var(--tm-border-strong);
+      color: var(--tm-magenta);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dir-toolbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .dir-sort-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border-strong);
+      border-radius: 13px;
+      padding: 6px 12px;
+    }
+
+    .dir-sort-wrap svg {
+      width: 16px;
+      height: 16px;
+      color: var(--tm-magenta);
+      flex-shrink: 0;
+    }
+
+    .dir-sort-wrap label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tm-muted-soft);
+      white-space: nowrap;
+    }
+
+    .dir-sort-wrap select {
+      border: 0 !important;
+      outline: 0 !important;
+      box-shadow: none !important;
+      background-color: transparent !important;
+      padding: 0 0 0 22px !important;
+      background-position: left 0 center !important;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--tm-burgundy);
+      cursor: pointer;
+    }
+
+    .view-switcher {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border-strong);
+      border-radius: 15px;
+      padding: 4px;
+    }
+
+    .view-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 11px;
+      text-align: right;
+      color: var(--tm-muted);
+      transition: all 0.18s;
+      border: 1px solid transparent;
+    }
+
+    .view-switch-btn:hover:not(.active) {
+      color: var(--tm-magenta);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .view-switch-btn.active {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(194, 24, 91, 0.25);
+    }
+
+    .view-switch-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .view-switch-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .view-switch-copy strong {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .view-switch-copy small {
+      font-size: 10.5px;
+      font-weight: 500;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    /* 4. List View & Exact Index.html Salon Cards */
+    #gridView[hidden],
+    #mapView[hidden] {
+      display: none;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .directory-card {
+      min-width: 0;
+      background: #FFFFFF;
+      border: 1px solid #FCE4EC;
+      border-radius: 20px;
+      box-shadow: var(--tm-shadow-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .directory-card:hover {
+      transform: translateY(-3px);
+      border-color: #FF85A4;
+      box-shadow: var(--tm-shadow);
+    }
+
+    .directory-media {
+      position: relative;
+      height: 185px;
+      background: var(--tm-pink-soft);
+    }
+
+    .directory-media img {
+      display: block;
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      transition: transform 0.45s;
+    }
+
+    .directory-card:hover .directory-media img {
+      transform: scale(1.03);
+    }
+
+    .directory-gender-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #FFFFFF;
+      color: var(--tm-dark-wine);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(42, 22, 26, 0.12);
+    }
+
+    .directory-avatar-badge {
+      position: absolute;
+      bottom: -20px;
+      right: 16px;
+      z-index: 3;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 2px solid #FCE4EC;
+      box-shadow: 0 6px 16px rgba(88, 9, 46, 0.14);
+      display: grid;
+      place-items: center;
+      color: var(--tm-magenta);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .directory-card-body {
+      padding: 12px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .directory-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-height: 24px;
+      padding-right: 52px;
+      flex-wrap: wrap;
+    }
+
+    .directory-distance-pill[hidden] {
+      display: none;
+    }
+
+    .directory-distance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFECEE;
+      border: 1px solid #FED9DF;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tm-magenta);
+      font-variant-numeric: tabular-nums;
+      margin-left: auto;
+    }
+
+    .directory-distance-pill svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .directory-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFF7FA;
+      border: 1px solid #FCE4EC;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tm-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .directory-rating-pill .star {
+      color: #F59E0B;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .directory-salon-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--tm-ink);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .directory-address {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--tm-muted);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .directory-address svg {
+      width: 16px;
+      height: 16px;
+      color: var(--tm-magenta);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .directory-service-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .directory-service-tags span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tm-magenta);
+      background: var(--tm-pink-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .directory-phone-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFF7FA;
+      border: 1px solid #FCE4EC;
+      border-radius: 999px;
+      padding: 6px 8px 6px 14px;
+    }
+
+    .directory-phone-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--tm-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .directory-phone-num svg {
+      width: 15px;
+      height: 15px;
+      color: var(--tm-magenta);
+      flex-shrink: 0;
+    }
+
+    .directory-reveal-btn {
+      border: 1px solid var(--tm-magenta);
+      background: #FFFFFF;
+      color: var(--tm-magenta);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.18s, color 0.18s;
+    }
+
+    .directory-reveal-btn:hover:not(:disabled) {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+    }
+
+    .directory-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .directory-profile-btn {
+      flex: 1;
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      transition: background-color 0.18s;
+    }
+
+    .directory-profile-btn:hover {
+      background: var(--tm-magenta-hover);
+    }
+
+    .directory-ig-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #E8E0E3;
+      background: #FFFFFF;
+      color: var(--tm-muted);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: border-color 0.18s, color 0.18s;
+    }
+
+    .directory-ig-btn:hover {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    .directory-ig-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Empty State & Pagination */
+    .dir-empty-card {
+      background: #FFFFFF;
+      border: 1.5px dashed var(--tm-border-strong);
+      border-radius: 24px;
+      padding: 46px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--tm-shadow-soft);
+    }
+
+    .dir-empty-card[hidden] {
+      display: none;
+    }
+
+    .dir-empty-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+      display: grid;
+      place-items: center;
+    }
+
+    .dir-empty-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .dir-empty-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+    }
+
+    .dir-empty-card p {
+      font-size: 13.5px;
+      color: var(--tm-muted);
+      max-width: 42ch;
+    }
+
+    .directory-pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin-top: 26px;
+    }
+
+    .directory-page {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 11px;
+      border: 1px solid var(--tm-border-strong);
+      border-radius: 11px;
+      background: #FFFFFF;
+      color: var(--tm-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .directory-page:hover:not(:disabled) {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    .directory-page.active {
+      background: var(--tm-magenta);
+      border-color: var(--tm-magenta);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(194, 24, 91, 0.24);
+    }
+
+    .directory-page:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* 5. Interactive Split Map View (RTL: 360px Right List + 1fr Left Map) */
+    .split-map-shell {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      border: 1.5px solid var(--tm-border);
+      border-radius: 24px;
+      overflow: hidden;
+      background: #FFFFFF;
+      box-shadow: var(--tm-shadow);
+      min-height: 620px;
+    }
+
+    .map-side-panel {
+      background: #FFFFFF;
+      border-left: 1px solid var(--tm-border);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-height: 640px;
+    }
+
+    .map-side-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--tm-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--tm-blush);
+      flex-shrink: 0;
+    }
+
+    .map-side-head strong {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+    }
+
+    .map-side-head small {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tm-magenta);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .map-side-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .salon-row {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 11px;
+      padding: 10px;
+      border: 1.5px solid var(--tm-border);
+      border-radius: 16px;
+      transition: all 0.18s;
+      cursor: pointer;
+      background: #FFFFFF;
+    }
+
+    .salon-row:hover,
+    .salon-row.selected {
+      border-color: var(--tm-magenta);
+      background: #FFF7FA;
+      box-shadow: 0 8px 20px rgba(194, 24, 91, 0.10);
+    }
+
+    .salon-row img {
+      width: 84px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .salon-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      gap: 4px;
+    }
+
+    .salon-meta-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .salon-meta h3 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--tm-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .salon-meta p {
+      font-size: 12px;
+      color: var(--tm-muted-soft);
+      margin: 0;
+    }
+
+    .salon-tags {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .salon-tags span {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .salon-links {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
+    .salon-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tm-magenta);
+    }
+
+    .salon-links a svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .salon-row-dist {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tm-burgundy);
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border-strong);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .map-side-empty {
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--tm-muted);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .map-side-empty[hidden] {
+      display: none;
+    }
+
+    /* Map Canvas (Matching index.html #salons-map) */
+    .map-canvas {
+      position: relative;
+      overflow: hidden;
+      min-height: 620px;
+      background: #F6F2EA;
+      direction: ltr;
+      isolation: isolate;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .map-canvas.grabbing {
+      cursor: grabbing;
+    }
+
+    .map-inner {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.25s ease-out;
+      transform-origin: 50% 50%;
+      background: #F6F2EA;
+    }
+
+    .map-canvas.grabbing .map-inner {
+      transition: none;
+    }
+
+    .map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .map-label {
+      position: absolute;
+      color: #5E5256;
+      font-size: 11.5px;
+      font-weight: 700;
+      z-index: 2;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255,255,255,.95), 0 -1px 0 rgba(255,255,255,.95), 1px 0 0 rgba(255,255,255,.95), -1px 0 0 rgba(255,255,255,.95);
+      pointer-events: none;
+      direction: rtl;
+    }
+
+    .map-label.major {
+      font-size: 13px;
+      font-weight: 800;
+      color: #3D2D32;
+    }
+
+    .map-user-dot {
+      position: absolute;
+      left: 34%;
+      top: 24%;
+      width: 14px;
+      height: 14px;
+      border: 3px solid #FFFFFF;
+      background: #3B82F6;
+      border-radius: 50%;
+      box-shadow: 0 0 0 7px rgba(59, 130, 246, 0.24);
+      z-index: 3;
+      transform: translate(-50%, -50%);
+    }
+
+    .map-pin {
+      position: absolute;
+      z-index: 4;
+      width: 30px;
+      height: 37px;
+      border: 2px solid #FFFFFF;
+      background: #C2185B;
+      color: #FFFFFF;
+      border-radius: 55% 55% 55% 8%;
+      transform: translate(-50%, -85%) rotate(-45deg);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 5px 14px rgba(143, 0, 63, 0.34);
+      transition: transform 0.2s, background-color 0.2s, scale 0.2s;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .map-pin svg {
+      transform: rotate(45deg);
+      width: 13px;
+      height: 13px;
+      fill: #FFFFFF;
+      display: block;
+    }
+
+    @keyframes mapPinPulse {
+      0% { transform: scale(0.95); opacity: 0.65; }
+      70% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    .map-pin.active {
+      background: #8F003F;
+      scale: 1.22;
+      z-index: 7;
+    }
+
+    .map-pin.active::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 2px solid #C2185B;
+      animation: mapPinPulse 2.2s cubic-bezier(0.2, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    .map-pin.hidden {
+      display: none;
+    }
+
+    /* Map Top Floating Controls */
+    .map-top-bar {
+      position: absolute;
+      top: 14px;
+      left: 62px;
+      right: 14px;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: none;
+      direction: rtl;
+    }
+
+    .map-float-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #FCE4EC;
+      border-radius: 999px;
+      padding: 7px 14px;
+      box-shadow: 0 6px 18px rgba(42, 22, 26, 0.12);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tm-dark-wine);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .map-float-pill input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      border-radius: 5px;
+      border: 1.5px solid var(--tm-magenta);
+      color: var(--tm-magenta);
+      cursor: pointer;
+    }
+
+    .map-gps-float {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid #FCE4EC;
+      border-radius: 999px;
+      padding: 7px 14px;
+      box-shadow: 0 6px 18px rgba(42, 22, 26, 0.12);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tm-magenta);
+      transition: all 0.15s;
+    }
+
+    .map-gps-float:hover {
+      background: var(--tm-pink-soft);
+      border-color: var(--tm-magenta);
+    }
+
+    .map-gps-float svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .map-controls {
+      position: absolute;
+      z-index: 8;
+      top: 14px;
+      left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .map-control {
+      width: 38px;
+      height: 38px;
+      border: 1px solid #FCE4EC;
+      background: #FFFFFF;
+      border-radius: 11px;
+      box-shadow: 0 3px 10px rgba(59, 38, 48, 0.14);
+      color: var(--tm-dark-wine);
+      display: grid;
+      place-items: center;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .map-control:hover {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    .map-control svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .map-zoom {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 11px;
+      border: 1px solid #FCE4EC;
+      box-shadow: 0 3px 10px rgba(48, 35, 44, 0.14);
+      background: #FFFFFF;
+    }
+
+    .map-zoom button {
+      width: 38px;
+      height: 36px;
+      border: 0;
+      border-bottom: 1px solid #FCE4EC;
+      background: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--tm-dark-wine);
+      display: grid;
+      place-items: center;
+    }
+
+    .map-zoom button:last-child {
+      border-bottom: 0;
+    }
+
+    .map-zoom button:hover {
+      background: var(--tm-blush);
+      color: var(--tm-magenta);
+    }
+
+    /* Map Floating Preview Card */
+    .map-preview-card {
+      position: absolute;
+      z-index: 12;
+      right: 14px;
+      bottom: 14px;
+      width: 292px;
+      max-height: calc(100% - 76px);
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 1.5px solid #FCE4EC;
+      border-radius: 20px;
+      box-shadow: 0 18px 44px rgba(42, 22, 26, 0.22);
+      direction: rtl;
+      display: flex;
+      flex-direction: column;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .map-preview-card::-webkit-scrollbar {
+      display: none;
+    }
+
+    .map-preview-card[hidden] {
+      display: none;
+    }
+
+    .map-preview-media {
+      position: relative;
+      height: 118px;
+      background: var(--tm-pink-soft);
+      flex-shrink: 0;
+    }
+
+    .map-preview-media img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .map-preview-close {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid #FCE4EC;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--tm-dark-wine);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(42, 22, 26, 0.16);
+    }
+
+    .map-preview-close svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .map-preview-gender {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #FFFFFF;
+      color: var(--tm-dark-wine);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .map-preview-badge {
+      position: absolute;
+      bottom: -18px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: #FFFFFF;
+      border: 2px solid #FCE4EC;
+      box-shadow: 0 6px 14px rgba(88, 9, 46, 0.14);
+      display: grid;
+      place-items: center;
+      color: var(--tm-magenta);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .map-preview-body {
+      padding: 10px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .map-preview-toprow {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-height: 22px;
+      padding-right: 48px;
+    }
+
+    .map-preview-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--tm-ink);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .map-preview-address {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--tm-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .map-preview-address svg {
+      width: 14px;
+      height: 14px;
+      color: var(--tm-magenta);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .map-preview-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .map-preview-tags span {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+
+    .map-preview-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .map-preview-action-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .map-action-sq {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid #E8E0E3;
+      background: #FFFFFF;
+      color: var(--tm-muted);
+      display: grid;
+      place-items: center;
+      transition: all 0.16s;
+    }
+
+    .map-action-sq:hover {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    .map-action-sq svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .map-footnote-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      z-index: 5;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #FCE4EC;
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--tm-muted-soft);
+      direction: rtl;
+    }
+
+    /* 6. Smart AI Assistant Cross-Sell Banner */
+    .dir-ai-banner {
+      margin: 40px 0 56px;
+      background: linear-gradient(135deg, #58092E 0%, #3E0520 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 28px 32px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 20px 44px rgba(46, 4, 24, 0.20);
+    }
+
+    .dir-ai-decor {
+      position: absolute;
+      left: -30px;
+      top: -36px;
+      width: 180px;
+      height: 180px;
+      opacity: 0.10;
+      pointer-events: none;
+    }
+
+    .dir-ai-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .dir-ai-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 217, 226, 0.25);
+      color: #FFD9E2;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .dir-ai-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .dir-ai-copy strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .dir-ai-copy p {
+      font-size: 14px;
+      color: #FFD9E2;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .dir-ai-cta {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #58092E;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.18s, transform 0.18s;
+    }
+
+    .dir-ai-cta:hover {
+      background: #FFECEE;
+      transform: translateY(-2px);
+    }
+
+    .dir-ai-cta svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .dir-dock-row1 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .dir-btn-search,
+      .dir-btn-near {
+        width: 100%;
+      }
+      .split-map-shell {
+        grid-template-columns: 320px minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .directory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .dir-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 20px 0 74px;
+      }
+      .dir-radar-stage {
+        min-height: 170px;
+      }
+      .dir-radar-card {
+        width: 265px;
+        height: 168px;
+      }
+      .split-map-shell {
+        grid-template-columns: 1fr;
+      }
+      .map-canvas {
+        order: -1;
+        min-height: 460px;
+      }
+      .map-side-panel {
+        border-left: 0;
+        border-top: 1px solid var(--tm-border);
+        max-height: 420px;
+      }
+      .dir-ai-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 20px;
+      }
+      .dir-ai-cta {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .dir-container {
+        width: calc(100% - 24px);
+      }
+      .dir-dock {
+        padding: 14px;
+        border-radius: 20px;
+      }
+      .dir-dock-row1 {
+        grid-template-columns: 1fr;
+      }
+      .dir-toolbar {
+        padding: 12px 14px;
+      }
+      .dir-toolbar-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .dir-sort-wrap {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .view-switcher {
+        width: 100%;
+      }
+      .view-switch-btn {
+        justify-content: center;
+        padding: 7px 10px;
+      }
+      .directory-grid {
+        grid-template-columns: 1fr;
+      }
+      .map-preview-card {
+        right: 10px;
+        left: 10px;
+        bottom: 10px;
+        width: auto;
+        max-height: 310px;
+      }
+      .map-preview-media,
+      .map-preview-media img {
+        height: 94px;
+      }
+      .map-top-bar {
+        left: 56px;
+        right: 10px;
+      }
+      .map-footnote-badge {
+        display: none;
+      }
+      .dir-radar-float.f-top {
+        right: 6px;
+      }
+      .dir-radar-float.f-bottom {
+        left: 6px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-blush-surface text-on-blush-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-soft">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. Unified Timeam RTL Header (Exact Copy from salon.html / index.html) -->
+    <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-border-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Right: Logo + Interactive City Selector Pill + 4 Focused Nav Links -->
+        <div class="flex items-center gap-3 sm:gap-gutter-lg">
+          <a href="./index.html" class="flex items-center gap-gutter-sm shrink-0">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="text-primary">
+              <circle cx="18" cy="18" r="17" class="fill-primary-soft stroke-primary-tint" stroke-width="1.5"></circle>
+              <path d="M18 8C19.8 11.2 21.5 13 18 17C14.5 13 16.2 11.2 18 8Z" class="fill-primary"></path>
+              <path d="M18 28C16.2 24.8 14.5 23 18 19C21.5 23 19.8 24.8 18 28Z" class="fill-primary"></path>
+              <path d="M8 18C11.2 16.2 13 14.5 17 18C13 21.5 11.2 19.8 8 18Z" class="fill-rose-mid"></path>
+              <path d="M28 18C24.8 19.8 23 21.5 19 18C23 14.5 24.8 16.2 28 18Z" class="fill-rose-mid"></path>
+              <circle cx="18" cy="18" r="2.2" class="fill-burgundy"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-burgundy leading-none">تایمام</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted leading-none mt-1">Timeam</span>
+            </div>
+          </a>
+
+          <!-- Interactive City Selector Pill -->
+          <div class="relative" id="city-selector-wrap">
+            <button type="button" id="city-selector-btn" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-soft text-on-primary-soft border border-primary-tint hover:bg-primary-tint transition-colors shrink-0">
+              <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm" id="city-selector-label">کرج</span>
+              <span class="material-symbols-outlined text-primary text-body-md transition-transform duration-150" id="city-selector-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <ul id="city-selector-menu" role="listbox" aria-label="انتخاب شهر" class="hidden absolute right-0 top-full mt-2 w-36 bg-surface rounded-xl border border-border-soft shadow-lg p-1.5 z-50">
+              <li>
+                <button type="button" role="option" data-city-option="کرج" aria-selected="true" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-md bg-primary-soft text-primary">
+                  <span>کرج</span>
+                  <span class="material-symbols-outlined text-body-md city-check" aria-hidden="true">check</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" role="option" data-city-option="تهران" aria-selected="false" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-md text-on-surface hover:bg-blush-surface transition-colors">
+                  <span>تهران</span>
+                  <span class="material-symbols-outlined text-body-md city-check hidden" aria-hidden="true">check</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Center Nav: 4 Focused Links -->
+          <nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-gutter-md">
+            <button type="button" id="mega-menu-trigger" aria-expanded="false" aria-controls="mega-menu-panel" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-label text-label-md text-on-surface hover:bg-primary-soft hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">دسته‌بندی‌ها</span>
+              <span class="material-symbols-outlined text-body-md text-primary transition-transform duration-150" id="mega-menu-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <a href="./index.html#explore" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">اکسپلور نمونه‌کارها</span>
+            </a>
+            <a href="./salons.html?view=map" class="font-label text-label-md text-primary font-semibold transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">نقشه سالن‌ها</span>
+            </a>
+            <a href="./index.html#journal" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">مجله زیبایی</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Left Actions: Quick Search + Outlined Free Salon + Solid Auth Pill + Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-gutter-sm shrink-0">
+          <a href="./index.html#assistant" aria-label="جستجوی سریع" class="w-10 h-10 rounded-full border border-border-soft bg-blush-surface text-on-surface hover:border-primary hover:text-primary flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </a>
+          <a href="./for-salons.html" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-full border border-primary text-primary hover:bg-primary-soft transition-colors whitespace-nowrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ثبت رایگان سالن</span>
+          </a>
+          <button type="button" data-auth-trigger class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors shadow-sm whitespace-nowrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ورود / ثبت‌نام</span>
+          </button>
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="منوی موبایل" class="lg:hidden w-10 h-10 rounded-full border border-border-soft bg-surface text-on-surface hover:border-primary hover:text-primary flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-md" id="mobile-menu-icon" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Interactive Mega Menu (under دسته‌بندی‌ها) -->
+      <div id="mega-menu-panel" class="hidden lg:block opacity-0 pointer-events-none -translate-y-1 transition-all duration-150 absolute inset-x-0 top-full pt-2 z-50">
+        <div class="max-w-7xl mx-auto px-gutter-xl">
+          <div class="bg-surface rounded-xl shadow-xl border border-border-soft p-6 grid grid-cols-12 gap-6 items-stretch">
+            <!-- Right (~72% / 9 cols): 7 Beauty Categories with Distinct Icons -->
+            <div class="col-span-9 grid grid-cols-4 gap-x-5 gap-y-5">
+              <!-- Cat 1: خدمات مو -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=hair" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_cut</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات مو</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11 text-body-md">
+                  <li><a href="./salons.html?cat=hair" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">رنگ و بالیاژ مو</a></li>
+                  <li><a href="./salons.html?cat=hair" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کراتینه و احیای سرد</a></li>
+                  <li><a href="./salons.html?cat=hair" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">رنگساژ و ترمیم ریشه</a></li>
+                  <li><a href="./salons.html?cat=hair" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کوتاهی و استایلینگ</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 2: خدمات ناخن -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=nails" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">back_hand</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات ناخن</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html?cat=nails" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کاشت ژل و فرنچ</a></li>
+                  <li><a href="./salons.html?cat=nails" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">لمینت و استحکام‌سازی</a></li>
+                  <li><a href="./salons.html?cat=nails" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مانیکور و پدیکور روسی</a></li>
+                  <li><a href="./salons.html?cat=nails" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">ژلیش دست و پا</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 3: خدمات مژه و ابرو -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=lashes" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات مژه و ابرو</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html?cat=lashes" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">لیفت و لمینت مژه و ابرو</a></li>
+                  <li><a href="./salons.html?cat=lashes" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">اکستنشن مژه والیوم</a></li>
+                  <li><a href="./salons.html?cat=lashes" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">طراحی و قرینه‌سازی ابرو</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 4: خدمات میکاپ و گریم -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=makeup" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">brush</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات میکاپ و گریم</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ لایت و مهمانی</a></li>
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ تخصصی VIP</a></li>
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">شینیون کلاسیک و اروپایی</a></li>
+                  <li><a href="./salons.html?cat=pmu" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">آرایش دائم صورت</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 5: خدمات پوست و زیبایی -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=skin" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">spa</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات پوست و زیبایی</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html?cat=skin" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">فیشیال و پاکسازی عمقی</a></li>
+                  <li><a href="./salons.html?cat=skin" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">هیدرودرمی و آبرسانی</a></li>
+                  <li><a href="./salons.html?cat=skin" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">جوانسازی و لایه‌برداری</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 6: خدمات ویژه عروس -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=makeup" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">diamond</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات ویژه عروس</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">پکیج VIP و CIP عروس</a></li>
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ و شینیون عروس</a></li>
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مشاوره اختصاصی عروس</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 7: خدمات عمومی -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">همه سالن‌ها</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مشاهده همه سالن‌ها</a></li>
+                  <li><a href="./salons.html?view=map" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">جست‌وجوی مکانی روی نقشه</a></li>
+                  <li><a href="./salon.html#direct-contact" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مشاوره رایگان زیبایی</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Left (~28% / 3 cols): Deep Burgundy Promo Card -->
+            <div class="col-span-3 bg-burgundy text-on-burgundy rounded-xl p-5 relative overflow-hidden flex flex-col justify-between gap-5">
+              <svg class="absolute -left-8 -top-8 w-36 h-36 text-on-burgundy opacity-10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+                <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+                <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+                <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+                <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+              </svg>
+              <div class="relative z-10 flex flex-col gap-2">
+                <span class="inline-flex items-center gap-1.5 text-burgundy-soft font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                  <span>همه خدمات</span>
+                </span>
+                <h3 class="font-headline text-title-lg text-on-burgundy">دنبال چی می‌گردی؟</h3>
+                <p class="font-body text-label-md text-burgundy-soft leading-relaxed">
+                  سالن‌ها، قیمت‌ها و نمونه‌کارها رو مقایسه کن و آنلاین نوبت بگیر.
+                </p>
+              </div>
+              <div class="relative z-10 flex flex-col gap-2">
+                <a href="./salons.html" class="w-full py-2.5 px-4 rounded-full bg-surface text-burgundy hover:bg-primary-soft font-label text-label-md text-center transition-colors shadow-sm">
+                  مشاهده همه سالن‌ها
+                </a>
+                <a href="./index.html#explore" class="w-full py-2.5 px-4 rounded-full bg-burgundy-surface/90 hover:bg-burgundy-surface border border-burgundy-soft/25 text-on-burgundy font-label text-label-md text-center transition-colors">
+                  اکسپلور نمونه‌کارها
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Drawer -->
+      <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-border-soft bg-surface shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-3">
+          <div class="rounded-xl border border-border-soft bg-blush-surface/60 overflow-hidden">
+            <button type="button" id="mobile-cats-toggle" aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between text-right font-label text-label-lg text-on-surface">
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">grid_view</span>
+                <span>دسته‌بندی‌ها</span>
+              </span>
+              <span class="material-symbols-outlined text-primary text-title-md transition-transform duration-150" id="mobile-cats-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <div id="mobile-cats-list" class="hidden border-t border-border-soft bg-surface p-3 grid grid-cols-2 gap-2">
+              <a href="./salons.html?cat=hair" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">content_cut</span>
+                <span>خدمات مو</span>
+              </a>
+              <a href="./salons.html?cat=nails" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">back_hand</span>
+                <span>خدمات ناخن</span>
+              </a>
+              <a href="./salons.html?cat=lashes" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">visibility</span>
+                <span>مژه و ابرو</span>
+              </a>
+              <a href="./salons.html?cat=makeup" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">brush</span>
+                <span>میکاپ و گریم</span>
+              </a>
+              <a href="./salons.html?cat=skin" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">spa</span>
+                <span>پوست و زیبایی</span>
+              </a>
+              <a href="./salons.html?cat=pmu" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">diamond</span>
+                <span>آرایش دائم</span>
+              </a>
+              <a href="./salons.html" class="col-span-2 flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">auto_awesome</span>
+                <span>مشاهده همه سالن‌ها</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="./index.html#explore" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">photo_library</span>
+            <span>اکسپلور نمونه‌کارها</span>
+          </a>
+          <a href="./salons.html?view=map" class="px-4 py-2.5 rounded-xl bg-primary-soft/65 font-label text-label-lg text-primary flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">map</span>
+            <span>نقشه سالن‌ها</span>
+          </a>
+          <a href="./index.html#journal" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">menu_book</span>
+            <span>مجله زیبایی</span>
+          </a>
+
+          <div class="pt-3 border-t border-border-soft grid grid-cols-2 gap-2.5">
+            <a href="./for-salons.html" class="py-2.5 px-3 rounded-full border border-primary text-primary hover:bg-primary-soft font-label text-label-md text-center transition-colors">
+              ثبت رایگان سالن
+            </a>
+            <button type="button" data-auth-trigger class="py-2.5 px-3 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md text-center transition-colors shadow-sm">
+              ورود / ثبت‌نام
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Compact Flagship Hero -->
+      <section class="dir-hero" id="directory-hero">
+        <div class="dir-container">
+          <div class="dir-hero-grid">
+            <!-- Right Side: Copy & Live Counter -->
+            <div>
+              <nav class="dir-breadcrumb" aria-label="مسیر صفحه">
+                <a href="./index.html">خانه</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                <span style="color:var(--tm-burgundy);font-weight:700">همه سالن‌های زیبایی</span>
+              </nav>
+
+              <div class="dir-eyebrow">
+                <span class="dir-eyebrow-dot" aria-hidden="true"></span>
+                <span>فهرست جامع سالن‌های زیبایی تایمام</span>
+              </div>
+
+              <h1 class="dir-hero-title">سالن زیبایی دلخواهت رو پیدا کن.</h1>
+              <p class="dir-hero-sub">بر اساس شهر، محله، نوع خدمت یا نزدیک‌ترین فاصله به خودت جست‌وجو کن.</p>
+
+              <div class="dir-hero-meta">
+                <span class="dir-live-pill">
+                  <span class="dir-live-pulse" aria-hidden="true"></span>
+                  <span id="heroActiveCounter">۱۵ سالن فعال</span>
+                </span>
+                <span class="dir-hero-chip-info">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>کرج، تهران، مشهد و اصفهان</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Left Side: 3D CSS/SVG Glassmorphic Location Radar & Pin Visual -->
+            <div class="dir-radar-stage" id="heroRadarStage" aria-hidden="true">
+              <div class="dir-radar-card">
+                <div class="dir-radar-grid-bg"></div>
+                <span class="dir-radar-ring r3"></span>
+                <span class="dir-radar-ring r2"></span>
+                <span class="dir-radar-ring r1"></span>
+                <span class="dir-radar-pulse"></span>
+                <div class="dir-radar-pin-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="rgba(255,255,255,0.22)"/>
+                    <circle cx="12" cy="10" r="3" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="dir-radar-float f-top">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>۵.۰ · جهانشهر</span>
+              </div>
+              <div class="dir-radar-float f-bottom">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+                <span>۱.۲ کیلومتر تا شما</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Directory Body -->
+      <div class="dir-container">
+
+        <!-- Elevated Glassmorphic Search & Filter Dock -->
+        <section class="dir-dock-wrap" aria-label="جست‌وجو و فیلتر سالن‌ها">
+          <form class="dir-dock" id="dirSearchForm">
+            <!-- Row 1 -->
+            <div class="dir-dock-row1">
+              <!-- 1. Salon Name Search -->
+              <label class="dir-field">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <div class="dir-field-inner">
+                  <span class="dir-field-label">نام سالن یا خدمت</span>
+                  <input id="dirSearchInput" type="search" placeholder="جست‌وجوی نام سالن..." autocomplete="off">
+                </div>
+              </label>
+
+              <!-- 2. City Select -->
+              <label class="dir-field">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="dir-field-inner">
+                  <span class="dir-field-label">شهر</span>
+                  <select id="dirCitySelect">
+                    <option value="همه شهرها">همه شهرها</option>
+                    <option value="کرج">کرج</option>
+                    <option value="تهران">تهران</option>
+                    <option value="مشهد">مشهد</option>
+                    <option value="اصفهان">اصفهان</option>
+                  </select>
+                </div>
+              </label>
+
+              <!-- 3. Dynamic Neighborhood Select -->
+              <label class="dir-field">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                <div class="dir-field-inner">
+                  <span class="dir-field-label">محله / محدوده</span>
+                  <select id="dirAreaSelect">
+                    <option value="همه محله‌ها">همه محله‌ها</option>
+                  </select>
+                </div>
+              </label>
+
+              <!-- 4. Service Category Select -->
+              <label class="dir-field">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+                <div class="dir-field-inner">
+                  <span class="dir-field-label">دسته‌بندی خدمات</span>
+                  <select id="dirCategorySelect">
+                    <option value="all">همه خدمات</option>
+                    <option value="hair">خدمات مو</option>
+                    <option value="nails">خدمات ناخن</option>
+                    <option value="makeup">میکاپ و عروس</option>
+                    <option value="skin">پوست و فیشیال</option>
+                    <option value="lashes">ابرو و مژه</option>
+                    <option value="pmu">آرایش دائم</option>
+                  </select>
+                </div>
+              </label>
+
+              <!-- 5. Solid Magenta Search Button -->
+              <button type="submit" class="dir-btn-search" id="dirSearchBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>جست‌وجو</span>
+              </button>
+
+              <!-- 6. Outlined Magenta Near Me Button -->
+              <button type="button" class="dir-btn-near" id="nearMeBtn" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7" stroke-opacity="0.45"/></svg>
+                <span>نزدیک من</span>
+              </button>
+            </div>
+
+            <!-- Row 2: Quick Service Chips & Reset -->
+            <div class="dir-dock-row2">
+              <div class="dir-chips-scroll" role="group" aria-label="فیلتر سریع خدمات">
+                <button type="button" class="quick-chip active" data-chip="all">همه</button>
+                <button type="button" class="quick-chip" data-chip="balayage">رنگ و بالیاژ</button>
+                <button type="button" class="quick-chip" data-chip="nails">کاشت ناخن</button>
+                <button type="button" class="quick-chip" data-chip="bridal">میکاپ عروس</button>
+                <button type="button" class="quick-chip" data-chip="facial">فیشیال پوست</button>
+                <button type="button" class="quick-chip" data-chip="lash">لیفت و لمینت مژه</button>
+                <button type="button" class="quick-chip" data-chip="pmu">آرایش دائم</button>
+              </div>
+              <button type="button" class="dir-reset-btn" id="clearFiltersBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <span>پاک کردن فیلترها</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 2. Interactive Near Me Status Bar -->
+        <section class="near-me-bar" id="nearMeBar" hidden aria-live="polite">
+          <div class="near-me-status">
+            <span class="near-me-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+            </span>
+            <span id="nearMeStatusText">موقعیت شما: کرج، عظیمیه (نمایشی) — سالن‌ها بر اساس کمترین فاصله مرتب شدند</span>
+          </div>
+          <div class="near-me-controls">
+            <div class="near-radius-pills" id="nearMeRadiusGroup" role="group" aria-label="شعاع فاصله">
+              <button type="button" class="near-radius-btn" data-radius="3">تا ۳ کیلومتر</button>
+              <button type="button" class="near-radius-btn" data-radius="5">تا ۵ کیلومتر</button>
+              <button type="button" class="near-radius-btn" data-radius="10">تا ۱۰ کیلومتر</button>
+              <button type="button" class="near-radius-btn active" data-radius="all">همه</button>
+            </div>
+            <button type="button" class="near-exit-btn" id="exitNearMeBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span>خروج از حالت نزدیک من</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. Prominent View Switcher Toolbar -->
+        <section class="dir-toolbar" id="resultsToolbar" aria-label="نوار ابزار نتایج و تغییر نما">
+          <div class="dir-summary-group">
+            <span class="dir-summary-text" id="resultsSummary">نمایش ۱ تا ۹ از ۱۵ سالن</span>
+            <span class="dir-context-pill" id="activeContextBadge">همه شهرها · همه خدمات</span>
+          </div>
+
+          <div class="dir-toolbar-actions">
+            <div class="dir-sort-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+              <label for="dirSortSelect">مرتب‌سازی:</label>
+              <select id="dirSortSelect">
+                <option value="recommended">پیشنهاد تایمام</option>
+                <option value="nearest">نزدیک‌ترین</option>
+                <option value="rating">بیشترین امتیاز</option>
+              </select>
+            </div>
+
+            <div class="view-switcher" role="tablist" aria-label="نحوه نمایش سالن‌ها">
+              <button type="button" class="view-switch-btn active" id="viewListBtn" role="tab" aria-selected="true" aria-controls="gridView">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span class="view-switch-copy">
+                  <strong>نمایش لیستی</strong>
+                  <small>۹ سالن در هر صفحه</small>
+                </span>
+              </button>
+              <button type="button" class="view-switch-btn" id="viewMapBtn" role="tab" aria-selected="false" aria-controls="mapView">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                <span class="view-switch-copy">
+                  <strong>نمایش روی نقشه</strong>
+                  <small>جست‌وجوی مکانی و اطراف من</small>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. List View (9 Cards Per Page + Pagination) -->
+        <section id="gridView" role="tabpanel" aria-labelledby="viewListBtn">
+          <div class="directory-grid" id="dirGrid"></div>
+
+          <div class="dir-empty-card" id="dirEmptyState" hidden>
+            <div class="dir-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3>سالنی با این فیلترها پیدا نشد</h3>
+            <p>فیلتر شهر، محله، نوع خدمت یا شعاع فاصله را تغییر دهید یا همه فیلترها را پاک کنید.</p>
+            <button type="button" class="dir-btn-search" id="emptyResetBtn">پاک کردن فیلترها</button>
+          </div>
+
+          <nav class="directory-pagination" id="dirPagination" aria-label="صفحه‌بندی سالن‌ها"></nav>
+        </section>
+
+        <!-- 5. Interactive Split Map View -->
+        <section id="mapView" role="tabpanel" aria-labelledby="viewMapBtn" hidden>
+          <div class="split-map-shell">
+            <!-- Right Column (360px in RTL): Scrollable Salon List Panel -->
+            <aside class="map-side-panel" aria-label="فهرست سالن‌های روی نقشه">
+              <div class="map-side-head">
+                <strong>سالن‌های محدوده نقشه</strong>
+                <small id="mapListCount">۱۵ سالن</small>
+              </div>
+              <div class="map-side-list" id="mapSideList"></div>
+              <div class="map-side-empty" id="mapSideEmpty" hidden>
+                <span>در این محدوده یا با این فیلتر سالنی یافت نشد.</span>
+                <button type="button" class="dir-reset-btn" id="mapEmptyResetBtn">پاک کردن فیلترها</button>
+              </div>
+            </aside>
+
+            <!-- Left Column (1fr in RTL): Interactive Map Canvas -->
+            <div class="map-canvas" id="mapCanvas">
+              <div class="map-inner" id="mapInner">
+                <svg class="map-svg" viewBox="0 0 900 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="900" height="580" fill="#F6F2EA"/>
+                  <!-- Urban residential & district blocks -->
+                  <polygon points="40,55 180,45 210,165 65,180" fill="#EFE8DE"/>
+                  <polygon points="115,115 245,95 280,220 135,245" fill="#F4E7EB"/>
+                  <polygon points="460,120 650,90 695,240 490,260" fill="#F4E7EB"/>
+                  <polygon points="510,275 680,265 695,405 505,415" fill="#F5E9ED"/>
+                  <polygon points="60,260 190,245 205,365 75,380" fill="#EFE8DE"/>
+                  <polygon points="695,250 865,240 875,390 710,395" fill="#EFE8DE"/>
+                  <polygon points="390,365 560,355 580,520 400,535" fill="#F4E7EB"/>
+                  <!-- Green parks -->
+                  <path d="M120,235 Q165,205 215,235 Q230,275 180,295 Q130,285 120,235 Z" fill="#DDECD4"/>
+                  <path d="M350,155 Q410,130 450,170 Q440,225 385,220 Q340,195 350,155 Z" fill="#DCEBD2"/>
+                  <path d="M695,45 Q795,30 855,95 Q845,175 765,170 Q695,125 695,45 Z" fill="#DDECD4"/>
+                  <path d="M295,425 Q375,395 425,445 Q410,505 335,495 Q285,465 295,425 Z" fill="#E1EED9"/>
+                  <!-- Water canal / river -->
+                  <path d="M235,0 C255,90 270,175 295,250 C315,310 345,420 315,580" fill="none" stroke="#CFE3EC" stroke-width="11" stroke-linecap="round"/>
+                  <!-- Secondary local street grid -->
+                  <g stroke="#FFFFFF" stroke-width="2.2" opacity="0.9">
+                    <line x1="0" y1="90" x2="900" y2="120"/>
+                    <line x1="0" y1="165" x2="900" y2="145"/>
+                    <line x1="0" y1="240" x2="900" y2="260"/>
+                    <line x1="0" y1="335" x2="900" y2="305"/>
+                    <line x1="0" y1="430" x2="900" y2="415"/>
+                    <line x1="0" y1="510" x2="900" y2="495"/>
+                    <line x1="120" y1="0" x2="95" y2="580"/>
+                    <line x1="205" y1="0" x2="225" y2="580"/>
+                    <line x1="310" y1="0" x2="285" y2="580"/>
+                    <line x1="420" y1="0" x2="450" y2="580"/>
+                    <line x1="540" y1="0" x2="520" y2="580"/>
+                    <line x1="640" y1="0" x2="665" y2="580"/>
+                    <line x1="760" y1="0" x2="735" y2="580"/>
+                  </g>
+                  <!-- Pink-rose arterial highways -->
+                  <path d="M-20,175 C140,185 260,210 390,260 C515,305 645,270 920,215" fill="none" stroke="#E7B4C2" stroke-width="10"/>
+                  <path d="M-20,175 C140,185 260,210 390,260 C515,305 645,270 920,215" fill="none" stroke="#FDF9FA" stroke-width="5"/>
+                  <path d="M120,0 C190,115 245,195 340,285 C430,370 530,455 710,580" fill="none" stroke="#E7B4C2" stroke-width="8.5"/>
+                  <path d="M120,0 C190,115 245,195 340,285 C430,370 530,455 710,580" fill="none" stroke="#FDF9FA" stroke-width="4.5"/>
+                  <path d="M475,45 C525,130 570,210 595,305 C620,400 580,490 545,580" fill="none" stroke="#E7B4C2" stroke-width="8"/>
+                  <path d="M475,45 C525,130 570,210 595,305 C620,400 580,490 545,580" fill="none" stroke="#FDF9FA" stroke-width="4"/>
+                  <path d="M85,375 C215,325 385,295 570,295 C705,295 805,315 920,350" fill="none" stroke="#EAD2AC" stroke-width="7"/>
+                  <path d="M85,375 C215,325 385,295 570,295 C705,295 805,315 920,350" fill="none" stroke="#FFFDF8" stroke-width="3.5"/>
+                </svg>
+
+                <!-- Persian Neighborhood & City Labels -->
+                <span class="map-label major" style="top:13%;left:22%">کرج · محدوده فعال</span>
+                <span class="map-label" style="top:22%;left:15%">گوهردشت</span>
+                <span class="map-label" style="top:19%;left:32%">عظیمیه</span>
+                <span class="map-label" style="top:38%;left:23%">جهانشهر</span>
+                <span class="map-label" style="top:52%;left:11%">مهرشهر</span>
+
+                <span class="map-label major" style="top:14%;left:62%">تهران</span>
+                <span class="map-label" style="top:28%;left:53%">سعادت‌آباد</span>
+                <span class="map-label" style="top:18%;left:68%">زعفرانیه</span>
+                <span class="map-label" style="top:39%;left:65%">جردن</span>
+                <span class="map-label" style="top:51%;left:59%">ونک</span>
+
+                <span class="map-label major" style="top:26%;left:82%">مشهد</span>
+                <span class="map-label" style="top:36%;left:79%">وکیل‌آباد</span>
+                <span class="map-label" style="top:50%;left:83%">احمدآباد</span>
+
+                <span class="map-label major" style="top:65%;left:50%">اصفهان</span>
+                <span class="map-label" style="top:74%;left:46%">مرداویج</span>
+                <span class="map-label" style="top:81%;left:56%">جلفا</span>
+
+                <span class="map-user-dot" id="mapUserDot" title="موقعیت شما"></span>
+                <div id="mapPinsLayer"></div>
+              </div>
+
+              <!-- Map Top Floating Controls -->
+              <div class="map-top-bar">
+                <label class="map-float-pill">
+                  <input type="checkbox" id="moveSearchToggle" checked>
+                  <span>جست‌وجو هنگام حرکت نقشه</span>
+                </label>
+
+                <button type="button" class="map-gps-float" id="mapLocateFloatBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+                  <span>موقعیت من</span>
+                </button>
+              </div>
+
+              <!-- Map Zoom & Reset Controls -->
+              <div class="map-controls">
+                <div class="map-zoom">
+                  <button type="button" id="mapZoomIn" aria-label="بزرگ‌نمایی">+</button>
+                  <button type="button" id="mapZoomOut" aria-label="کوچک‌نمایی">−</button>
+                </div>
+                <button class="map-control" type="button" id="mapZoomReset" title="بازنشانی نمای نقشه" aria-label="بازنشانی نمای نقشه">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                </button>
+              </div>
+
+              <!-- Floating Salon Preview Card -->
+              <aside class="map-preview-card" id="mapPreviewCard" hidden aria-label="پیش‌نمایش سالن انتخاب‌شده">
+                <div class="map-preview-media">
+                  <img id="mapPreviewImg" src="./images/salon-hero.webp" alt="تصویر سالن">
+                  <span class="map-preview-gender">زنانه</span>
+                  <button type="button" class="map-preview-close" id="mapPreviewClose" aria-label="بستن پیش‌نمایش">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                  <span class="map-preview-badge" id="mapPreviewBadge" aria-hidden="true">س</span>
+                </div>
+                <div class="map-preview-body">
+                  <div class="map-preview-toprow">
+                    <span class="directory-distance-pill" id="mapPreviewDist" hidden></span>
+                    <span class="directory-rating-pill"><span class="star" aria-hidden="true">★</span><span id="mapPreviewRating">۵.۰</span></span>
+                  </div>
+                  <h3 class="map-preview-title" id="mapPreviewTitle">سالن زیبایی سمیه بانو</h3>
+                  <p class="map-preview-address">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span id="mapPreviewAddress">کرج، جهانشهر، بلوار مولانا</span>
+                  </p>
+                  <div class="map-preview-tags" id="mapPreviewTags"></div>
+                  <div class="directory-phone-row">
+                    <span class="directory-phone-num" dir="ltr">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                      <span id="mapPreviewPhoneText">۰۹۱۲ *** ۹۱۲۰</span>
+                    </span>
+                    <button type="button" class="directory-reveal-btn" id="mapPreviewRevealBtn" data-full-phone="">نمایش شماره</button>
+                  </div>
+                  <div class="map-preview-actions">
+                    <a class="directory-profile-btn" href="./salon.html">مشاهده پروفایل</a>
+                    <div class="map-preview-action-group">
+                      <button type="button" class="map-action-sq" id="mapPreviewRouteBtn" aria-label="مسیریابی">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                      </button>
+                      <a class="map-action-sq" href="./salon.html" aria-label="اینستاگرام سالن">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+
+              <div class="map-footnote-badge">برای جابه‌جایی نقشه بکشید · روی نشانگرها کلیک کنید</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Smart AI Assistant Cross-Sell Banner -->
+        <section class="dir-ai-banner" id="directory-ai-cta" aria-label="پیشنهاد دستیار هوشمند تایمام">
+          <svg class="dir-ai-decor" viewBox="0 0 200 200" fill="#FFFFFF" aria-hidden="true">
+            <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+            <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+            <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+            <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+          </svg>
+          <div class="dir-ai-copy">
+            <span class="dir-ai-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+            </span>
+            <div>
+              <strong>دستیار هوشمند انتخاب سالن زیبایی</strong>
+              <p>بین سالن‌ها مرددی؟ عکس مدل دلخواهت رو بده تا دستیار هوشمند تایمام بهترین سالن رو پیدا کنه.</p>
+            </div>
+          </div>
+          <a href="./index.html#assistant" class="dir-ai-cta">
+            <span>شروع با دستیار هوشمند زیبایی</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </a>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- 7. Unified Timeam Burgundy Footer (Exact Copy from salon.html) -->
+    <footer class="bg-burgundy text-on-burgundy relative overflow-hidden">
+      <svg class="absolute -left-8 -top-8 w-96 h-96 text-on-burgundy opacity-5 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+        <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+        <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+        <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-gutter-xl pt-12 pb-10 flex flex-col gap-12 relative z-10">
+        <!-- Top Row: Brand Intro + Owner Promo Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="17" class="fill-burgundy-surface stroke-burgundy-soft/30" stroke-width="1.5"></circle>
+                <path d="M18 8C19.8 11.2 21.5 13 18 17C14.5 13 16.2 11.2 18 8Z" class="fill-surface"></path>
+                <path d="M18 28C16.2 24.8 14.5 23 18 19C21.5 23 19.8 24.8 18 28Z" class="fill-surface"></path>
+                <path d="M8 18C11.2 16.2 13 14.5 17 18C13 21.5 11.2 19.8 8 18Z" class="fill-burgundy-soft"></path>
+                <path d="M28 18C24.8 19.8 23 21.5 19 18C23 14.5 24.8 16.2 28 18Z" class="fill-burgundy-soft"></path>
+                <circle cx="18" cy="18" r="2.2" class="fill-primary"></circle>
+              </svg>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-burgundy">تایمام (Timeam)</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft max-w-prose text-pretty">
+              پلتفرم هوشمند رزرو آنلاین خدمات زیبایی و مدیریت یکپارچه سالن‌ها؛ پلی مطمئن میان مراجعان و برترین متخصصان زیبایی.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-on-burgundy-surface border border-burgundy-soft/20">
+                <span data-design-text-token="label-md" class="font-label text-label-md">تهران</span>
+              </span>
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-on-burgundy-surface border border-burgundy-soft/20">
+                <span data-design-text-token="label-md" class="font-label text-label-md">کرج</span>
+              </span>
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-burgundy-soft border border-burgundy-soft/20 inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">support_agent</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">پشتیبانی شنبه تا پنج‌شنبه ۹ تا ۱۸</span>
+              </span>
+            </div>
+            <!-- Crisp Social Icons -->
+            <div class="flex items-center gap-2.5 pt-1">
+              <a href="./index.html#for-salons" aria-label="اینستاگرام تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="./index.html#for-salons" aria-label="تلگرام تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13"></path>
+                  <path d="M22 2L15 22l-4-9-9-4 20-7z"></path>
+                </svg>
+              </a>
+              <a href="./salon.html#direct-contact" aria-label="واتساپ تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-burgundy-surface/90 border border-burgundy-soft/25 rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy-surface">
+                  سالنت رو هوشمند کن؛ ۲ ماه اول رایگان.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft text-pretty">
+                  نوبت‌دهی آنلاین، ربات هوش مصنوعی اینستاگرام، مدیریت بیعانه و گزارش‌گیری هوشمند — همه در یک پنل.
+                </p>
+              </div>
+              <a href="./for-salons.html#pricing" class="self-start px-gutter-lg py-2.5 rounded-full bg-surface text-burgundy hover:bg-primary-soft transition-colors shrink-0 shadow-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">امکانات و پلن‌ها</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle 5-Column Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-xl items-start">
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">خدمات</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./salons.html?cat=hair" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">خدمات مو</span></a></li>
+              <li><a href="./salons.html?cat=nails" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">خدمات ناخن</span></a></li>
+              <li><a href="./salons.html?cat=lashes" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مژه و ابرو</span></a></li>
+              <li><a href="./salons.html?cat=makeup" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">میکاپ و عروس</span></a></li>
+              <li><a href="./salons.html?cat=skin" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">پاکسازی پوست</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">تایمام</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./salons.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مشاهده همه سالن‌ها</span></a></li>
+              <li><a href="./index.html#explore" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">اکسپلور نمونه‌کارها</span></a></li>
+              <li><a href="./index.html#journal" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مجله زیبایی</span></a></li>
+              <li><a href="./salon.html#direct-contact" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">تماس با ما</span></a></li>
+              <li><a href="./for-salons.html#faq" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">سوالات متداول</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">سالن‌ها</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./for-salons.html#all-features" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">امکانات پنل</span></a></li>
+              <li><a href="./for-salons.html#ig-assistant" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">ربات هوش مصنوعی اینستاگرام</span></a></li>
+              <li><a href="./for-salons.html#pricing" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">پلن‌ها و قیمت</span></a></li>
+              <li><a href="./for-salons.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">ورود به پنل کسب‌وکار</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">حساب و قوانین</h4>
+            <ul class="flex flex-col gap-2">
+              <li><button type="button" data-auth-trigger class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy text-right"><span data-design-text-token="body-md">ورود / ثبت‌نام</span></button></li>
+              <li><a href="./salon.html#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">نوبت‌های من</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">قوانین و مقررات</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">حریم خصوصی</span></a></li>
+            </ul>
+          </div>
+
+          <!-- E-Namad Trust Seal Box -->
+          <div class="col-span-2 md:col-span-1 bg-surface rounded-lg p-gutter-md flex flex-col items-center justify-center text-center gap-2 text-on-surface">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">نماد اعتماد الکترونیکی</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">تأییدشده اینماد</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-burgundy-soft/20 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-burgundy-soft">
+            © ۱۴۰۵ تایمام — تمامی حقوق محفوظ است.
+          </p>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-burgundy-soft">
+            ساخته‌شده با <span class="text-rose-light" aria-hidden="true">♥</span> برای زیبایی شما
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="./mvp.js?v=13"></script>
+</body>
+</html>
