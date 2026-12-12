@@ -1,0 +1,3331 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFF7FA">
+  <meta name="description" content="مرجع جامع خدمات زیبایی تایمام — جست‌وجوی آنی ۳۶ خدمت زیبایی در ۸ دسته‌بندی تخصصی همراه با راهنمای سریع، بازه قیمت، نمونه‌کارها و دسترسی مستقیم به بهترین سالن‌ها.">
+  <title>تایمام — مرجع جامع خدمات زیبایی و دسته‌بندی‌ها</title>
+  <link rel="preload" href="./fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=8">
+  <style>
+    :root {
+      --tm-magenta: #C2185B;
+      --tm-magenta-hover: #8F003F;
+      --tm-burgundy: #58092E;
+      --tm-dark-wine: #2E0418;
+      --tm-blush: #FFF7FA;
+      --tm-white: #FFFFFF;
+      --tm-border: #FCE4EC;
+      --tm-border-strong: #FED9DF;
+      --tm-ink: #2A161A;
+      --tm-muted: #594045;
+      --tm-muted-soft: #73575C;
+      --tm-pink-soft: #FFECEE;
+      --tm-shadow-soft: 0 8px 24px rgba(88, 9, 46, 0.06);
+      --tm-shadow: 0 16px 40px rgba(88, 9, 46, 0.10);
+    }
+
+    html, body {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: var(--tm-blush);
+      color: var(--tm-ink);
+    }
+
+    .srv-container {
+      width: min(1280px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* Section 1: Hero & Smart Instant Search */
+    .srv-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(194, 24, 91, 0.14), transparent 44%),
+        radial-gradient(circle at 88% 16%, rgba(88, 9, 46, 0.11), transparent 46%),
+        linear-gradient(165deg, #FFF7FA 0%, #FCE4EC 58%, #F4CBD9 100%);
+      border-bottom: 1px solid var(--tm-border-strong);
+      padding: 36px 0 46px;
+    }
+
+    .srv-hero::before {
+      content: "";
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      border: 1px solid rgba(194, 24, 91, 0.14);
+      left: -170px;
+      top: -170px;
+      box-shadow: 0 0 0 36px rgba(255, 255, 255, 0.25);
+      pointer-events: none;
+    }
+
+    .srv-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .srv-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--tm-muted);
+      margin-bottom: 14px;
+    }
+
+    .srv-breadcrumb a {
+      color: var(--tm-muted);
+      transition: color 0.18s;
+    }
+
+    .srv-breadcrumb a:hover {
+      color: var(--tm-magenta);
+    }
+
+    .srv-breadcrumb span[aria-current="page"] {
+      color: var(--tm-magenta);
+      font-weight: 700;
+    }
+
+    .srv-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--tm-magenta);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .srv-eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .srv-hero-h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3.3vw, 42px);
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--tm-dark-wine);
+      letter-spacing: -0.3px;
+    }
+
+    .srv-hero-sub {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      line-height: 1.9;
+      color: var(--tm-muted);
+      max-width: 620px;
+    }
+
+    /* Elevated Glassmorphic Search Bar */
+    .srv-search-wrap {
+      position: relative;
+      max-width: 680px;
+      z-index: 30;
+    }
+
+    .srv-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(254, 217, 223, 0.95);
+      border-radius: 999px;
+      padding: 7px 14px 7px 7px;
+      box-shadow: 0 18px 38px rgba(88, 9, 46, 0.11);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .srv-search-bar:focus-within {
+      border-color: var(--tm-magenta);
+      box-shadow: 0 20px 44px rgba(194, 24, 91, 0.16);
+    }
+
+    .srv-search-icon {
+      color: var(--tm-magenta);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .srv-search-input {
+      flex: 1;
+      min-width: 0;
+      border: 0 !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 8px 4px !important;
+      font-size: 14px !important;
+      color: var(--tm-ink);
+    }
+
+    .srv-search-input::placeholder {
+      color: var(--tm-muted-soft);
+    }
+
+    .srv-clear-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--tm-pink-soft);
+      color: var(--tm-burgundy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s, color 0.16s;
+    }
+
+    .srv-clear-btn:hover {
+      background: var(--tm-border-strong);
+      color: var(--tm-magenta);
+    }
+
+    .srv-clear-btn[hidden] {
+      display: none;
+    }
+
+    .srv-search-submit {
+      border: 0;
+      border-radius: 999px;
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      padding: 10px 22px;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.18s, transform 0.18s;
+      box-shadow: 0 8px 18px rgba(194, 24, 91, 0.24);
+    }
+
+    .srv-search-submit:hover {
+      background: var(--tm-magenta-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Live Match Count + Instant Dropdown */
+    .srv-search-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .srv-quick-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .srv-quick-chip {
+      border: 1px solid var(--tm-border-strong);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--tm-burgundy);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.18s;
+    }
+
+    .srv-quick-chip:hover,
+    .srv-quick-chip.active {
+      background: var(--tm-magenta);
+      border-color: var(--tm-magenta);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(194, 24, 91, 0.22);
+    }
+
+    .srv-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tm-burgundy);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--tm-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .srv-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--tm-magenta);
+      flex-shrink: 0;
+    }
+
+    .srv-instant-dropdown {
+      position: absolute;
+      inset-inline: 0;
+      top: calc(100% - 42px);
+      margin-top: 4px;
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border-strong);
+      border-radius: 20px;
+      box-shadow: 0 22px 48px rgba(46, 4, 24, 0.16);
+      padding: 8px;
+      z-index: 45;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+
+    .srv-instant-dropdown[hidden] {
+      display: none;
+    }
+
+    .srv-drop-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 0;
+      background: transparent;
+      text-align: right;
+      transition: background-color 0.15s;
+    }
+
+    .srv-drop-item:hover {
+      background: var(--tm-blush);
+    }
+
+    .srv-drop-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .srv-drop-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tm-ink);
+    }
+
+    .srv-drop-cat {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--tm-magenta);
+      background: var(--tm-pink-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .srv-drop-price {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tm-muted-soft);
+      white-space: nowrap;
+    }
+
+    /* 3D CSS/SVG Glassmorphic Beauty Categories Showcase */
+    .srv-hero-showcase {
+      perspective: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .srv-3d-stage {
+      --px: 0px;
+      --py: 0px;
+      --rx: 4deg;
+      --ry: -7deg;
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      min-height: 320px;
+      transform-style: preserve-3d;
+      transform: translate3d(var(--px), var(--py), 0) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.25s ease-out;
+    }
+
+    .srv-glass-main {
+      position: relative;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(88, 9, 46, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transform: translateZ(16px);
+    }
+
+    .srv-glass-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .srv-glass-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+    }
+
+    .srv-glass-pill {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .srv-glass-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .srv-glass-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 247, 250, 0.85);
+      border: 1px solid var(--tm-border);
+      border-radius: 16px;
+      padding: 11px 12px;
+      text-align: right;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .srv-glass-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--tm-magenta);
+      box-shadow: 0 8px 18px rgba(194, 24, 91, 0.12);
+    }
+
+    .srv-glass-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(194, 24, 91, 0.16);
+    }
+
+    .srv-glass-tile strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tm-ink);
+      line-height: 1.4;
+    }
+
+    .srv-glass-tile span {
+      display: block;
+      font-size: 11px;
+      color: var(--tm-muted-soft);
+    }
+
+    .srv-float-card {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--tm-border-strong);
+      border-radius: 16px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 14px 30px rgba(88, 9, 46, 0.14);
+      animation: srvFloat 5.2s ease-in-out infinite;
+    }
+
+    .srv-float-top {
+      top: -18px;
+      left: -14px;
+      transform: translateZ(36px);
+      animation-delay: 0s;
+    }
+
+    .srv-float-bottom {
+      bottom: -18px;
+      right: -12px;
+      transform: translateZ(42px);
+      animation-delay: 2.1s;
+      background: linear-gradient(135deg, #58092E, #2E0418);
+      color: #FFFFFF;
+      border-color: rgba(255, 217, 226, 0.28);
+    }
+
+    @keyframes srvFloat {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -7px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .srv-float-card { animation: none; }
+      .srv-3d-stage { transform: none !important; }
+    }
+
+    /* Section 2: Main Service Categories Grid (Square Icon-Driven Style) */
+    .srv-categories-sec {
+      padding: 52px 0 36px;
+      background: var(--tm-blush);
+    }
+
+    .srv-sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .srv-sec-title {
+      margin: 4px 0 6px;
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+      line-height: 1.38;
+    }
+
+    .srv-sec-lead {
+      margin: 0;
+      font-size: 14px;
+      color: var(--tm-muted);
+      line-height: 1.8;
+    }
+
+    .srv-reset-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1.5px solid var(--tm-border-strong);
+      background: #FFFFFF;
+      color: var(--tm-burgundy);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.18s;
+      box-shadow: var(--tm-shadow-soft);
+    }
+
+    .srv-reset-pill:hover,
+    .srv-reset-pill.active {
+      background: var(--tm-magenta);
+      border-color: var(--tm-magenta);
+      color: #FFFFFF;
+    }
+
+    .srv-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .srv-cat-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-width: 0;
+      padding: 22px 16px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--tm-border);
+      border-radius: 20px;
+      box-shadow: var(--tm-shadow-soft);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .srv-cat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--tm-magenta);
+      box-shadow: 0 14px 30px rgba(194, 24, 91, 0.14);
+    }
+
+    .srv-cat-card.active {
+      border-color: var(--tm-magenta);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF7FA 100%);
+      box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.14), 0 14px 30px rgba(194, 24, 91, 0.14);
+    }
+
+    .srv-cat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+      margin-bottom: 12px;
+      transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .srv-cat-card:hover .srv-cat-icon,
+    .srv-cat-card.active .srv-cat-icon {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      transform: scale(1.04);
+    }
+
+    .srv-cat-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .srv-cat-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--tm-ink);
+      line-height: 1.45;
+      margin: 0 0 4px;
+    }
+
+    .srv-cat-sub {
+      font-size: 12.5px;
+      color: var(--tm-muted-soft);
+      line-height: 1.55;
+      margin: 0 0 12px;
+    }
+
+    .srv-cat-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border);
+      color: var(--tm-burgundy);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .srv-cat-card.active .srv-cat-count {
+      background: var(--tm-pink-soft);
+      border-color: var(--tm-border-strong);
+      color: var(--tm-magenta);
+    }
+
+    /* Section 3: Comprehensive Sub-Services Directory */
+    .srv-directory-sec {
+      padding: 40px 0 56px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--tm-border);
+      border-bottom: 1px solid var(--tm-border);
+    }
+
+    .srv-dir-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border);
+      border-radius: 18px;
+      margin-bottom: 24px;
+    }
+
+    .srv-dir-status {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tm-ink);
+    }
+
+    .srv-active-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .srv-clear-filter-btn {
+      border: 1px solid var(--tm-border-strong);
+      background: #FFFFFF;
+      color: var(--tm-burgundy);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.16s;
+    }
+
+    .srv-clear-filter-btn:hover {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    .srv-clear-filter-btn[hidden] {
+      display: none;
+    }
+
+    .srv-group-block {
+      margin-bottom: 34px;
+    }
+
+    .srv-group-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .srv-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--tm-border);
+    }
+
+    .srv-group-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .srv-group-badge-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .srv-group-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+    }
+
+    .srv-group-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tm-muted-soft);
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .srv-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .srv-sub-card {
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--tm-shadow-soft);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      min-width: 0;
+    }
+
+    .srv-sub-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--tm-magenta);
+      box-shadow: var(--tm-shadow);
+    }
+
+    .srv-sub-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .srv-sub-name {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--tm-ink);
+      line-height: 1.45;
+    }
+
+    .srv-sub-cat-pill {
+      background: var(--tm-pink-soft);
+      color: var(--tm-burgundy);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .srv-sub-desc {
+      margin: 6px 0 0;
+      font-size: 12.8px;
+      color: var(--tm-muted);
+      line-height: 1.7;
+    }
+
+    .srv-sub-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--tm-blush);
+      border-radius: 14px;
+      border: 1px solid var(--tm-border);
+    }
+
+    .srv-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tm-muted);
+    }
+
+    .srv-meta-item svg {
+      color: var(--tm-magenta);
+      flex-shrink: 0;
+    }
+
+    .srv-meta-divider {
+      color: var(--tm-border-strong);
+      font-size: 12px;
+    }
+
+    .srv-sub-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 2px;
+    }
+
+    .srv-detail-btn {
+      border: 1px solid var(--tm-border-strong);
+      background: #FFF7FA;
+      color: var(--tm-burgundy);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.16s;
+      white-space: nowrap;
+    }
+
+    .srv-detail-btn:hover {
+      border-color: var(--tm-magenta);
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+    }
+
+    .srv-salons-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--tm-magenta);
+      font-size: 12.8px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: color 0.16s, transform 0.16s;
+    }
+
+    .srv-salons-link:hover {
+      color: var(--tm-magenta-hover);
+      transform: translateX(-2px);
+    }
+
+    /* Empty State */
+    .srv-empty {
+      text-align: center;
+      background: var(--tm-blush);
+      border: 1.5px dashed var(--tm-border-strong);
+      border-radius: 22px;
+      padding: 40px 20px;
+    }
+
+    .srv-empty[hidden] {
+      display: none;
+    }
+
+    .srv-empty-ico {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      color: var(--tm-magenta);
+      display: grid;
+      place-items: center;
+    }
+
+    .srv-empty h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+    }
+
+    .srv-empty p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--tm-muted);
+    }
+
+    .srv-empty-btn {
+      border: 0;
+      border-radius: 999px;
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(194, 24, 91, 0.22);
+    }
+
+    .srv-empty-btn:hover {
+      background: var(--tm-magenta-hover);
+    }
+
+    /* Section 5: Trending Services Strip & AI Assistant Banner */
+    .srv-trending-sec {
+      padding: 52px 0;
+      background: var(--tm-blush);
+    }
+
+    .srv-trending-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .srv-trend-card {
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--tm-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      min-width: 0;
+    }
+
+    .srv-trend-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--tm-magenta);
+      box-shadow: var(--tm-shadow);
+    }
+
+    .srv-trend-media {
+      position: relative;
+      height: 176px;
+      background: var(--tm-pink-soft);
+      overflow: hidden;
+    }
+
+    .srv-trend-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .srv-trend-card:hover .srv-trend-media img {
+      transform: scale(1.04);
+    }
+
+    .srv-trend-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(88, 9, 46, 0.9);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 217, 226, 0.35);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+    }
+
+    .srv-trend-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .srv-trend-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--tm-ink);
+    }
+
+    .srv-trend-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--tm-muted-soft);
+      line-height: 1.65;
+    }
+
+    .srv-trend-actions {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--tm-border);
+    }
+
+    .srv-ai-banner-sec {
+      padding: 0 0 56px;
+      background: var(--tm-blush);
+    }
+
+    .srv-ai-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #58092E 0%, #3E051F 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 20px 44px rgba(46, 4, 24, 0.22);
+    }
+
+    .srv-ai-banner-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 720px;
+    }
+
+    .srv-ai-banner-ico {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 217, 226, 0.3);
+      color: #FFD9E2;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .srv-ai-banner h2 {
+      margin: 0 0 4px;
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.45;
+    }
+
+    .srv-ai-banner p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #FFD9E2;
+      line-height: 1.75;
+    }
+
+    .srv-ai-banner-btn {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--tm-burgundy);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      transition: background-color 0.18s, transform 0.18s;
+    }
+
+    .srv-ai-banner-btn:hover {
+      background: var(--tm-pink-soft);
+      transform: translateY(-2px);
+    }
+
+    /* Section 4: Interactive Quick-View Service Drawer / Modal */
+    .srv-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: rgba(42, 16, 28, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .srv-modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .srv-modal-panel {
+      width: min(680px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border-strong);
+      border-radius: 24px;
+      box-shadow: 0 30px 70px rgba(32, 6, 18, 0.36);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .srv-modal-head {
+      background: var(--tm-blush);
+      border-bottom: 1px solid var(--tm-border);
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .srv-modal-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tm-magenta);
+      margin-bottom: 4px;
+    }
+
+    .srv-modal-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .srv-modal-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+    }
+
+    .srv-modal-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--tm-border-strong);
+      background: #FFFFFF;
+      color: var(--tm-burgundy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+
+    .srv-modal-close:hover {
+      background: var(--tm-pink-soft);
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    .srv-modal-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .srv-modal-guide {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--tm-muted);
+      background: #FFFBFD;
+      border: 1px solid var(--tm-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .srv-modal-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .srv-info-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .srv-info-pill-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      color: var(--tm-magenta);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .srv-info-pill small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--tm-muted-soft);
+    }
+
+    .srv-info-pill strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--tm-ink);
+    }
+
+    .srv-modal-gallery-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .srv-modal-gallery-head strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+    }
+
+    .srv-modal-gallery-head span {
+      font-size: 12px;
+      color: var(--tm-muted-soft);
+    }
+
+    .srv-modal-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .srv-modal-thumb {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--tm-border);
+      background: var(--tm-blush);
+    }
+
+    .srv-modal-thumb img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .srv-modal-thumb span {
+      display: block;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--tm-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .srv-modal-ctas {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .srv-modal-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-align: center;
+      box-shadow: 0 10px 22px rgba(194, 24, 91, 0.24);
+      transition: background-color 0.18s;
+    }
+
+    .srv-modal-cta-primary:hover {
+      background: var(--tm-magenta-hover);
+    }
+
+    .srv-modal-cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--tm-burgundy);
+      border: 1.5px solid var(--tm-burgundy);
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      transition: background-color 0.18s, color 0.18s;
+    }
+
+    .srv-modal-cta-secondary:hover {
+      background: var(--tm-burgundy);
+      color: #FFFFFF;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .srv-hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .srv-hero-showcase {
+        order: 2;
+      }
+      .srv-3d-stage {
+        max-width: 440px;
+        min-height: 290px;
+      }
+      .srv-cat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .srv-sub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .srv-trending-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .srv-hero {
+        padding: 24px 0 36px;
+      }
+      .srv-search-bar {
+        padding: 6px 12px 6px 6px;
+      }
+      .srv-search-submit {
+        padding: 9px 15px;
+        font-size: 12.5px;
+      }
+      .srv-float-card {
+        display: none;
+      }
+      .srv-3d-stage {
+        min-height: auto;
+        transform: none !important;
+      }
+      .srv-cat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .srv-cat-card {
+        padding: 16px 12px;
+      }
+      .srv-sub-grid {
+        grid-template-columns: 1fr;
+      }
+      .srv-trending-grid {
+        grid-template-columns: 1fr;
+      }
+      .srv-ai-banner {
+        padding: 22px 18px;
+      }
+      .srv-ai-banner-copy {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .srv-modal-pills,
+      .srv-modal-ctas {
+        grid-template-columns: 1fr;
+      }
+      .srv-modal-thumbs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body class="bg-blush-surface text-on-blush-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-soft">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 100% Unified Timeam RTL Header (Sticky) -->
+    <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-border-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Right: Logo + Interactive City Selector Pill + 4 Focused Nav Links -->
+        <div class="flex items-center gap-3 sm:gap-gutter-lg">
+          <a href="./index.html" class="flex items-center gap-gutter-sm shrink-0">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="text-primary">
+              <circle cx="18" cy="18" r="17" class="fill-primary-soft stroke-primary-tint" stroke-width="1.5"></circle>
+              <path d="M18 8C19.8 11.2 21.5 13 18 17C14.5 13 16.2 11.2 18 8Z" class="fill-primary"></path>
+              <path d="M18 28C16.2 24.8 14.5 23 18 19C21.5 23 19.8 24.8 18 28Z" class="fill-primary"></path>
+              <path d="M8 18C11.2 16.2 13 14.5 17 18C13 21.5 11.2 19.8 8 18Z" class="fill-rose-mid"></path>
+              <path d="M28 18C24.8 19.8 23 21.5 19 18C23 14.5 24.8 16.2 28 18Z" class="fill-rose-mid"></path>
+              <circle cx="18" cy="18" r="2.2" class="fill-burgundy"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-burgundy leading-none">تایمام</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted leading-none mt-1">Timeam</span>
+            </div>
+          </a>
+
+          <!-- Interactive City Selector Pill -->
+          <div class="relative" id="city-selector-wrap">
+            <button type="button" id="city-selector-btn" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-soft text-on-primary-soft border border-primary-tint hover:bg-primary-tint transition-colors shrink-0">
+              <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm" id="city-selector-label">کرج</span>
+              <span class="material-symbols-outlined text-primary text-body-md transition-transform duration-150" id="city-selector-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <ul id="city-selector-menu" role="listbox" aria-label="انتخاب شهر" class="hidden absolute right-0 top-full mt-2 w-36 bg-surface rounded-xl border border-border-soft shadow-lg p-1.5 z-50">
+              <li>
+                <button type="button" role="option" data-city-option="کرج" aria-selected="true" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-md bg-primary-soft text-primary">
+                  <span>کرج</span>
+                  <span class="material-symbols-outlined text-body-md city-check" aria-hidden="true">check</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" role="option" data-city-option="تهران" aria-selected="false" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-md text-on-surface hover:bg-blush-surface transition-colors">
+                  <span>تهران</span>
+                  <span class="material-symbols-outlined text-body-md city-check hidden" aria-hidden="true">check</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Center Nav: 4 Focused Links -->
+          <nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-gutter-md">
+            <button type="button" id="mega-menu-trigger" aria-expanded="false" aria-controls="mega-menu-panel" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-label text-label-md bg-primary-soft text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">دسته‌بندی‌ها</span>
+              <span class="material-symbols-outlined text-body-md text-primary transition-transform duration-150" id="mega-menu-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <a href="./index.html#explore" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">اکسپلور نمونه‌کارها</span>
+            </a>
+            <a href="./salons.html?view=map" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">نقشه سالن‌ها</span>
+            </a>
+            <a href="./index.html#journal" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">مجله زیبایی</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Left Actions: Quick Search + Outlined Free Salon + Solid Auth Pill + Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-gutter-sm shrink-0">
+          <a href="./beauty-assistant.html" aria-label="جستجوی سریع" class="w-10 h-10 rounded-full border border-border-soft bg-blush-surface text-on-surface hover:border-primary hover:text-primary flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </a>
+          <a href="./for-salons.html" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-full border border-primary text-primary hover:bg-primary-soft transition-colors whitespace-nowrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ثبت رایگان سالن</span>
+          </a>
+          <button type="button" data-auth-trigger class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors shadow-sm whitespace-nowrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ورود / ثبت‌نام</span>
+          </button>
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="منوی موبایل" class="lg:hidden w-10 h-10 rounded-full border border-border-soft bg-surface text-on-surface hover:border-primary hover:text-primary flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-md" id="mobile-menu-icon" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Interactive Mega Menu (under دسته‌بندی‌ها) -->
+      <div id="mega-menu-panel" class="hidden lg:block opacity-0 pointer-events-none -translate-y-1 transition-all duration-150 absolute inset-x-0 top-full pt-2 z-50">
+        <div class="max-w-7xl mx-auto px-gutter-xl">
+          <div class="bg-surface rounded-xl shadow-xl border border-border-soft p-6 grid grid-cols-12 gap-6 items-stretch">
+            <!-- Right (~72% / 9 cols): 7 Beauty Categories with Distinct Icons -->
+            <div class="col-span-9 grid grid-cols-4 gap-x-5 gap-y-5">
+              <!-- Cat 1: خدمات مو -->
+              <div class="flex flex-col gap-2">
+                <a href="./services.html?cat=hair" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_cut</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات مو</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11 text-body-md">
+                  <li><a href="./services.html?q=بالیاژ" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">رنگ و بالیاژ مو</a></li>
+                  <li><a href="./services.html?q=کراتین" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کراتین و احیای مو</a></li>
+                  <li><a href="./services.html?q=پروتئین" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">پروتئین‌تراپی مو</a></li>
+                  <li><a href="./services.html?q=کوتاهی" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کوتاهی و استایلینگ</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 2: خدمات ناخن -->
+              <div class="flex flex-col gap-2">
+                <a href="./services.html?cat=nails" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">back_hand</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات ناخن</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./services.html?q=کاشت ژل" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کاشت ژل و فرنچ</a></li>
+                  <li><a href="./services.html?q=لمینت" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">لمینت و استحکام‌سازی</a></li>
+                  <li><a href="./services.html?q=کاشت پودر" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کاشت پودر و طراحی</a></li>
+                  <li><a href="./services.html?q=ژلیش" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">ژلیش دست و پا</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 3: خدمات مژه و ابرو -->
+              <div class="flex flex-col gap-2">
+                <a href="./services.html?cat=lashes" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">ابرو و مژه</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./services.html?q=لیفت" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">لیفت و لمینت مژه و ابرو</a></li>
+                  <li><a href="./services.html?q=اکستنشن" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">اکستنشن مژه والیوم</a></li>
+                  <li><a href="./services.html?q=قرینه" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">طراحی و قرینه‌سازی ابرو</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 4: میکاپ و عروس -->
+              <div class="flex flex-col gap-2">
+                <a href="./services.html?cat=makeup" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">brush</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">میکاپ و عروس</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./services.html?q=میکاپ لایت" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ لایت و مهمانی</a></li>
+                  <li><a href="./services.html?q=میکاپ عروس" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ عروس VIP</a></li>
+                  <li><a href="./services.html?q=شینیون" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">شینیون کلاسیک و اروپایی</a></li>
+                  <li><a href="./services.html?cat=pmu" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">آرایش دائم صورت</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 5: پوست و فیشیال -->
+              <div class="flex flex-col gap-2">
+                <a href="./services.html?cat=skin" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">spa</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">پوست و فیشیال</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./services.html?q=پاکسازی" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">فیشیال و پاکسازی عمقی</a></li>
+                  <li><a href="./services.html?q=هیدرودرمی" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">هیدرودرمی و آبرسانی</a></li>
+                  <li><a href="./services.html?q=میکرونیدلینگ" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">جوانسازی و میکرونیدلینگ</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 6: آرایش دائم -->
+              <div class="flex flex-col gap-2">
+                <a href="./services.html?cat=pmu" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">diamond</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">آرایش دائم</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./services.html?q=میکروبلیدینگ" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکروبلیدینگ ابرو</a></li>
+                  <li><a href="./services.html?q=شیدینگ" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">شیدینگ لب</a></li>
+                  <li><a href="./services.html?q=بن‌مژه" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">بن‌مژه و خط چشم</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 7: لیزر و اسپا -->
+              <div class="flex flex-col gap-2">
+                <a href="./services.html" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">همه خدمات</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./services.html?cat=laser" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">اپیلاسیون و لیزر</a></li>
+                  <li><a href="./services.html?cat=spa" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">اسپا و مراقبت بدن</a></li>
+                  <li><a href="./beauty-assistant.html" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مشاوره رایگان زیبایی</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Left (~28% / 3 cols): Deep Burgundy Promo Card -->
+            <div class="col-span-3 bg-burgundy text-on-burgundy rounded-xl p-5 relative overflow-hidden flex flex-col justify-between gap-5">
+              <svg class="absolute -left-8 -top-8 w-36 h-36 text-on-burgundy opacity-10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+                <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+                <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+                <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+                <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+              </svg>
+              <div class="relative z-10 flex flex-col gap-2">
+                <span class="inline-flex items-center gap-1.5 text-burgundy-soft font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                  <span>همه خدمات</span>
+                </span>
+                <h3 class="font-headline text-title-lg text-on-burgundy">دنبال چی می‌گردی؟</h3>
+                <p class="font-body text-label-md text-burgundy-soft leading-relaxed">
+                  سالن‌ها، قیمت‌ها و نمونه‌کارها رو مقایسه کن و آنلاین نوبت بگیر.
+                </p>
+              </div>
+              <div class="relative z-10 flex flex-col gap-2">
+                <a href="./services.html" class="w-full py-2.5 px-4 rounded-full bg-surface text-burgundy hover:bg-primary-soft font-label text-label-md text-center transition-colors shadow-sm">
+                  مشاهده همه خدمات
+                </a>
+                <a href="./salons.html" class="w-full py-2.5 px-4 rounded-full bg-burgundy-surface/90 hover:bg-burgundy-surface border border-burgundy-soft/25 text-on-burgundy font-label text-label-md text-center transition-colors">
+                  مشاهده همه سالن‌ها
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Drawer -->
+      <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-border-soft bg-surface shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-3">
+          <!-- Mobile Categories Accordion -->
+          <div class="rounded-xl border border-border-soft bg-blush-surface/60 overflow-hidden">
+            <button type="button" id="mobile-cats-toggle" aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between text-right font-label text-label-lg text-on-surface">
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">grid_view</span>
+                <span>دسته‌بندی‌ها</span>
+              </span>
+              <span class="material-symbols-outlined text-primary text-title-md transition-transform duration-150" id="mobile-cats-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <div id="mobile-cats-list" class="hidden border-t border-border-soft bg-surface p-3 grid grid-cols-2 gap-2">
+              <a href="./services.html?cat=hair" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">content_cut</span>
+                <span>خدمات مو</span>
+              </a>
+              <a href="./services.html?cat=nails" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">back_hand</span>
+                <span>خدمات ناخن</span>
+              </a>
+              <a href="./services.html?cat=lashes" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">visibility</span>
+                <span>مژه و ابرو</span>
+              </a>
+              <a href="./services.html?cat=makeup" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">brush</span>
+                <span>میکاپ و عروس</span>
+              </a>
+              <a href="./services.html?cat=skin" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">spa</span>
+                <span>پوست و فیشیال</span>
+              </a>
+              <a href="./services.html?cat=pmu" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">diamond</span>
+                <span>آرایش دائم</span>
+              </a>
+              <a href="./services.html" class="col-span-2 flex items-center gap-2 p-2 rounded-lg bg-primary-soft/70 text-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">auto_awesome</span>
+                <span>مشاهده همه خدمات و دسته‌بندی‌ها</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Other 3 Nav Links -->
+          <a href="./index.html#explore" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">photo_library</span>
+            <span>اکسپلور نمونه‌کارها</span>
+          </a>
+          <a href="./salons.html?view=map" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">map</span>
+            <span>نقشه سالن‌ها</span>
+          </a>
+          <a href="./index.html#journal" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">menu_book</span>
+            <span>مجله زیبایی</span>
+          </a>
+
+          <!-- Mobile Actions -->
+          <div class="pt-3 border-t border-border-soft grid grid-cols-2 gap-2.5">
+            <a href="./for-salons.html" class="py-2.5 px-3 rounded-full border border-primary text-primary hover:bg-primary-soft font-label text-label-md text-center transition-colors">
+              ثبت رایگان سالن
+            </a>
+            <button type="button" data-auth-trigger class="py-2.5 px-3 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md text-center transition-colors shadow-sm">
+              ورود / ثبت‌نام
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- SECTION 1: Hero & Smart Instant Service Search -->
+      <section id="services-hero" class="srv-hero">
+        <div class="srv-container">
+          <div class="srv-hero-grid">
+            <!-- Right Column: Copy + Elevated Glassmorphic Search -->
+            <div>
+              <nav class="srv-breadcrumb" aria-label="مسیر صفحه">
+                <a href="./index.html">خانه</a>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6"/>
+                </svg>
+                <span aria-current="page">همه خدمات زیبایی</span>
+              </nav>
+
+              <div class="srv-eyebrow">مرجع جامع خدمات زیبایی تایمام</div>
+              <h1 class="srv-hero-h1">دنبال چه خدمات زیبایی هستی؟</h1>
+              <p class="srv-hero-sub">
+                نام خدمت موردنظرت را جست‌وجو کن یا از دسته‌بندی‌ها انتخاب کن تا مستقیم به نمونه‌کارها و بهترین سالن‌های ارائه‌دهنده برسی.
+              </p>
+
+              <!-- Elevated Glassmorphic Search Bar -->
+              <div class="srv-search-wrap" id="srvSearchWrap">
+                <form class="srv-search-bar" id="srvSearchForm" role="search" aria-label="جست‌وجوی آنی خدمات زیبایی">
+                  <span class="srv-search-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="11" r="7.5"/>
+                      <path d="m20 20-3.8-3.8"/>
+                    </svg>
+                  </span>
+                  <input
+                    type="search"
+                    id="srvSearchInput"
+                    class="srv-search-input"
+                    placeholder="مثلاً کاشت ناخن، رنگ مو، میکاپ عروس..."
+                    autocomplete="off"
+                    aria-label="نام خدمت زیبایی مورد نظر"
+                  />
+                  <button type="button" id="srvClearBtn" class="srv-clear-btn" aria-label="پاک کردن عبارت جست‌وجو" hidden>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                      <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                  </button>
+                  <button type="submit" class="srv-search-submit">جست‌وجو</button>
+                </form>
+
+                <!-- Instant Matching Services Dropdown -->
+                <div class="srv-instant-dropdown" id="srvInstantDropdown" role="listbox" aria-label="نتایج فوری خدمات" hidden></div>
+
+                <!-- Quick-Search Chips + Live Match Count -->
+                <div class="srv-search-meta">
+                  <div class="srv-quick-chips" role="group" aria-label="جست‌وجوی سریع خدمات محبوب">
+                    <button type="button" class="srv-quick-chip" data-quick-query="کاشت ناخن">کاشت ناخن</button>
+                    <button type="button" class="srv-quick-chip" data-quick-query="بالیاژ مو">بالیاژ مو</button>
+                    <button type="button" class="srv-quick-chip" data-quick-query="میکاپ عروس">میکاپ عروس</button>
+                    <button type="button" class="srv-quick-chip" data-quick-query="پاکسازی پوست">پاکسازی پوست</button>
+                  </div>
+                  <div class="srv-live-badge" id="srvLiveMatchBadge" aria-live="polite">
+                    <span class="srv-live-dot" aria-hidden="true"></span>
+                    <span id="srvLiveMatchText">۳۶ خدمت فعال</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Left Column: 3D CSS/SVG Glassmorphic Beauty Categories Showcase -->
+            <div class="srv-hero-showcase" aria-label="نمایش سه‌بعدی دسته‌بندی‌های خدمات زیبایی">
+              <div class="srv-3d-stage" id="srv3dStage">
+                <div class="srv-float-card srv-float-top">
+                  <span class="srv-glass-ico" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l1.9 5.3h5.6l-4.5 3.3 1.7 5.4-4.7-3.4-4.7 3.4 1.7-5.4-4.5-3.3h5.6z"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <strong style="display:block;font-size:12px;font-weight:800;color:#2A161A">به‌روزرسانی ۱۴۰۵</strong>
+                    <span style="display:block;font-size:11px;color:#73575C">بازه قیمت و زمان هر خدمت</span>
+                  </div>
+                </div>
+
+                <div class="srv-glass-main">
+                  <div class="srv-glass-head">
+                    <span class="srv-glass-title">۸ دسته‌بندی تخصصی زیبایی</span>
+                    <span class="srv-glass-pill">۳۶ زیرخدمت</span>
+                  </div>
+                  <div class="srv-glass-mini-grid">
+                    <button type="button" class="srv-glass-tile" data-hero-cat="hair">
+                      <span class="srv-glass-ico" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/>
+                          <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>
+                        </svg>
+                      </span>
+                      <span>
+                        <strong>خدمات مو</strong>
+                        <span>بالیاژ و کراتین</span>
+                      </span>
+                    </button>
+
+                    <button type="button" class="srv-glass-tile" data-hero-cat="nails">
+                      <span class="srv-glass-ico" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M8 4h8l1 5v8a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V9l1-5Z"/>
+                          <path d="M8 9h8M10 4V2h4v2"/>
+                        </svg>
+                      </span>
+                      <span>
+                        <strong>خدمات ناخن</strong>
+                        <span>کاشت ژل و لمینت</span>
+                      </span>
+                    </button>
+
+                    <button type="button" class="srv-glass-tile" data-hero-cat="makeup">
+                      <span class="srv-glass-ico" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M9 11V4l6-1.5V11"/>
+                          <rect x="7" y="11" width="10" height="10" rx="2"/>
+                          <path d="M9 15h6"/>
+                        </svg>
+                      </span>
+                      <span>
+                        <strong>میکاپ و عروس</strong>
+                        <span>گریم و شینیون</span>
+                      </span>
+                    </button>
+
+                    <button type="button" class="srv-glass-tile" data-hero-cat="skin">
+                      <span class="srv-glass-ico" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 3.5c-3 0-5.5 2.2-5.5 5.4 0 1.6.7 2.8.7 4.2 0 3 2.1 6.4 4.8 6.4s4.8-3.4 4.8-6.4c0-1.4.7-2.6.7-4.2 0-3.2-2.5-5.4-5.5-5.4Z"/>
+                          <path d="M9.5 14c1.4 1.1 3.6 1.1 5 0"/>
+                        </svg>
+                      </span>
+                      <span>
+                        <strong>پوست و فیشیال</strong>
+                        <span>پاکسازی و آبرسانی</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="srv-float-card srv-float-bottom">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF85A4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  <span style="font-size:12px;font-weight:700">متصل به برترین سالن‌های تهران و کرج</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Main Service Categories Grid (Consistent Square Icon-Driven Style) -->
+      <section id="main-categories" class="srv-categories-sec">
+        <div class="srv-container">
+          <div class="srv-sec-head">
+            <div>
+              <span class="srv-eyebrow">دسته‌بندی‌های تخصصی</span>
+              <h2 class="srv-sec-title">دسته‌بندی اصلی خدمات</h2>
+              <p class="srv-sec-lead">هر دسته را انتخاب کن تا زیرخدمت‌ها، حدود قیمت، مدت‌زمان و سالن‌های ارائه‌دهنده آن را یک‌جا ببینی.</p>
+            </div>
+            <button type="button" id="srvResetCategoriesBtn" class="srv-reset-pill active">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              <span>همه ۸ دسته</span>
+            </button>
+          </div>
+
+          <div class="srv-cat-grid" id="srvCategoriesGrid" role="group" aria-label="انتخاب دسته‌بندی اصلی خدمات زیبایی"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Comprehensive Sub-Services Directory -->
+      <section id="sub-services-directory" class="srv-directory-sec">
+        <div class="srv-container">
+          <div class="srv-sec-head">
+            <div>
+              <span class="srv-eyebrow">فهرست کامل زیرخدمت‌ها</span>
+              <h2 class="srv-sec-title">راهنمای خدمات و تعرفه تقریبی</h2>
+              <p class="srv-sec-lead">جزئیات هر خدمت را باز کن، نمونه‌کارهایش را ببین یا مستقیم به فهرست سالن‌های متخصص همان خدمت برو.</p>
+            </div>
+          </div>
+
+          <div class="srv-dir-toolbar" id="srvDirToolbar">
+            <div class="srv-dir-status">
+              <span id="srvDirCountText">نمایش ۳۶ خدمت در ۸ دسته‌بندی</span>
+              <span class="srv-active-filter-pill" id="srvActiveFilterPill" hidden></span>
+            </div>
+            <button type="button" id="srvDirResetBtn" class="srv-clear-filter-btn" hidden>نمایش همه خدمات</button>
+          </div>
+
+          <div id="srvDirectoryContainer"></div>
+
+          <div class="srv-empty" id="srvEmptyState" hidden>
+            <div class="srv-empty-ico" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/>
+              </svg>
+            </div>
+            <h3>خدمتی مطابق با جست‌وجوی شما پیدا نشد</h3>
+            <p>عبارت ساده‌تری مثل «ناخن»، «بالیاژ»، «میکاپ» یا «فیشیال» را امتحان کن یا همه دسته‌ها را نمایش بده.</p>
+            <button type="button" class="srv-empty-btn" id="srvEmptyResetBtn">پاک کردن جست‌وجو</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Trending Services Strip & AI Assistant Banner -->
+      <section id="trending-services" class="srv-trending-sec">
+        <div class="srv-container">
+          <div class="srv-sec-head">
+            <div>
+              <span class="srv-eyebrow">انتخاب کاربران تایمام</span>
+              <h2 class="srv-sec-title">محبوب‌ترین خدمات این ماه</h2>
+              <p class="srv-sec-lead">پرتقاضاترین خدمات زیبایی ماه جاری بر اساس جست‌وجوها و رزروهای ثبت‌شده در سالن‌های منتخب.</p>
+            </div>
+            <a href="./salons.html" class="srv-salons-link">
+              <span>مشاهده همه سالن‌ها</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+            </a>
+          </div>
+
+          <div class="srv-trending-grid" id="srvTrendingGrid"></div>
+        </div>
+      </section>
+
+      <section class="srv-ai-banner-sec" aria-label="پیشنهاد هوشمند زیبایی تایمام">
+        <div class="srv-container">
+          <div class="srv-ai-banner">
+            <svg class="absolute -left-10 -bottom-10 w-64 h-64 text-on-burgundy opacity-10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+              <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+              <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+              <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+              <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+            </svg>
+            <div class="srv-ai-banner-copy">
+              <span class="srv-ai-banner-ico" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.8 5.2H19l-4.2 3.1 1.6 5.2L12 13.4l-4.4 3.1 1.6-5.2L5 8.2h5.2z"/>
+                </svg>
+              </span>
+              <div>
+                <h2>نمی‌دونی کدوم خدمت برای مو یا پوستت بهتره؟ از دستیار هوشمند تایمام بپرس.</h2>
+                <p>سلیقه، جنس مو یا نوع پوستت را توضیح بده یا عکس الهام بفرست تا مناسب‌ترین خدمت و سالن‌های نزدیکت معرفی شوند.</p>
+              </div>
+            </div>
+            <a href="./beauty-assistant.html" class="srv-ai-banner-btn">
+              <span>گفتگو با دستیار هوشمند</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 100% Unified Timeam Deep Burgundy Footer -->
+    <footer class="relative overflow-hidden bg-burgundy text-on-burgundy pb-10">
+      <svg class="absolute right-0 bottom-0 w-96 h-96 text-on-burgundy opacity-5 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+        <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+        <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+        <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-gutter-xl pt-12 relative z-10 flex flex-col gap-12">
+        <!-- Top Brand + B2B Promo Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pb-10 border-b border-burgundy-soft/20">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="17" class="fill-burgundy-surface stroke-burgundy-soft/30" stroke-width="1.5"></circle>
+                <path d="M18 8C19.8 11.2 21.5 13 18 17C14.5 13 16.2 11.2 18 8Z" class="fill-surface"></path>
+                <path d="M18 28C16.2 24.8 14.5 23 18 19C21.5 23 19.8 24.8 18 28Z" class="fill-surface"></path>
+                <path d="M8 18C11.2 16.2 13 14.5 17 18C13 21.5 11.2 19.8 8 18Z" class="fill-burgundy-soft"></path>
+                <path d="M28 18C24.8 19.8 23 21.5 19 18C23 14.5 24.8 16.2 28 18Z" class="fill-burgundy-soft"></path>
+                <circle cx="18" cy="18" r="2.2" class="fill-primary"></circle>
+              </svg>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-burgundy">تایمام (Timeam)</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft max-w-prose text-pretty">
+              پلتفرم هوشمند رزرو آنلاین خدمات زیبایی و مدیریت یکپارچه سالن‌ها؛ پلی مطمئن میان مراجعان و برترین متخصصان زیبایی.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-on-burgundy-surface border border-burgundy-soft/20">
+                <span data-design-text-token="label-md" class="font-label text-label-md">تهران</span>
+              </span>
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-on-burgundy-surface border border-burgundy-soft/20">
+                <span data-design-text-token="label-md" class="font-label text-label-md">کرج</span>
+              </span>
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-burgundy-soft border border-burgundy-soft/20 inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">support_agent</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">پشتیبانی شنبه تا پنج‌شنبه ۹ تا ۱۸</span>
+              </span>
+            </div>
+            <!-- Crisp Social Icons -->
+            <div class="flex items-center gap-2.5 pt-1">
+              <a href="./index.html#for-salons" aria-label="اینستاگرام تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="./index.html#for-salons" aria-label="تلگرام تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13"></path>
+                  <path d="M22 2L15 22l-4-9-9-4 20-7z"></path>
+                </svg>
+              </a>
+              <a href="./salon.html#direct-contact" aria-label="واتساپ تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-burgundy-surface/90 border border-burgundy-soft/25 rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy-surface">
+                  سالنت رو هوشمند کن؛ ۲ ماه اول رایگان.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft text-pretty">
+                  نوبت‌دهی آنلاین، ربات هوش مصنوعی اینستاگرام، مدیریت بیعانه و گزارش‌گیری هوشمند — همه در یک پنل.
+                </p>
+              </div>
+              <a href="./for-salons.html#pricing" class="self-start px-gutter-lg py-2.5 rounded-full bg-surface text-burgundy hover:bg-primary-soft transition-colors shrink-0 shadow-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">امکانات و پلن‌ها</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle 5-Column Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-xl items-start">
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">خدمات</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./services.html?cat=hair" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">خدمات مو</span></a></li>
+              <li><a href="./services.html?cat=nails" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">خدمات ناخن</span></a></li>
+              <li><a href="./services.html?cat=lashes" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مژه و ابرو</span></a></li>
+              <li><a href="./services.html?cat=makeup" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">میکاپ و عروس</span></a></li>
+              <li><a href="./services.html?cat=skin" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">پاکسازی پوست</span></a></li>
+              <li><a href="./services.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مشاهده همه خدمات</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">تایمام</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./salons.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مشاهده همه سالن‌ها</span></a></li>
+              <li><a href="./index.html#explore" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">اکسپلور نمونه‌کارها</span></a></li>
+              <li><a href="./index.html#journal" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مجله زیبایی</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">درباره ما</span></a></li>
+              <li><a href="./salon.html#direct-contact" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">تماس با ما</span></a></li>
+              <li><a href="./for-salons.html#faq" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">سوالات متداول</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">سالن‌ها</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./for-salons.html#all-features" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">امکانات پنل</span></a></li>
+              <li><a href="./for-salons.html#ig-assistant" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">ربات هوش مصنوعی اینستاگرام</span></a></li>
+              <li><a href="./for-salons.html#pricing" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">پلن‌ها و قیمت</span></a></li>
+              <li><a href="./for-salons.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">ورود به پنل کسب‌وکار</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">حساب و قوانین</h4>
+            <ul class="flex flex-col gap-2">
+              <li><button type="button" data-auth-trigger class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy text-right"><span data-design-text-token="body-md">ورود / ثبت‌نام</span></button></li>
+              <li><a href="./salon.html#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">نوبت‌های من</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">قوانین و مقررات</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">حریم خصوصی</span></a></li>
+            </ul>
+          </div>
+
+          <!-- E-Namad Trust Seal Box -->
+          <div class="col-span-2 md:col-span-1 bg-surface rounded-lg p-gutter-md flex flex-col items-center justify-center text-center gap-2 text-on-surface">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">نماد اعتماد الکترونیکی</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">تأییدشده اینماد</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-burgundy-soft/20 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-burgundy-soft">
+            © ۱۴۰۵ تایمام — تمامی حقوق محفوظ است.
+          </p>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-burgundy-soft">
+            ساخته‌شده با <span class="text-rose-light" aria-hidden="true">♥</span> برای زیبایی شما
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SECTION 4: Interactive «راهنمای سریع خدمت» Quick-View Modal -->
+  <div class="srv-modal-backdrop" id="srvQuickModal" hidden role="dialog" aria-modal="true" aria-labelledby="srvModalTitle">
+    <div class="srv-modal-panel">
+      <div class="srv-modal-head">
+        <div>
+          <span class="srv-modal-eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.8 5.2H19l-4.2 3.1 1.6 5.2L12 13.4l-4.4 3.1 1.6-5.2L5 8.2h5.2z"/>
+            </svg>
+            <span>راهنمای سریع خدمت</span>
+          </span>
+          <div class="srv-modal-title-row">
+            <h2 class="srv-modal-title" id="srvModalTitle">بالیاژ روسی</h2>
+            <span class="srv-sub-cat-pill" id="srvModalCatBadge">خدمات مو</span>
+          </div>
+        </div>
+        <button type="button" class="srv-modal-close" id="srvModalCloseBtn" aria-label="بستن راهنمای سریع خدمت">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="srv-modal-body">
+        <p class="srv-modal-guide" id="srvModalGuide"></p>
+
+        <div class="srv-modal-pills">
+          <div class="srv-info-pill">
+            <span class="srv-info-pill-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+              </svg>
+            </span>
+            <div>
+              <small>مدت‌زمان تقریبی</small>
+              <strong id="srvModalDuration">۱۲۰ دقیقه</strong>
+            </div>
+          </div>
+
+          <div class="srv-info-pill">
+            <span class="srv-info-pill-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/>
+              </svg>
+            </span>
+            <div>
+              <small>بازه قیمتی متداول</small>
+              <strong id="srvModalPriceRange">۱٬۸۵۰٬۰۰۰ تا ۳٬۲۰۰٬۰۰۰ تومان</strong>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="srv-modal-gallery-head">
+            <strong>پیش‌نمایش نمونه‌کارهای مرتبط</strong>
+            <span id="srvModalSalonsBadge">۱۴ سالن فعال در تایمام</span>
+          </div>
+          <div class="srv-modal-thumbs" id="srvModalThumbs"></div>
+        </div>
+
+        <div class="srv-modal-ctas">
+          <a href="./salons.html" class="srv-modal-cta-primary" id="srvModalSalonsCta">
+            <span>مشاهده سالن‌های ارائه‌دهنده این خدمت</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+          </a>
+          <a href="./beauty-assistant.html" class="srv-modal-cta-secondary">
+            <span>مشاوره با دستیار هوشمند زیبایی</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      function toFa(val) {
+        return String(val).replace(/\d/g, function (d) { return FA_DIGITS[Number(d)]; });
+      }
+
+      var CATEGORY_ICONS = {
+        hair: '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>',
+        nails: '<svg viewBox="0 0 24 24"><path d="M8 4h8l1 5v8a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V9l1-5Z"/><path d="M8 9h8M10 4V2h4v2M10 13h4"/></svg>',
+        makeup: '<svg viewBox="0 0 24 24"><path d="M9 11V4l6-1.5V11"/><rect x="7" y="11" width="10" height="10" rx="2"/><path d="M9 15h6"/></svg>',
+        skin: '<svg viewBox="0 0 24 24"><path d="M12 3.2c-2.8 0-5.3 2-5.3 5.2 0 1.6.7 2.7.7 4.1 0 3 2 6.3 4.6 6.3s4.6-3.3 4.6-6.3c0-1.4.7-2.5.7-4.1 0-3.2-2.5-5.2-5.3-5.2Z"/><path d="M9.5 10h.1m4.8 0h.1M9.7 14c1.4 1.2 3.2 1.2 4.6 0M3 5l1 1m16-1-1 1M3 18l1-1m16 1-1-1"/></svg>',
+        lashes: '<svg viewBox="0 0 24 24"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/><path d="m7 6-1-2m4 1V2m4 3 1-2"/></svg>',
+        pmu: '<svg viewBox="0 0 24 24"><path d="m14 3 7 7-10.5 10.5L4 22l1.5-6.5L16 5"/><path d="m12 5 7 7M4 22l5-1.5M3 3l2 2"/></svg>',
+        laser: '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>',
+        spa: '<svg viewBox="0 0 24 24"><path d="M12 21c4.5-2.5 7-6.3 7-10.5A7 7 0 0 0 12 4a7 7 0 0 0-7 6.5C5 14.7 7.5 18.5 12 21Z"/><path d="M12 10v7m0-4 3-2m-3 3-3-2"/></svg>'
+      };
+
+      var CATEGORIES = [
+        { id: 'hair', name: 'خدمات مو', sub: 'رنگ، بالیاژ، کوتاهی و احیا', salonsCat: 'hair' },
+        { id: 'nails', name: 'خدمات ناخن', sub: 'کاشت، ژلیش، لمینت و طراحی', salonsCat: 'nails' },
+        { id: 'makeup', name: 'میکاپ و عروس', sub: 'میکاپ، گریم و شینیون', salonsCat: 'makeup' },
+        { id: 'skin', name: 'پوست و فیشیال', sub: 'پاکسازی، آبرسانی و جوانسازی', salonsCat: 'skin' },
+        { id: 'lashes', name: 'ابرو و مژه', sub: 'لیفت، لمینت و اکستنشن', salonsCat: 'lashes' },
+        { id: 'pmu', name: 'آرایش دائم', sub: 'شیدینگ لب، میکروبلیدینگ و بن‌مژه', salonsCat: 'pmu' },
+        { id: 'laser', name: 'اپیلاسیون و لیزر', sub: 'لیزر موهای زائد و وکس تخصصی', salonsCat: 'all' },
+        { id: 'spa', name: 'اسپا و مراقبت بدن', sub: 'ماساژ، پدیکور VIP و اسپا', salonsCat: 'all' }
+      ];
+
+      var SERVICES = [
+        // 1. Hair (6)
+        {
+          id: 'hair-balayage',
+          cat: 'hair',
+          name: 'بالیاژ روسی',
+          shortDesc: 'لایت نرم و بدون خط ریشه با تناژ کاراملی، دودی یا مرواریدی.',
+          guide: 'در تکنیک بالیاژ روسی، روشن‌سازی مو به‌صورت دست‌ساز و پلکانی انجام می‌شود تا هنگام رشد ریشه مرز مشخصی دیده نشود. این خدمت معمولاً شامل اولاپلکس‌تراپی محافظ، رنگساژ اختصاصی و براشینگ نهایی است.',
+          duration: '۱۲۰ تا ۱۸۰ دقیقه',
+          priceHint: 'از ۱٬۸۵۰٬۰۰۰ تومان',
+          priceRange: '۱٬۸۵۰٬۰۰۰ تا ۳٬۸۰۰٬۰۰۰ تومان',
+          salonsCount: 14,
+          keywords: 'رنگ مو بالیاژ روسی لایت کاراملی دکلره',
+          thumbs: [
+            { img: './images/hair-balayage.webp', label: 'بالیاژ کاراملی گرم' },
+            { img: './images/hair-keratin.webp', label: 'درخشش و احیا پس از رنگ' },
+            { img: './images/salon-hero.webp', label: 'استایلینگ نهایی سالن' }
+          ]
+        },
+        {
+          id: 'hair-ombre',
+          cat: 'hair',
+          name: 'آمبره و سامبره',
+          shortDesc: 'سایه‌روشن تدریجی از ساقه تا نوک مو با طیف طبیعی یا فانتزی.',
+          guide: 'آمبره و سامبره برای ایجاد کنتراست ملایم یا چشمگیر بین ریشه تیره و قد مو اجرا می‌شود. متخصصان پیش از شروع، سلامت ساقه مو را بررسی کرده و فرمول رنگساژ هماهنگ با رنگ پوست را انتخاب می‌کنند.',
+          duration: '۱۵۰ دقیقه',
+          priceHint: 'از ۱٬۶۰۰٬۰۰۰ تومان',
+          priceRange: '۱٬۶۰۰٬۰۰۰ تا ۳٬۴۰۰٬۰۰۰ تومان',
+          salonsCount: 11,
+          keywords: 'آمبره سامبره رنگ مو لایت',
+          thumbs: [
+            { img: './images/hair-balayage.webp', label: 'سامبره عسلی ملایم' },
+            { img: './images/salon-interior-2.webp', label: 'مشاوره رنگ در سالن' },
+            { img: './images/hair-keratin.webp', label: 'براق‌سازی ساقه مو' }
+          ]
+        },
+        {
+          id: 'hair-keratin',
+          cat: 'hair',
+          name: 'کراتین و احیای مو',
+          shortDesc: 'صافی ابریشمی، رفع وزی و بازسازی کوتیکول مو با مواد بدون فرمالدهید.',
+          guide: 'کراتین و احیای سرد یا گرم برای ترمیم موهای آسیب‌دیده از رنگ، دکلره یا حرارت اتو استفاده می‌شود. نتیجه این جلسه کاهش چشمگیر وز، لطافت بالا و درخشش ماندگار بین ۴ تا ۶ ماه است.',
+          duration: '۱۸۰ دقیقه',
+          priceHint: 'از ۱٬۹۰۰٬۰۰۰ تومان',
+          priceRange: '۱٬۹۰۰٬۰۰۰ تا ۴٬۲۰۰٬۰۰۰ تومان',
+          salonsCount: 16,
+          keywords: 'کراتین احیای مو صافی بوتاکس مو',
+          thumbs: [
+            { img: './images/hair-keratin.webp', label: 'صافی و احیای ابریشمی' },
+            { img: './images/hair-balayage.webp', label: 'سلامت ساقه مو' },
+            { img: './images/salon-hero.webp', label: 'بخش هیرتراپی سالن' }
+          ]
+        },
+        {
+          id: 'hair-cut',
+          cat: 'hair',
+          name: 'کوتاهی ژورنالی',
+          shortDesc: 'مدل‌های لایه‌دار، باب، پیکسی و چتری متناسب با فرم صورت.',
+          guide: 'کوتاهی ژورنالی پس از آنالیز فرم چهره، حجم و جهت رویش مو اجرا می‌شود تا در حالت روزمره نیز به‌راحتی فرم بگیرد. شامل شست‌وشو، کوتاهی دقیق با قیچی تخصصی و براشینگ فرم‌دهنده است.',
+          duration: '۴۵ دقیقه',
+          priceHint: 'از ۳۸۰٬۰۰۰ تومان',
+          priceRange: '۳۸۰٬۰۰۰ تا ۸۵۰٬۰۰۰ تومان',
+          salonsCount: 19,
+          keywords: 'کوتاهی مو ژورنالی باب لیر چتری',
+          thumbs: [
+            { img: './images/salon-hero.webp', label: 'مدل لیر و حجم‌دهی' },
+            { img: './images/hair-keratin.webp', label: 'کوتاهی صاف و سالم' },
+            { img: './images/salon-interior-2.webp', label: 'فضای تخصصی کوتاهی' }
+          ]
+        },
+        {
+          id: 'hair-protein',
+          cat: 'hair',
+          name: 'پروتئین‌تراپی مو',
+          shortDesc: 'تغذیه عمقی با کلاژن و اسیدهای آمینه بدون تغییر فر طبیعی مو.',
+          guide: 'پروتئین‌تراپی با هدف بازگرداندن استحکام و کشسانی موهای شکننده و دکلره‌شده انجام می‌شود و حجم مو را حفظ می‌کند. با دستگاه نانو‌استیم و مایکرومیست جذب مواد در لایه کورتکس به حداکثر می‌رسد.',
+          duration: '۱۲۰ دقیقه',
+          priceHint: 'از ۱٬۲۵۰٬۰۰۰ تومان',
+          priceRange: '۱٬۲۵۰٬۰۰۰ تا ۲٬۷۰۰٬۰۰۰ تومان',
+          salonsCount: 13,
+          keywords: 'پروتئین تراپی احیا سرد مو هیرتراپی',
+          thumbs: [
+            { img: './images/hair-keratin.webp', label: 'احیای عمقی ساقه' },
+            { img: './images/salon-interior-2.webp', label: 'دستگاه نانو بخار' },
+            { img: './images/hair-balayage.webp', label: 'تثبیت رطوبت مو' }
+          ]
+        },
+        {
+          id: 'hair-styling',
+          cat: 'hair',
+          name: 'براشینگ و کرلی',
+          shortDesc: 'حالت‌دهی مجلسی، ویو هالیوودی و کرلی ماندگار برای مهمانی.',
+          guide: 'براشینگ و کرلی حرفه‌ای با استفاده از اسپری‌های محافظ حرارت و حجم‌دهنده ریشه انجام می‌شود تا مدل مو تا پایان مراسم ثابت بماند. مناسب موهای کوتاه و بلند با فرم‌دهی طبیعی یا کلاسیک.',
+          duration: '۴۵ دقیقه',
+          priceHint: 'از ۳۲۰٬۰۰۰ تومان',
+          priceRange: '۳۲۰٬۰۰۰ تا ۷۵۰٬۰۰۰ تومان',
+          salonsCount: 22,
+          keywords: 'براشینگ کرلی ویو حالت دهی مو',
+          thumbs: [
+            { img: './images/hair-balayage.webp', label: 'ویو باز و مجلسی' },
+            { img: './images/bridal-makeup.webp', label: 'استایل مهمانی و عروس' },
+            { img: './images/salon-hero.webp', label: 'آماده‌سازی مو' }
+          ]
+        },
+
+        // 2. Nails (5)
+        {
+          id: 'nails-gel',
+          cat: 'nails',
+          name: 'کاشت ژل',
+          shortDesc: 'کاشت سبک و بدون بو با پلی‌ژل یا بیلدرژل و مانیکور روسی تمیز.',
+          guide: 'در کاشت ژل، ناخن با متریال سبک، منعطف و بدون ایجاد ضخامت اضافه فرم‌دهی می‌شود که برای استفاده روزمره بسیار مقاوم است. جلسه شامل مانیکور خشک روسی، سوهان‌کشی فرم دلخواه و لاک‌ژل تک‌رنگ است.',
+          duration: '۹۰ دقیقه',
+          priceHint: 'از ۷۵۰٬۰۰۰ تومان',
+          priceRange: '۷۵۰٬۰۰۰ تا ۱٬۳۵۰٬۰۰۰ تومان',
+          salonsCount: 18,
+          keywords: 'کاشت ناخن ژل پلی ژل فرنچ مانیکور',
+          thumbs: [
+            { img: './images/nail-art.webp', label: 'کاشت ژل شیری و فرنچ' },
+            { img: './images/salon-interior-2.webp', label: 'میز تخصصی مانیکور' },
+            { img: './images/salon-hero.webp', label: 'استودیو ناخن تایمام' }
+          ]
+        },
+        {
+          id: 'nails-acrylic',
+          cat: 'nails',
+          name: 'کاشت پودر',
+          shortDesc: 'استحکام بالا و مناسب برای قدهای بلند و فرم‌های تیز و بالرینی.',
+          guide: 'کاشت پودر (اکریلیک) گزینه‌ای ایده‌آل برای افرادی است که به دنبال استحکام حداکثری در قدهای متوسط تا بلند هستند. همراه با زیرسازی اصولی ضدقارچ، مانیکور و لاک‌ژل نهایی ارائه می‌شود.',
+          duration: '۹۰ دقیقه',
+          priceHint: 'از ۶۸۰٬۰۰۰ تومان',
+          priceRange: '۶۸۰٬۰۰۰ تا ۱٬۲۰۰٬۰۰۰ تومان',
+          salonsCount: 15,
+          keywords: 'کاشت ناخن پودر اکریلیک ترمیم',
+          thumbs: [
+            { img: './images/nail-art.webp', label: 'فرم بادامی و تمیز' },
+            { img: './images/salon-hero.webp', label: 'اجرای استاندارد سالنی' },
+            { img: './images/salon-interior-2.webp', label: 'محیط استریل ابزار' }
+          ]
+        },
+        {
+          id: 'nails-gelish',
+          cat: 'nails',
+          name: 'ژلیش دست و پا',
+          shortDesc: 'رنگ‌پذیری درخشان روی صدف طبیعی ناخن با ماندگاری ۳ تا ۴ هفته.',
+          guide: 'ژلیش ناخن طبیعی بدون افزایش قد، ظاهری مرتب، براق و مقاوم در برابر لب‌پریدگی ایجاد می‌کند. این سرویس شامل مانیکور یا پدیکور پایه، زیرسازی تقویت‌کننده و لاک‌ژل دلخواه است.',
+          duration: '۶۰ دقیقه',
+          priceHint: 'از ۴۲۰٬۰۰۰ تومان',
+          priceRange: '۴۲۰٬۰۰۰ تا ۷۸۰٬۰۰۰ تومان',
+          salonsCount: 24,
+          keywords: 'ژلیش دست پا لاک ژل مانیکور',
+          thumbs: [
+            { img: './images/nail-art.webp', label: 'ژلیش نود و براق' },
+            { img: './images/salon-interior-2.webp', label: 'تنوع رنگ‌های ژلیش' },
+            { img: './images/facial-skincare.webp', label: 'مراقبت پوست دست و پا' }
+          ]
+        },
+        {
+          id: 'nails-laminate',
+          cat: 'nails',
+          name: 'لمینت ناخن',
+          shortDesc: 'استحکام‌سازی صدف ناخن‌های ضعیف و شکننده با ظاهر کاملاً طبیعی.',
+          guide: 'لمینت یا کاور ناخن با یک لایه ژل منعطف و تقویت‌کننده انجام می‌شود تا از شکستن ناخن‌های طبیعی در حین رشد جلوگیری کند. ظاهر نهایی بسیار ظریف بوده و برای طرفداران استایل نچرال عالی است.',
+          duration: '۷۵ دقیقه',
+          priceHint: 'از ۵۲۰٬۰۰۰ تومان',
+          priceRange: '۵۲۰٬۰۰۰ تا ۹۰۰٬۰۰۰ تومان',
+          salonsCount: 17,
+          keywords: 'لمینت ناخن کاور استحکام سازی',
+          thumbs: [
+            { img: './images/nail-art.webp', label: 'لمینت شیری نچرال' },
+            { img: './images/salon-hero.webp', label: 'ظرافت خط کوتیکول' },
+            { img: './images/salon-interior-2.webp', label: 'محیط آرام ناخن' }
+          ]
+        },
+        {
+          id: 'nails-design',
+          cat: 'nails',
+          name: 'طراحی و فرنچ مینیمال',
+          shortDesc: 'فرنچ کلاسیک، کروم، آمبره ناخن و دیزاین‌های ظریف دست‌ساز.',
+          guide: 'طراحی مینیمال ناخن شامل خط فرنچ باریک، دیزاین مرمری، کروم صدفی یا نگین‌کاری ظریف متناسب با استایل مراسم شماست. قابلیت افزودن روی کاشت، لمینت و ژلیش وجود دارد.',
+          duration: '۴۵ دقیقه',
+          priceHint: 'از ۲۸۰٬۰۰۰ تومان',
+          priceRange: '۲۸۰٬۰۰۰ تا ۶۵۰٬۰۰۰ تومان',
+          salonsCount: 20,
+          keywords: 'طراحی ناخن فرنچ کروم آمبره مینیمال',
+          thumbs: [
+            { img: './images/nail-art.webp', label: 'فرنچ سفید مینیمال' },
+            { img: './images/bridal-makeup.webp', label: 'طراحی ناخن عروس' },
+            { img: './images/salon-interior-2.webp', label: 'نمونه دیزاین جدید' }
+          ]
+        },
+
+        // 3. Makeup & Bridal (5)
+        {
+          id: 'makeup-bridal',
+          cat: 'makeup',
+          name: 'میکاپ عروس VIP',
+          shortDesc: 'پوست‌سازی مخملی و گریم ضدآب ۱۲ ساعته متناسب با نور عکاسی.',
+          guide: 'میکاپ عروس VIP با برندهای اورجینال لوکس، متعادل‌سازی تخصصی فرم چهره و مژه‌گذاری تار‌به‌تار اجرا می‌شود. شامل مشاوره پیش از مراسم، آماده‌سازی پوست و همراهی تا تحویل نهایی استایل عروس است.',
+          duration: '۱۸۰ دقیقه',
+          priceHint: 'از ۶٬۵۰۰٬۰۰۰ تومان',
+          priceRange: '۶٬۵۰۰٬۰۰۰ تا ۱۴٬۰۰۰٬۰۰۰ تومان',
+          salonsCount: 9,
+          keywords: 'میکاپ عروس گریم آرایش عروس VIP',
+          thumbs: [
+            { img: './images/bridal-makeup.webp', label: 'میکاپ لایت اروپایی عروس' },
+            { img: './images/specialist-elham.webp', label: 'گریم تخصصی و کانتور' },
+            { img: './images/salon-hero.webp', label: 'اتاق اختصاصی عروس' }
+          ]
+        },
+        {
+          id: 'makeup-party',
+          cat: 'makeup',
+          name: 'میکاپ لایت و مهمانی',
+          shortDesc: 'آرایش سبک، طبیعی و ماندگار برای مهمانی، فرمالیته و مجالس.',
+          guide: 'میکاپ لایت تمرکز بر شفافیت پوست، سایه‌های گرم محو و مژه‌های طبیعی دارد تا چهره بدون سنگینی و ماسیدگی درخشان بماند. هماهنگ با رنگ لباس و اکسسوری شما طراحی می‌شود.',
+          duration: '۹۰ دقیقه',
+          priceHint: 'از ۱٬۴۰۰٬۰۰۰ تومان',
+          priceRange: '۱٬۴۰۰٬۰۰۰ تا ۳٬۲۰۰٬۰۰۰ تومان',
+          salonsCount: 17,
+          keywords: 'میکاپ لایت مهمانی همراه آرایش صورت',
+          thumbs: [
+            { img: './images/bridal-makeup.webp', label: 'میکاپ لایت مخملی' },
+            { img: './images/specialist-elham.webp', label: 'سایه اسموکی ملایم' },
+            { img: './images/salon-interior-2.webp', label: 'بخش میکاپ سالن' }
+          ]
+        },
+        {
+          id: 'makeup-chignon',
+          cat: 'makeup',
+          name: 'شینیون کلاسیک و اروپایی',
+          shortDesc: 'شینیون باز، جمع خطی، وینتیج و بافت‌های مدرن با ماندگاری بالا.',
+          guide: 'شینیون تخصصی متناسب با یقه لباس، فرم سر و گردن طراحی شده و با زیرسازی اصولی بدون کشیدگی آزاردهنده فیکس می‌شود. امکان اجرای مدل‌های خطی، اروپایی و نصب تور یا تاج وجود دارد.',
+          duration: '۷۵ دقیقه',
+          priceHint: 'از ۹۵۰٬۰۰۰ تومان',
+          priceRange: '۹۵۰٬۰۰۰ تا ۲٬۴۰۰٬۰۰۰ تومان',
+          salonsCount: 16,
+          keywords: 'شینیون مو اروپایی عروس مجلسی',
+          thumbs: [
+            { img: './images/bridal-makeup.webp', label: 'شینیون عروس و تاج' },
+            { img: './images/hair-balayage.webp', label: 'بافت و کرلی شینیون' },
+            { img: './images/salon-hero.webp', label: 'اجرای تخصصی شینیون' }
+          ]
+        },
+        {
+          id: 'makeup-contour',
+          cat: 'makeup',
+          name: 'گریم و کانتورینگ تخصصی',
+          shortDesc: 'زاویه‌سازی حرفه‌ای چهره، لیفت گونه و فیکس ۲۴ ساعته.',
+          guide: 'در این سرویس با تکنیک‌های نور و سایه، تقارن چهره و برجستگی گونه‌ها متناسب با عکاسی حرفه‌ای تنظیم می‌شود. از محصولات بدون چربی و ضدتعریق برای ماندگاری کامل استفاده می‌گردد.',
+          duration: '۹۰ دقیقه',
+          priceHint: 'از ۱٬۶۵۰٬۰۰۰ تومان',
+          priceRange: '۱٬۶۵۰٬۰۰۰ تا ۳٬۵۰۰٬۰۰۰ تومان',
+          salonsCount: 11,
+          keywords: 'گریم کانتورینگ زاویه سازی میکاپ',
+          thumbs: [
+            { img: './images/specialist-elham.webp', label: 'کانتورینگ نرم و طبیعی' },
+            { img: './images/bridal-makeup.webp', label: 'پوست یکدست و مخملی' },
+            { img: './images/salon-interior-2.webp', label: 'نورپردازی تست میکاپ' }
+          ]
+        },
+        {
+          id: 'makeup-cip',
+          cat: 'makeup',
+          name: 'پکیج CIP نامزدی و عروس',
+          shortDesc: 'مجموعه کامل میکاپ، شینیون، فیشیال پیش از مراسم و کاشت ناخن.',
+          guide: 'پکیج CIP یک برنامه کامل از چند روز پیش تا روز مراسم شامل آماده‌سازی پوست، طراحی ناخن، رنگساژ مو و میکاپ و شینیون اختصاصی است. اتاق مجزا و پذیرایی ویژه برای آسودگی کامل عروس فراهم می‌شود.',
+          duration: '۲۴۰ دقیقه',
+          priceHint: 'از ۹٬۸۰۰٬۰۰۰ تومان',
+          priceRange: '۹٬۸۰۰٬۰۰۰ تا ۲۲٬۰۰۰٬۰۰۰ تومان',
+          salonsCount: 7,
+          keywords: 'پکیج عروس نامزدی CIP VIP میکاپ شینیون',
+          thumbs: [
+            { img: './images/bridal-makeup.webp', label: 'تکمیل استایل عروس' },
+            { img: './images/nail-art.webp', label: 'دیزاین ناخن عروس' },
+            { img: './images/facial-skincare.webp', label: 'آماده‌سازی پوست عروس' }
+          ]
+        },
+
+        // 4. Skin & Facial (5)
+        {
+          id: 'skin-facial',
+          cat: 'skin',
+          name: 'پاکسازی و فیشیال تخصصی',
+          shortDesc: 'تخلیه جوش‌های سرسیاه، لایه‌برداری ملایم و ماسک درمانی چندمرحله‌ای.',
+          guide: 'فیشیال کلاسیک و تخصصی با آنالیز نوع پوست (چرب، خشک یا مختلط) شروع شده و شامل بخور سرد و گرم، اتو صورت، پیلینگ آنزیمی و تخلیه بدون التهاب منافذ است. در پایان با ماسک کلاژن و نوردرمانی LED پوست آرام‌سازی می‌شود.',
+          duration: '۷۵ دقیقه',
+          priceHint: 'از ۹۵۰٬۰۰۰ تومان',
+          priceRange: '۹۵۰٬۰۰۰ تا ۱٬۸۰۰٬۰۰۰ تومان',
+          salonsCount: 15,
+          keywords: 'پاکسازی پوست فیشیال منافذ جوش سرسیاه',
+          thumbs: [
+            { img: './images/facial-skincare.webp', label: 'فیشیال و ماسک درمانی' },
+            { img: './images/laser-clinic.webp', label: 'تجهیزات استاندارد پوست' },
+            { img: './images/salon-interior-2.webp', label: 'کابین آرامش پوست' }
+          ]
+        },
+        {
+          id: 'skin-hydro',
+          cat: 'skin',
+          name: 'هیدرودرمی و آبرسانی عمیق',
+          shortDesc: 'تامین رطوبت سلولی با سرم هیالورونیک اسید و دستگاه هیدروفیشیال.',
+          guide: 'هیدرودرمی برای پوست‌های دهیدراته، کدر و خسته طراحی شده است تا طراوت و کشسانی فوری ایجاد کند. بدون ایجاد قرمزی یا دوره نقاهت بوده و برای آماده‌سازی پوست پیش از میکاپ بسیار محبوب است.',
+          duration: '۶۰ دقیقه',
+          priceHint: 'از ۷۸۰٬۰۰۰ تومان',
+          priceRange: '۷۸۰٬۰۰۰ تا ۱٬۵۰۰٬۰۰۰ تومان',
+          salonsCount: 12,
+          keywords: 'هیدرودرمی آبرسانی پوست خشکی فیشیال',
+          thumbs: [
+            { img: './images/facial-skincare.webp', label: 'سرم‌رسانی و آبرسانی' },
+            { img: './images/salon-hero.webp', label: 'بخش مراقبت پوست' },
+            { img: './images/laser-clinic.webp', label: 'هیدروفیشیال تخصصی' }
+          ]
+        },
+        {
+          id: 'skin-microneedling',
+          cat: 'skin',
+          name: 'میکرونیدلینگ و جوانسازی',
+          shortDesc: 'تحریک کلاژن‌سازی برای کاهش جای جوش، خطوط سطحی و بستن منافذ.',
+          guide: 'میکرونیدلینگ با کارتریج استریل یک‌بارمصرف و کوکتل‌های ویتامینه و پپتیدی انجام می‌شود تا بافت پوست یکدست‌تر شود. مشاور پوست پیش از انجام، تعداد جلسات و روتین مراقبتی پس از آن را مشخص می‌کند.',
+          duration: '۶۰ دقیقه',
+          priceHint: 'از ۱٬۳۵۰٬۰۰۰ تومان',
+          priceRange: '۱٬۳۵۰٬۰۰۰ تا ۲٬۶۰۰٬۰۰۰ تومان',
+          salonsCount: 8,
+          keywords: 'میکرونیدلینگ جوانسازی جای جوش منافذ پوست',
+          thumbs: [
+            { img: './images/laser-clinic.webp', label: 'کلاژن‌سازی تخصصی' },
+            { img: './images/facial-skincare.webp', label: 'ماسک ترمیمی بعد از کار' },
+            { img: './images/specialist-elham.webp', label: 'پوست صاف و شفاف' }
+          ]
+        },
+        {
+          id: 'skin-peel',
+          cat: 'skin',
+          name: 'اسیدتراپی و کنترل لک',
+          shortDesc: 'روشن‌سازی ملایم، کاهش لک‌های آفتاب و تنظیم چربی پوست.',
+          guide: 'اسیدتراپی تخصصی با درصدهای کنترل‌شده AHA و BHA متناسب با حساسیت پوست اجرا می‌شود تا سلول‌های مرده پاک شوند. همراه با سرم‌های ضدلک و ضدآفتاب درمانی پایان می‌یابد.',
+          duration: '۶۰ دقیقه',
+          priceHint: 'از ۱٬۱۰۰٬۰۰۰ تومان',
+          priceRange: '۱٬۱۰۰٬۰۰۰ تا ۲٬۱۰۰٬۰۰۰ تومان',
+          salonsCount: 10,
+          keywords: 'اسیدتراپی لک پوست روشن سازی لایه برداری',
+          thumbs: [
+            { img: './images/facial-skincare.webp', label: 'شفافیت و یکدستی رنگ پوست' },
+            { img: './images/laser-clinic.webp', label: 'کلینیک تخصصی پوست' },
+            { img: './images/salon-interior-2.webp', label: 'محیط بهداشتی درمان' }
+          ]
+        },
+        {
+          id: 'skin-oxygen',
+          cat: 'skin',
+          name: 'اکسیژن‌تراپی و لیفت صورت',
+          shortDesc: 'اکسیژن‌رسانی پرفشار همراه با ماساژ لیفتینگ و کاهش پف صورت.',
+          guide: 'این سرویس با تزریق غیرتهاجمی اکسیژن خالص و آنتی‌اکسیدان‌ها به لایه سطحی پوست، شادابی فوری ایجاد می‌کند. ترکیب آن با ماساژ تخصصی گواشا یا رولر سرد، خط فک و گونه را سفت‌تر نشان می‌دهد.',
+          duration: '۶۰ دقیقه',
+          priceHint: 'از ۹۸۰٬۰۰۰ تومان',
+          priceRange: '۹۸۰٬۰۰۰ تا ۱٬۸۵۰٬۰۰۰ تومان',
+          salonsCount: 9,
+          keywords: 'اکسیژن تراپی لیفت صورت گواشا پوست',
+          thumbs: [
+            { img: './images/facial-skincare.webp', label: 'درخشش فوری پوست' },
+            { img: './images/bridal-makeup.webp', label: 'آماده‌سازی پیش از مراسم' },
+            { img: './images/laser-clinic.webp', label: 'فناوری اکسیژن‌تراپی' }
+          ]
+        },
+
+        // 5. Lashes & Brows (4)
+        {
+          id: 'lashes-volume',
+          cat: 'lashes',
+          name: 'اکستنشن مژه والیوم و مگاوالیوم',
+          shortDesc: 'پرپشتی مخملی با تارهای ابریشمی فوق‌سبک بدون فشار به مژه طبیعی.',
+          guide: 'در اکستنشن والیوم، فن‌های دست‌ساز ابریشمی با چسب ضدحساسیت روی تک‌تک مژه‌های طبیعی نصب می‌شوند تا خط چشم طبیعی و پرپشت بسازند. فرم چیدمان (گربه‌ای، عروسکی یا سنجابی) بر اساس حالت چشم انتخاب می‌شود.',
+          duration: '۱۲۰ دقیقه',
+          priceHint: 'از ۹۸۰٬۰۰۰ تومان',
+          priceRange: '۹۸۰٬۰۰۰ تا ۱٬۷۵۰٬۰۰۰ تومان',
+          salonsCount: 13,
+          keywords: 'اکستنشن مژه والیوم مگاوالیوم کاشت مژه',
+          thumbs: [
+            { img: './images/lash-brow.webp', label: 'والیوم مخملی و منظم' },
+            { img: './images/specialist-elham.webp', label: 'طراحی متناسب با چشم' },
+            { img: './images/salon-hero.webp', label: 'کابین تخصصی مژه' }
+          ]
+        },
+        {
+          id: 'lashes-spiky',
+          cat: 'lashes',
+          name: 'اکستنشن مژه اسپایکی و کلاسیک',
+          shortDesc: 'حالت‌دهی طبیعی، کشیده و سبک مشابه ریمل روزانه.',
+          guide: 'اکستنشن اسپایکی و کلاسیک بهترین انتخاب برای افرادی است که ظاهر ظریف و نچرال را به حجم زیاد ترجیح می‌دهند. ماندگاری با ترمیم به‌موقع بین ۴ تا ۶ هفته است و بدون نیاز به ریمل چهره را شاداب نگه می‌دارد.',
+          duration: '۹۰ دقیقه',
+          priceHint: 'از ۷۹۰٬۰۰۰ تومان',
+          priceRange: '۷۹۰٬۰۰۰ تا ۱٬۴۰۰٬۰۰۰ تومان',
+          salonsCount: 16,
+          keywords: 'اکستنشن مژه اسپایکی کلاسیک نچرال',
+          thumbs: [
+            { img: './images/lash-brow.webp', label: 'اسپایکی نچرال و سبک' },
+            { img: './images/bridal-makeup.webp', label: 'نمای ظریف گوشه چشم' },
+            { img: './images/specialist-elham.webp', label: 'اجرای دقیق مژه‌کار' }
+          ]
+        },
+        {
+          id: 'lashes-lift',
+          cat: 'lashes',
+          name: 'لیفت و لمینت مژه با کراتین',
+          shortDesc: 'فر و مشکی‌کردن مژه‌های خودتان همراه با تقویت کراتینه و بوتاکس.',
+          guide: 'لیفت و لمینت مژه بدون نیاز به اکستنشن، مژه‌های طبیعی را از ریشه به سمت بالا حالت می‌دهد و با رنگ گیاهی تیره و براق می‌کند. این روش تا ۶ تا ۸ هفته ماندگار است و پس از ۲۴ ساعت امکان شست‌وشوی کامل دارد.',
+          duration: '۶۰ دقیقه',
+          priceHint: 'از ۵۵۰٬۰۰۰ تومان',
+          priceRange: '۵۵۰٬۰۰۰ تا ۹۵۰٬۰۰۰ تومان',
+          salonsCount: 19,
+          keywords: 'لیفت مژه لمینت مژه کراتین بوتاکس',
+          thumbs: [
+            { img: './images/lash-brow.webp', label: 'لیفت طبیعی با مواد ایتالیایی' },
+            { img: './images/salon-interior-2.webp', label: 'تخت استاندارد لیفت' },
+            { img: './images/specialist-elham.webp', label: 'تقویت و پرپشتی مژه' }
+          ]
+        },
+        {
+          id: 'lashes-brow',
+          cat: 'lashes',
+          name: 'لیفت و طراحی قرینه ابرو',
+          shortDesc: 'حالت‌دهی هاشوری و رو به بالا همراه با اصلاح، رنگ و کراتین ابرو.',
+          guide: 'لیفت ابرو با مواد اورجینال کراتینه تارهای نامنظم یا افتاده ابرو را به فرم دلخواه ثابت کرده و حجم ابرو را بیشتر نشان می‌دهد. در کنار طراحی و قرینه‌سازی حرفه‌ای، چهره‌ای بازتر و جوان‌تر می‌سازد.',
+          duration: '۴۵ دقیقه',
+          priceHint: 'از ۴۸۰٬۰۰۰ تومان',
+          priceRange: '۴۸۰٬۰۰۰ تا ۸۸۰٬۰۰۰ تومان',
+          salonsCount: 21,
+          keywords: 'لیفت ابرو طراحی ابرو قرینه سازی لمینت ابرو',
+          thumbs: [
+            { img: './images/lash-brow.webp', label: 'لیفت هاشوری و مرتب' },
+            { img: './images/specialist-elham.webp', label: 'قرینه‌سازی اصولی ابرو' },
+            { img: './images/bridal-makeup.webp', label: 'قاب طبیعی چهره' }
+          ]
+        },
+
+        // 6. Permanent Makeup (4)
+        {
+          id: 'pmu-microblading',
+          cat: 'pmu',
+          name: 'میکروبلیدینگ ابرو نچرال',
+          shortDesc: 'طراحی تارهای ظریف هم‌جهت با موی ابرو با پیگمنت‌های ارگانیک بدون تغییر رنگ.',
+          guide: 'در میکروبلیدینگ، با تیغ نانو و رنگ‌های استاندارد ارگانیک خطوطی کاملاً شبیه تار ابروی طبیعی کشیده می‌شود تا نواقص و جاهای خالی پر شوند. پیش از اجرا، طراحی اولیه با مداد و تایید کامل شما انجام می‌گیرد.',
+          duration: '۱۲۰ دقیقه',
+          priceHint: 'از ۲٬۴۰۰٬۰۰۰ تومان',
+          priceRange: '۲٬۴۰۰٬۰۰۰ تا ۴٬۸۰۰٬۰۰۰ تومان',
+          salonsCount: 11,
+          keywords: 'آرایش دائم میکروبلیدینگ ابرو فیبروز هاشور',
+          thumbs: [
+            { img: './images/specialist-elham.webp', label: 'تارهای ظریف و طبیعی' },
+            { img: './images/lash-brow.webp', label: 'قرینه‌سازی دقیق ابرو' },
+            { img: './images/salon-interior-2.webp', label: 'اتاق استریل آرایش دائم' }
+          ]
+        },
+        {
+          id: 'pmu-lip',
+          cat: 'pmu',
+          name: 'شیدینگ و تینت دائم لب',
+          shortDesc: 'رفع کبودی، خط لب طبیعی و رنگ مخملی ملایم مشابه تینت روزانه.',
+          guide: 'شیدینگ لب یا لیپ‌بلاش رنگ‌پردازی مخملی و بدون مرز تیز روی لب ایجاد می‌کند و رنگ‌پریدگی یا تیرگی لب را اصلاح می‌نماید. از بی‌حسی موضعی قوی و سوزن‌های کارتریج پلمپ استفاده می‌شود.',
+          duration: '۱۲۰ دقیقه',
+          priceHint: 'از ۲٬۲۰۰٬۰۰۰ تومان',
+          priceRange: '۲٬۲۰۰٬۰۰۰ تا ۴٬۵۰۰٬۰۰۰ تومان',
+          salonsCount: 10,
+          keywords: 'شیدینگ لب رژلب دائم تینت آرایش دائم',
+          thumbs: [
+            { img: './images/bridal-makeup.webp', label: 'تناژ صورتی مخملی لب' },
+            { img: './images/specialist-elham.webp', label: 'پیگمنتر تخصصی لب' },
+            { img: './images/salon-hero.webp', label: 'استاندارد بهداشتی تایمام' }
+          ]
+        },
+        {
+          id: 'pmu-eyeliner',
+          cat: 'pmu',
+          name: 'بن‌مژه ظریف و خط چشم دائم',
+          shortDesc: 'پرپشت‌تر دیده‌شدن ریشه مژه‌ها بدون پخش رنگ یا تغییر تناژ.',
+          guide: 'بن‌مژه با کاشت رنگدانه‌های مشکی استاندارد دقیقاً در خط رویش مژه‌ها انجام می‌شود تا چشم‌ها بدون آرایش نیز حالتی گیرا و شاداب داشته باشند. امکان اجرای خط چشم مینیاتوری یا کلاسیک نیز وجود دارد.',
+          duration: '۹۰ دقیقه',
+          priceHint: 'از ۱٬۷۵۰٬۰۰۰ تومان',
+          priceRange: '۱٬۷۵۰٬۰۰۰ تا ۳٬۴۰۰٬۰۰۰ تومان',
+          salonsCount: 12,
+          keywords: 'بن مژه خط چشم دائم آرایش دائم چشم',
+          thumbs: [
+            { img: './images/lash-brow.webp', label: 'بن‌مژه ظریف و تمیز' },
+            { img: './images/specialist-elham.webp', label: 'طراحی متناسب با پلک' },
+            { img: './images/bridal-makeup.webp', label: 'نمای طبیعی چشم' }
+          ]
+        },
+        {
+          id: 'pmu-phibrows',
+          cat: 'pmu',
+          name: 'فیبروز و ریموو تاتو قدیمی',
+          shortDesc: 'اجرای سبک‌های استاندارد فیبروز یا پاک‌سازی تخصصی تاتوهای قدیمی و بدرنگ.',
+          guide: 'تکنیک فیبروز بر اساس نسبت طلایی چهره طراحی می‌شود و برای اصلاح تاتوهای قدیمی یا تغییر رنگ‌داده، جلسات ریموو با محلول‌های ایمن فاقد اسیدهای تهاجمی انجام می‌گردد.',
+          duration: '۹۰ دقیقه',
+          priceHint: 'از ۱٬۹۰۰٬۰۰۰ تومان',
+          priceRange: '۱٬۹۰۰٬۰۰۰ تا ۴٬۲۰۰٬۰۰۰ تومان',
+          salonsCount: 8,
+          keywords: 'فیبروز ریموو تاتو ابرو میکروپیگمنتیشن',
+          thumbs: [
+            { img: './images/specialist-elham.webp', label: 'طراحی بر اساس نسبت طلایی' },
+            { img: './images/lash-brow.webp', label: 'اصلاح فرم ابرو' },
+            { img: './images/laser-clinic.webp', label: 'مراقبت پس از ریموو' }
+          ]
+        },
+
+        // 7. Laser & Epilation (4)
+        {
+          id: 'laser-fullbody',
+          cat: 'laser',
+          name: 'لیزر فول‌بادی تیتانیوم پلاس',
+          shortDesc: 'کاهش دائمی موهای زائد با کولینگ قوی، سری شخصی و شات‌های سریع.',
+          guide: 'دستگاه تیتانیوم با سه طول موج هم‌زمان برای تیپ‌های پوستی روشن تا گندمی و تیره ایمن و موثر است. وجود سیستم خنک‌کننده قوی و سری بهداشتی اختصاصی، جلسه‌ای بدون درد و کاملاً استریل را تضمین می‌کند.',
+          duration: '۶۰ دقیقه',
+          priceHint: 'از ۹۵۰٬۰۰۰ تومان',
+          priceRange: '۹۵۰٬۰۰۰ تا ۱٬۶۰۰٬۰۰۰ تومان',
+          salonsCount: 10,
+          keywords: 'لیزر موهای زائد فول بادی تیتانیوم کلینیک',
+          thumbs: [
+            { img: './images/laser-clinic.webp', label: 'دستگاه لیزر نسل جدید' },
+            { img: './images/facial-skincare.webp', label: 'پوست لطیف و بدون التهاب' },
+            { img: './images/salon-interior-2.webp', label: 'کابین اختصاصی و استریل' }
+          ]
+        },
+        {
+          id: 'laser-karbordi',
+          cat: 'laser',
+          name: 'لیزر کاربردی (زیربغل، بیکینی، ساق)',
+          shortDesc: 'پکیج اقتصادی نواحی پرتقاضا در زمان کوتاه با اپراتور مجرب.',
+          guide: 'پکیج کاربردی نواحی کلیدی را با تنظیم دقیق انرژی متناسب با ضخامت مو و رنگ پوست پوشش می‌دهد. قبل از شروع جلسه مشاوره پوست و تست شات انجام می‌گیرد.',
+          duration: '۳۰ دقیقه',
+          priceHint: 'از ۴۹۰٬۰۰۰ تومان',
+          priceRange: '۴۹۰٬۰۰۰ تا ۸۵۰٬۰۰۰ تومان',
+          salonsCount: 11,
+          keywords: 'لیزر کاربردی زیربغل بیکینی ساق موهای زائد',
+          thumbs: [
+            { img: './images/laser-clinic.webp', label: 'اپراتور حرفه‌ای لیزر' },
+            { img: './images/salon-interior-2.webp', label: 'پک بهداشتی یک‌بارمصرف' },
+            { img: './images/facial-skincare.webp', label: 'کرم آرام‌بخش پس از جلسه' }
+          ]
+        },
+        {
+          id: 'laser-epilation',
+          cat: 'laser',
+          name: 'اپیلاسیون تخصصی با موم گیاهی',
+          shortDesc: 'موم دائمی آلوئه‌ورا و عسل در کابین مجزا با لوازم کاملاً یک‌بارمصرف.',
+          guide: 'اپیلاسیون در کابین‌های ضدعفونی‌شده با موم‌های گیاهی ضدحساسیت، کاردک‌های یک‌بارمصرف و ملحفه اختصاصی انجام می‌شود. در پایان لوسیون خنک‌کننده و کاهنده رشد مو استفاده می‌گردد.',
+          duration: '۴۵ دقیقه',
+          priceHint: 'از ۳۵۰٬۰۰۰ تومان',
+          priceRange: '۳۵۰٬۰۰۰ تا ۶۵۰٬۰۰۰ تومان',
+          salonsCount: 14,
+          keywords: 'اپیلاسیون موم گیاهی کل بدن',
+          thumbs: [
+            { img: './images/salon-interior-2.webp', label: 'کابین بهداشتی و مجزا' },
+            { img: './images/facial-skincare.webp', label: 'مراقبت التیام‌بخش پوست' },
+            { img: './images/laser-clinic.webp', label: 'پک کامل یک‌بارمصرف' }
+          ]
+        },
+        {
+          id: 'laser-wax',
+          cat: 'laser',
+          name: 'وکس صورت و ابرو با مواد ضدحساسیت',
+          shortDesc: 'اصلاح تمیز و یکدست با وکس سکه‌ای ایتالیایی بدون جوش و التهاب.',
+          guide: 'وکس صورت با موم‌های کم‌حرارت مخصوص پوست حساس اجرا می‌شود تا موهای کرکی و ضخیم بدون تحریک پوست برداشته شوند. شامل ژل آلوئه‌ورا و پماد تسکین‌دهنده پس از کار است.',
+          duration: '۳۰ دقیقه',
+          priceHint: 'از ۲۲۰٬۰۰۰ تومان',
+          priceRange: '۲۲۰٬۰۰۰ تا ۴۲۰٬۰۰۰ تومان',
+          salonsCount: 18,
+          keywords: 'وکس صورت اصلاح ابرو بند موم ضدحساسیت',
+          thumbs: [
+            { img: './images/facial-skincare.webp', label: 'پوست لطیف پس از وکس' },
+            { img: './images/lash-brow.webp', label: 'اصلاح و قرینه‌سازی ابرو' },
+            { img: './images/salon-hero.webp', label: 'سرویس سریع سالنی' }
+          ]
+        },
+
+        // 8. Spa & Body Care (3)
+        {
+          id: 'spa-pedicure',
+          cat: 'spa',
+          name: 'پدیکور VIP و اسپا کف پا',
+          shortDesc: 'کوکتل پدیکور، اسکراب شکر، کفسابی اصولی و پارافین‌تراپی نرم‌کننده.',
+          guide: 'پدیکور VIP ترکیبی از زیبایی و ریلکسیشن است که با خیساندن پا در جکوزی نمک دریا و کوکتل معطر شروع می‌شود. پس از از بین بردن پوست‌های مرده پاشنه، ماساژ ساق و پارافین‌تراپی آبرسان انجام می‌گیرد.',
+          duration: '۷۵ دقیقه',
+          priceHint: 'از ۶۸۰٬۰۰۰ تومان',
+          priceRange: '۶۸۰٬۰۰۰ تا ۱٬۲۵۰٬۰۰۰ تومان',
+          salonsCount: 13,
+          keywords: 'پدیکور VIP اسپا کف پا کفسابی پارافین تراپی',
+          thumbs: [
+            { img: './images/nail-art.webp', label: 'پدیکور و ژلیش پا' },
+            { img: './images/salon-interior-2.webp', label: 'صندلی اسپا و جکوزی پا' },
+            { img: './images/facial-skincare.webp', label: 'اسکراب و پارافین گرم' }
+          ]
+        },
+        {
+          id: 'spa-massage',
+          cat: 'spa',
+          name: 'ماساژ ریلکسیشن و سنگ داغ',
+          shortDesc: 'رفع گرفتگی عضلانی و استرس با روغن‌های آروماتراپی گرم.',
+          guide: 'در اتاق آرامش و نور ملایم با روغن‌های گیاهی معطر، تنش شانه‌ها، گردن و کمر برطرف می‌شود. سنگ‌های بازالت گرم به بهبود گردش خون و آرامش عمیق سیستم عصبی کمک می‌کنند.',
+          duration: '۶۰ دقیقه',
+          priceHint: 'از ۱٬۱۵۰٬۰۰۰ تومان',
+          priceRange: '۱٬۱۵۰٬۰۰۰ تا ۲٬۱۰۰٬۰۰۰ تومان',
+          salonsCount: 8,
+          keywords: 'ماساژ ریلکسیشن سنگ داغ آروماتراپی اسپا',
+          thumbs: [
+            { img: './images/salon-interior-2.webp', label: 'اتاق آرامش و اسپا' },
+            { img: './images/facial-skincare.webp', label: 'روغن‌های آروماتراپی' },
+            { img: './images/salon-hero.webp', label: 'فضای لوکس مراقبت بدن' }
+          ]
+        },
+        {
+          id: 'spa-scrub',
+          cat: 'spa',
+          name: 'اسکراب و پکیج آبرسانی بدن',
+          shortDesc: 'لایه‌برداری ملایم بدن، ماسک جلبک یا شکلات و نرم‌سازی عمقی پوست.',
+          guide: 'اسکراب بدن با دانه‌های نرم شکر قهوه‌ای و روغن بادام، سلول‌های کدر را پاک کرده و پوست را برای جذب لوسیون‌های آبرسان آماده می‌کند. مناسب پیش از مراسم عروسی یا تغییر فصل است.',
+          duration: '۷۵ دقیقه',
+          priceHint: 'از ۹۲۰٬۰۰۰ تومان',
+          priceRange: '۹۲۰٬۰۰۰ تا ۱٬۷۵۰٬۰۰۰ تومان',
+          salonsCount: 7,
+          keywords: 'اسکراب بدن مراقبت پوست بدن اسپا ماسک',
+          thumbs: [
+            { img: './images/facial-skincare.webp', label: 'تغذیه و نرمی پوست' },
+            { img: './images/salon-interior-2.webp', label: 'کابین اختصاصی اسپا' },
+            { img: './images/bridal-makeup.webp', label: 'آماده‌سازی پوست عروس' }
+          ]
+        }
+      ];
+
+      var TRENDING_IDS = ['hair-balayage', 'nails-gel', 'makeup-bridal', 'skin-facial'];
+
+      var state = {
+        activeCategory: 'all',
+        query: ''
+      };
+
+      // DOM elements
+      var searchForm = document.getElementById('srvSearchForm');
+      var searchInput = document.getElementById('srvSearchInput');
+      var clearBtn = document.getElementById('srvClearBtn');
+      var instantDropdown = document.getElementById('srvInstantDropdown');
+      var searchWrap = document.getElementById('srvSearchWrap');
+      var liveMatchText = document.getElementById('srvLiveMatchText');
+      var quickChips = Array.prototype.slice.call(document.querySelectorAll('.srv-quick-chip'));
+
+      var categoriesGrid = document.getElementById('srvCategoriesGrid');
+      var resetCategoriesBtn = document.getElementById('srvResetCategoriesBtn');
+
+      var dirCountText = document.getElementById('srvDirCountText');
+      var activeFilterPill = document.getElementById('srvActiveFilterPill');
+      var dirResetBtn = document.getElementById('srvDirResetBtn');
+      var directoryContainer = document.getElementById('srvDirectoryContainer');
+      var emptyState = document.getElementById('srvEmptyState');
+      var emptyResetBtn = document.getElementById('srvEmptyResetBtn');
+
+      var trendingGrid = document.getElementById('srvTrendingGrid');
+
+      // Quick-view modal DOM
+      var modal = document.getElementById('srvQuickModal');
+      var modalTitle = document.getElementById('srvModalTitle');
+      var modalCatBadge = document.getElementById('srvModalCatBadge');
+      var modalGuide = document.getElementById('srvModalGuide');
+      var modalDuration = document.getElementById('srvModalDuration');
+      var modalPriceRange = document.getElementById('srvModalPriceRange');
+      var modalSalonsBadge = document.getElementById('srvModalSalonsBadge');
+      var modalThumbs = document.getElementById('srvModalThumbs');
+      var modalSalonsCta = document.getElementById('srvModalSalonsCta');
+      var modalCloseBtn = document.getElementById('srvModalCloseBtn');
+
+      var categoryMap = {};
+      CATEGORIES.forEach(function (c) { categoryMap[c.id] = c; });
+
+      function getSalonsUrl(catId) {
+        var cat = categoryMap[catId];
+        if (!cat || cat.salonsCat === 'all') return './salons.html';
+        return './salons.html?cat=' + encodeURIComponent(cat.salonsCat);
+      }
+
+      function normalizeFa(str) {
+        return String(str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/ي/g, 'ی')
+          .replace(/ك/g, 'ک')
+          .replace(/\u200c/g, ' ');
+      }
+
+      function matchesQuery(service, query) {
+        var q = normalizeFa(query);
+        if (!q) return true;
+        var catName = categoryMap[service.cat] ? categoryMap[service.cat].name : '';
+        var haystack = normalizeFa(service.name + ' ' + service.shortDesc + ' ' + service.keywords + ' ' + catName);
+        var tokens = q.split(/\s+/).filter(Boolean);
+        return tokens.every(function (t) { return haystack.indexOf(t) !== -1; });
+      }
+
+      function getFilteredServices() {
+        return SERVICES.filter(function (s) {
+          var catOk = state.activeCategory === 'all' || s.cat === state.activeCategory;
+          var qOk = matchesQuery(s, state.query);
+          return catOk && qOk;
+        });
+      }
+
+      function renderCategoriesGrid() {
+        categoriesGrid.innerHTML = CATEGORIES.map(function (cat) {
+          var count = SERVICES.filter(function (s) { return s.cat === cat.id; }).length;
+          var isActive = state.activeCategory === cat.id;
+          return [
+            '<button type="button" class="srv-cat-card' + (isActive ? ' active' : '') + '" data-cat-id="' + cat.id + '" aria-pressed="' + (isActive ? 'true' : 'false') + '">',
+            '  <span class="srv-cat-icon" aria-hidden="true">' + CATEGORY_ICONS[cat.id] + '</span>',
+            '  <h3 class="srv-cat-title">' + cat.name + '</h3>',
+            '  <p class="srv-cat-sub">' + cat.sub + '</p>',
+            '  <span class="srv-cat-count">' + toFa(count) + ' زیرخدمت</span>',
+            '</button>'
+          ].join('');
+        }).join('');
+
+        resetCategoriesBtn.classList.toggle('active', state.activeCategory === 'all');
+      }
+
+      function renderSubServiceCard(s) {
+        var cat = categoryMap[s.cat];
+        var salonsHref = getSalonsUrl(s.cat);
+        return [
+          '<article class="srv-sub-card" data-service-id="' + s.id + '">',
+          '  <div>',
+          '    <div class="srv-sub-top">',
+          '      <h3 class="srv-sub-name">' + s.name + '</h3>',
+          '      <span class="srv-sub-cat-pill">' + cat.name + '</span>',
+          '    </div>',
+          '    <p class="srv-sub-desc">' + s.shortDesc + '</p>',
+          '  </div>',
+          '  <div class="srv-sub-meta">',
+          '    <span class="srv-meta-item">',
+          '      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+          '      <span>' + s.duration + '</span>',
+          '    </span>',
+          '    <span class="srv-meta-divider" aria-hidden="true">·</span>',
+          '    <span class="srv-meta-item">',
+          '      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2.2"/></svg>',
+          '      <span>' + s.priceHint + '</span>',
+          '    </span>',
+          '    <span class="srv-meta-divider" aria-hidden="true">·</span>',
+          '    <span class="srv-meta-item">',
+          '      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v10h16V9"/><path d="M9 19v-6h6v6"/></svg>',
+          '      <span>' + toFa(s.salonsCount) + ' سالن فعال</span>',
+          '    </span>',
+          '  </div>',
+          '  <div class="srv-sub-footer">',
+          '    <button type="button" class="srv-detail-btn" data-open-service="' + s.id + '">جزئیات و نمونه‌کار</button>',
+          '    <a href="' + salonsHref + '" class="srv-salons-link">',
+          '      <span>مشاهده سالن‌ها</span>',
+          '      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+          '    </a>',
+          '  </div>',
+          '</article>'
+        ].join('');
+      }
+
+      function renderDirectory() {
+        var filtered = getFilteredServices();
+        var hasQuery = normalizeFa(state.query).length > 0;
+        var hasCat = state.activeCategory !== 'all';
+
+        liveMatchText.textContent = hasQuery
+          ? toFa(filtered.length) + ' خدمت مطابق با جست‌وجو'
+          : toFa(filtered.length) + ' خدمت فعال';
+
+        if (!filtered.length) {
+          directoryContainer.innerHTML = '';
+          emptyState.hidden = false;
+        } else {
+          emptyState.hidden = true;
+          if (!hasQuery && !hasCat) {
+            directoryContainer.innerHTML = CATEGORIES.map(function (cat) {
+              var items = filtered.filter(function (s) { return s.cat === cat.id; });
+              if (!items.length) return '';
+              return [
+                '<div class="srv-group-block" id="cat-group-' + cat.id + '">',
+                '  <div class="srv-group-head">',
+                '    <div class="srv-group-title-wrap">',
+                '      <span class="srv-group-badge-ico" aria-hidden="true">' + CATEGORY_ICONS[cat.id].replace('<svg ', '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ') + '</span>',
+                '      <h3 class="srv-group-title">' + cat.name + '</h3>',
+                '    </div>',
+                '    <span class="srv-group-count">' + toFa(items.length) + ' خدمت</span>',
+                '  </div>',
+                '  <div class="srv-sub-grid">' + items.map(renderSubServiceCard).join('') + '</div>',
+                '</div>'
+              ].join('');
+            }).join('');
+          } else {
+            directoryContainer.innerHTML = '<div class="srv-sub-grid">' + filtered.map(renderSubServiceCard).join('') + '</div>';
+          }
+        }
+
+        // Toolbar status update
+        if (hasCat && hasQuery) {
+          dirCountText.textContent = 'نمایش ' + toFa(filtered.length) + ' خدمت';
+          activeFilterPill.textContent = categoryMap[state.activeCategory].name + ' · «' + state.query.trim() + '»';
+          activeFilterPill.hidden = false;
+          dirResetBtn.hidden = false;
+        } else if (hasCat) {
+          dirCountText.textContent = 'نمایش ' + toFa(filtered.length) + ' خدمت';
+          activeFilterPill.textContent = 'دسته: ' + categoryMap[state.activeCategory].name;
+          activeFilterPill.hidden = false;
+          dirResetBtn.hidden = false;
+        } else if (hasQuery) {
+          dirCountText.textContent = 'نمایش ' + toFa(filtered.length) + ' خدمت مطابق جست‌وجو';
+          activeFilterPill.textContent = 'جست‌وجو: «' + state.query.trim() + '»';
+          activeFilterPill.hidden = false;
+          dirResetBtn.hidden = false;
+        } else {
+          dirCountText.textContent = 'نمایش ' + toFa(SERVICES.length) + ' خدمت در ' + toFa(CATEGORIES.length) + ' دسته‌بندی';
+          activeFilterPill.hidden = true;
+          dirResetBtn.hidden = true;
+        }
+
+        // Sync clear button & quick chips
+        clearBtn.hidden = !state.query.length;
+        quickChips.forEach(function (chip) {
+          var cq = chip.getAttribute('data-quick-query') || '';
+          chip.classList.toggle('active', normalizeFa(state.query) === normalizeFa(cq));
+        });
+      }
+
+      function renderInstantDropdown(open) {
+        var q = normalizeFa(state.query);
+        if (!open || !q) {
+          instantDropdown.hidden = true;
+          return;
+        }
+        var matches = SERVICES.filter(function (s) { return matchesQuery(s, state.query); }).slice(0, 6);
+        if (!matches.length) {
+          instantDropdown.innerHTML = '<div style="padding:12px 14px;font-size:13px;color:#73575C">خدمتی با این عبارت پیدا نشد.</div>';
+          instantDropdown.hidden = false;
+          return;
+        }
+        instantDropdown.innerHTML = matches.map(function (s) {
+          var cat = categoryMap[s.cat];
+          return [
+            '<button type="button" class="srv-drop-item" role="option" data-drop-service="' + s.id + '">',
+            '  <span class="srv-drop-main">',
+            '    <span class="srv-drop-title">' + s.name + '</span>',
+            '    <span class="srv-drop-cat">' + cat.name + '</span>',
+            '  </span>',
+            '  <span class="srv-drop-price">' + s.priceHint + '</span>',
+            '</button>'
+          ].join('');
+        }).join('');
+        instantDropdown.hidden = false;
+      }
+
+      function renderTrending() {
+        trendingGrid.innerHTML = TRENDING_IDS.map(function (id) {
+          var s = SERVICES.find(function (item) { return item.id === id; });
+          if (!s) return '';
+          var mainThumb = s.thumbs[0] ? s.thumbs[0].img : './images/salon-hero.webp';
+          var salonsHref = getSalonsUrl(s.cat);
+          return [
+            '<article class="srv-trend-card">',
+            '  <div class="srv-trend-media">',
+            '    <img src="' + mainThumb + '" alt="' + s.name + '" decoding="async">',
+            '    <span class="srv-trend-badge">پرطرفدار</span>',
+            '  </div>',
+            '  <div class="srv-trend-body">',
+            '    <h3 class="srv-trend-title">' + s.name + '</h3>',
+            '    <p class="srv-trend-sub">' + s.priceHint + ' · ' + toFa(s.salonsCount) + ' سالن فعال</p>',
+            '    <div class="srv-trend-actions">',
+            '      <button type="button" class="srv-detail-btn" data-open-service="' + s.id + '">راهنمای سریع</button>',
+            '      <a href="' + salonsHref + '" class="srv-salons-link">',
+            '        <span>پیدا کردن سالن</span>',
+            '        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+            '      </a>',
+            '    </div>',
+            '  </div>',
+            '</article>'
+          ].join('');
+        }).join('');
+      }
+
+      function openServiceModal(serviceId) {
+        var s = SERVICES.find(function (item) { return item.id === serviceId; });
+        if (!s) return;
+        var cat = categoryMap[s.cat];
+        modalTitle.textContent = s.name;
+        modalCatBadge.textContent = cat.name;
+        modalGuide.textContent = s.guide;
+        modalDuration.textContent = s.duration;
+        modalPriceRange.textContent = s.priceRange;
+        modalSalonsBadge.textContent = toFa(s.salonsCount) + ' سالن فعال در تایمام';
+        modalSalonsCta.setAttribute('href', getSalonsUrl(s.cat));
+        modalThumbs.innerHTML = s.thumbs.map(function (t) {
+          return [
+            '<div class="srv-modal-thumb">',
+            '  <img src="' + t.img + '" alt="' + t.label + '" decoding="async">',
+            '  <span>' + t.label + '</span>',
+            '</div>'
+          ].join('');
+        }).join('');
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        modalCloseBtn.focus();
+      }
+
+      function closeServiceModal() {
+        modal.hidden = true;
+        document.body.style.overflow = '';
+      }
+
+      function scrollToDirectory() {
+        var dirEl = document.getElementById('sub-services-directory');
+        if (!dirEl) return;
+        var rect = dirEl.getBoundingClientRect();
+        var top = window.pageYOffset + rect.top - 92;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+
+      function selectCategory(catId, shouldScroll) {
+        state.activeCategory = catId || 'all';
+        renderCategoriesGrid();
+        renderDirectory();
+        if (shouldScroll) scrollToDirectory();
+      }
+
+      function resetAllFilters() {
+        state.activeCategory = 'all';
+        state.query = '';
+        searchInput.value = '';
+        renderInstantDropdown(false);
+        renderCategoriesGrid();
+        renderDirectory();
+      }
+
+      // Event bindings
+      searchInput.addEventListener('input', function () {
+        state.query = searchInput.value;
+        renderDirectory();
+        renderInstantDropdown(true);
+      });
+
+      searchInput.addEventListener('focus', function () {
+        if (normalizeFa(searchInput.value)) {
+          renderInstantDropdown(true);
+        }
+      });
+
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.query = searchInput.value;
+        renderInstantDropdown(false);
+        renderDirectory();
+        scrollToDirectory();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        state.query = '';
+        searchInput.value = '';
+        renderInstantDropdown(false);
+        renderDirectory();
+        searchInput.focus();
+      });
+
+      instantDropdown.addEventListener('click', function (e) {
+        var item = e.target.closest('[data-drop-service]');
+        if (!item) return;
+        var sid = item.getAttribute('data-drop-service');
+        renderInstantDropdown(false);
+        openServiceModal(sid);
+      });
+
+      document.addEventListener('click', function (e) {
+        if (searchWrap && !searchWrap.contains(e.target)) {
+          renderInstantDropdown(false);
+        }
+      });
+
+      quickChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var q = chip.getAttribute('data-quick-query') || '';
+          state.activeCategory = 'all';
+          state.query = q;
+          searchInput.value = q;
+          renderCategoriesGrid();
+          renderDirectory();
+          renderInstantDropdown(false);
+          scrollToDirectory();
+        });
+      });
+
+      categoriesGrid.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-cat-id]');
+        if (!btn) return;
+        var cid = btn.getAttribute('data-cat-id');
+        selectCategory(cid, true);
+      });
+
+      document.querySelectorAll('[data-hero-cat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectCategory(btn.getAttribute('data-hero-cat'), true);
+        });
+      });
+
+      resetCategoriesBtn.addEventListener('click', function () {
+        selectCategory('all', true);
+      });
+
+      dirResetBtn.addEventListener('click', resetAllFilters);
+      emptyResetBtn.addEventListener('click', resetAllFilters);
+
+      // Open quick-view modal when clicking card button OR card body (excluding direct links)
+      directoryContainer.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        var openBtn = e.target.closest('[data-open-service]');
+        if (openBtn) {
+          openServiceModal(openBtn.getAttribute('data-open-service'));
+          return;
+        }
+        var card = e.target.closest('.srv-sub-card');
+        if (card) {
+          openServiceModal(card.getAttribute('data-service-id'));
+        }
+      });
+
+      trendingGrid.addEventListener('click', function (e) {
+        var openBtn = e.target.closest('[data-open-service]');
+        if (openBtn) {
+          openServiceModal(openBtn.getAttribute('data-open-service'));
+        }
+      });
+
+      modalCloseBtn.addEventListener('click', closeServiceModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeServiceModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) {
+          closeServiceModal();
+        }
+      });
+
+      // Desktop mouse-move parallax for 3D Glassmorphic Hero Showcase
+      var heroSec = document.getElementById('services-hero');
+      var stage3d = document.getElementById('srv3dStage');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (heroSec && stage3d && !reduceMotion) {
+        heroSec.addEventListener('mousemove', function (e) {
+          if (window.innerWidth < 1024) return;
+          var rect = heroSec.getBoundingClientRect();
+          var nx = (e.clientX - rect.left) / rect.width - 0.5;
+          var ny = (e.clientY - rect.top) / rect.height - 0.5;
+          stage3d.style.setProperty('--px', (nx * 14).toFixed(1) + 'px');
+          stage3d.style.setProperty('--py', (ny * 9).toFixed(1) + 'px');
+          stage3d.style.setProperty('--rx', (4 - ny * 7).toFixed(1) + 'deg');
+          stage3d.style.setProperty('--ry', (-7 + nx * 9).toFixed(1) + 'deg');
+        });
+        heroSec.addEventListener('mouseleave', function () {
+          stage3d.style.setProperty('--px', '0px');
+          stage3d.style.setProperty('--py', '0px');
+          stage3d.style.setProperty('--rx', '4deg');
+          stage3d.style.setProperty('--ry', '-7deg');
+        });
+      }
+
+      // Support URL params (?cat=...&q=...)
+      var params = new URLSearchParams(window.location.search);
+      var urlCat = params.get('cat');
+      var urlQ = params.get('q');
+      if (urlCat && categoryMap[urlCat]) {
+        state.activeCategory = urlCat;
+      }
+      if (urlQ) {
+        state.query = urlQ;
+        searchInput.value = urlQ;
+      }
+
+      // Initial render
+      renderCategoriesGrid();
+      renderDirectory();
+      renderTrending();
+    })();
+  </script>
+  <script src="./mvp.js?v=15"></script>
+</body>
+</html>
