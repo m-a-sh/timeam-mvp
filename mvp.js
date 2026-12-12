@@ -2343,7 +2343,6 @@
     var citySelect = document.getElementById('dirCitySelect');
     var areaSelect = document.getElementById('dirAreaSelect');
     var categorySelect = document.getElementById('dirCategorySelect');
-    var sortSelect = document.getElementById('dirSortSelect');
     var nearMeBtn = document.getElementById('nearMeBtn');
     var nearMeBar = document.getElementById('nearMeBar');
     var nearMeStatusText = document.getElementById('nearMeStatusText');
@@ -2975,7 +2974,6 @@
     function activateNearMe() {
       state.nearMe = true;
       state.sort = 'nearest';
-      sortSelect.value = 'nearest';
       nearMeBtn.classList.add('active');
       nearMeBtn.setAttribute('aria-pressed', 'true');
       nearMeBar.hidden = false;
@@ -3043,7 +3041,6 @@
       });
       if (state.sort === 'nearest') {
         state.sort = 'recommended';
-        sortSelect.value = 'recommended';
       }
       state.page = 1;
       renderAll({ fitBounds: state.view === 'map' });
@@ -3063,7 +3060,6 @@
       citySelect.value = 'همه شهرها';
       syncAreasForCity();
       categorySelect.value = 'all';
-      sortSelect.value = 'recommended';
 
       quickChips.forEach(function (c) {
         c.classList.toggle('active', c.getAttribute('data-chip') === 'all');
@@ -3155,12 +3151,6 @@
         state.page = 1;
         renderAll({ fitBounds: true });
       });
-    });
-
-    sortSelect.addEventListener('change', function () {
-      state.sort = sortSelect.value;
-      state.page = 1;
-      renderAll();
     });
 
     nearMeBtn.addEventListener('click', function () {

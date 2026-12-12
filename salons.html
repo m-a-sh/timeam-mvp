@@ -803,43 +803,6 @@
       gap: 10px;
     }
 
-    .dir-sort-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--tm-blush);
-      border: 1px solid var(--tm-border-strong);
-      border-radius: 13px;
-      padding: 6px 12px;
-    }
-
-    .dir-sort-wrap svg {
-      width: 16px;
-      height: 16px;
-      color: var(--tm-magenta);
-      flex-shrink: 0;
-    }
-
-    .dir-sort-wrap label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--tm-muted-soft);
-      white-space: nowrap;
-    }
-
-    .dir-sort-wrap select {
-      border: 0 !important;
-      outline: 0 !important;
-      box-shadow: none !important;
-      background-color: transparent !important;
-      padding: 0 0 0 22px !important;
-      background-position: left 0 center !important;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--tm-burgundy);
-      cursor: pointer;
-    }
-
     .view-switcher {
       display: inline-grid;
       grid-template-columns: 1fr 1fr;
@@ -2454,11 +2417,7 @@
       }
       .dir-toolbar-actions {
         width: 100%;
-        justify-content: space-between;
-      }
-      .dir-sort-wrap {
-        width: 100%;
-        justify-content: space-between;
+        justify-content: flex-end;
       }
       .view-switcher {
         width: 100%;
@@ -3003,16 +2962,6 @@
           </div>
 
           <div class="dir-toolbar-actions">
-            <div class="dir-sort-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
-              <label for="dirSortSelect">مرتب‌سازی:</label>
-              <select id="dirSortSelect">
-                <option value="recommended">پیشنهاد تایمام</option>
-                <option value="nearest">نزدیک‌ترین</option>
-                <option value="rating">بیشترین امتیاز</option>
-              </select>
-            </div>
-
             <div class="view-switcher" role="tablist" aria-label="نحوه نمایش سالن‌ها">
               <button type="button" class="view-switch-btn active" id="viewListBtn" role="tab" aria-selected="true" aria-controls="gridView">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -3353,6 +3302,6 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./mvp.js?v=14"></script>
+  <script src="./mvp.js?v=15"></script>
 </body>
 </html>
