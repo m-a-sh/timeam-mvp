@@ -1,0 +1,3827 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#58092E">
+  <meta name="description" content="دستیار هوشمند زیبایی تایمام — عکس مدل دلخواهت رو بفرست یا سلیقه‌ات رو بنویس تا نزدیک‌ترین نمونه‌کارهای واقعی سالن‌های زیبایی رو پیدا کنی.">
+  <title>تایمام — دستیار هوشمند زیبایی</title>
+  <link rel="preload" href="./fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=8">
+  <style>
+    :root {
+      --tm-magenta: #C2185B;
+      --tm-magenta-hover: #8F003F;
+      --tm-burgundy: #58092E;
+      --tm-dark-wine: #2E0418;
+      --tm-blush: #FFF7FA;
+      --tm-white: #FFFFFF;
+      --tm-border: #FCE4EC;
+      --tm-border-strong: #FED9DF;
+      --tm-ink: #2A161A;
+      --tm-muted: #594045;
+      --tm-muted-soft: #73575C;
+      --tm-pink-soft: #FFECEE;
+      --tm-rose-gold: #E8A4B8;
+      --tm-shadow-soft: 0 10px 28px rgba(88, 9, 46, 0.06);
+      --tm-shadow-card: 0 16px 40px rgba(88, 9, 46, 0.09);
+    }
+
+    html, body {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: var(--tm-blush);
+      color: var(--tm-ink);
+    }
+
+    /* ===== Studio Workspace Shell ===== */
+    .studio-main {
+      flex: 1 1 auto;
+      padding: 20px 16px 36px;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255, 217, 226, 0.45), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(194, 24, 91, 0.06), transparent 40%),
+        var(--tm-blush);
+    }
+
+    #assistant-studio {
+      max-width: 1360px;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* ===== Right Smart Sidebar (Desktop 310px) ===== */
+    .studio-sidebar {
+      background: var(--tm-white);
+      border: 1px solid var(--tm-border);
+      border-radius: 24px;
+      box-shadow: var(--tm-shadow-soft);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      height: fit-content;
+      max-height: calc(100vh - 116px);
+      overflow-y: auto;
+      position: sticky;
+      top: 96px;
+    }
+
+    .studio-sidebar::-webkit-scrollbar,
+    .studio-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+    .studio-sidebar::-webkit-scrollbar-thumb,
+    .studio-messages::-webkit-scrollbar-thumb {
+      background: rgba(194, 24, 91, 0.18);
+      border-radius: 999px;
+    }
+
+    .sidebar-mobile-head {
+      display: none;
+    }
+
+    .new-chat-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--tm-burgundy) 0%, var(--tm-magenta) 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(194, 24, 91, 0.22);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .new-chat-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 26px rgba(194, 24, 91, 0.28);
+    }
+
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--tm-border);
+    }
+
+    .sidebar-section.no-border {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .sidebar-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sidebar-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tm-burgundy);
+    }
+
+    .sidebar-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--tm-pink-soft);
+      border: 1px solid var(--tm-border-strong);
+      color: var(--tm-magenta);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tm-muted);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .studio-select {
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid var(--tm-border);
+      background-color: var(--tm-blush);
+      color: var(--tm-ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 12px 9px 32px;
+      background-position: left 10px center;
+      background-size: 18px 18px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .studio-select:focus {
+      border-color: var(--tm-magenta);
+      box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.12);
+      outline: none;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ctx-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--tm-border);
+      background: var(--tm-blush);
+      color: var(--tm-muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .ctx-pill:hover {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+      background: #FFFFFF;
+    }
+
+    .ctx-pill.active {
+      background: var(--tm-magenta);
+      border-color: var(--tm-magenta);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(194, 24, 91, 0.22);
+    }
+
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .budget-pill {
+      padding: 6px 4px;
+      border-radius: 11px;
+      border: 1px solid var(--tm-border);
+      background: var(--tm-blush);
+      color: var(--tm-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .budget-pill:hover {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    .budget-pill.active {
+      background: var(--tm-burgundy);
+      border-color: var(--tm-burgundy);
+      color: #FFFFFF;
+    }
+
+    /* Saved Shortlist */
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-empty {
+      border: 1.5px dashed var(--tm-border-strong);
+      border-radius: 16px;
+      background: rgba(255, 247, 250, 0.75);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      color: var(--tm-muted-soft);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .saved-mini-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 15px;
+      border: 1px solid var(--tm-border);
+      background: var(--tm-blush);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      animation: fadeSlideIn 0.24s ease;
+    }
+
+    .saved-mini-card:hover {
+      border-color: var(--tm-magenta);
+      background: #FFFFFF;
+    }
+
+    .saved-mini-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--tm-border);
+    }
+
+    .saved-mini-meta {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .saved-mini-meta strong {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tm-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .saved-mini-meta span {
+      font-size: 11px;
+      color: var(--tm-muted-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .saved-mini-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tm-magenta);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 1px;
+    }
+
+    .saved-mini-link:hover {
+      text-decoration: underline;
+    }
+
+    .saved-remove-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--tm-border);
+      background: #FFFFFF;
+      color: var(--tm-muted-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .saved-remove-btn:hover {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+      background: var(--tm-pink-soft);
+    }
+
+    /* Quick History Items */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-btn {
+      width: 100%;
+      text-align: right;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--tm-blush);
+      color: var(--tm-muted);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .history-btn:hover {
+      border-color: var(--tm-border-strong);
+      background: var(--tm-pink-soft);
+      color: var(--tm-burgundy);
+    }
+
+    .history-btn span {
+      flex: 1 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== Left Main Interactive Chat Canvas ===== */
+    .studio-canvas {
+      background: var(--tm-white);
+      border: 1px solid var(--tm-border);
+      border-radius: 28px;
+      box-shadow: var(--tm-shadow-card);
+      display: flex;
+      flex-direction: column;
+      min-height: 700px;
+      height: calc(100vh - 118px);
+      max-height: 860px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Canvas Top Bar */
+    .canvas-topbar {
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--tm-border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 5;
+    }
+
+    .canvas-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .canvas-status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--tm-magenta);
+      box-shadow: 0 0 0 4px rgba(194, 24, 91, 0.15);
+      animation: pulseStatus 2s infinite;
+    }
+
+    .canvas-brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--tm-burgundy);
+      line-height: 1.2;
+    }
+
+    .canvas-brand-sub {
+      font-size: 11.5px;
+      color: var(--tm-muted-soft);
+    }
+
+    .canvas-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .context-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border);
+      color: var(--tm-muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .context-indicator.is-filtered {
+      background: var(--tm-pink-soft);
+      border-color: var(--tm-border-strong);
+      color: var(--tm-burgundy);
+    }
+
+    .context-reset-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(194, 24, 91, 0.12);
+      color: var(--tm-magenta);
+      margin-right: 2px;
+    }
+
+    .context-reset-mini:hover {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+    }
+
+    .mobile-sidebar-trigger {
+      display: none;
+    }
+
+    /* Scrollable Chat Area */
+    .studio-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 24px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 247, 250, 0.9), transparent 60%),
+        #FFFFFF;
+    }
+
+    /* ===== Welcome State ===== */
+    .welcome-stage {
+      margin: auto;
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 10px 4px 18px;
+      gap: 20px;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .welcome-stage[hidden] {
+      display: none;
+    }
+
+    /* Signature 3D Glassmorphic AI Beauty Orb */
+    .orb-showcase {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 2px;
+      perspective: 700px;
+    }
+
+    .orb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(194, 24, 91, 0.18);
+      animation: orbRingPulse 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .orb-ring.ring-2 {
+      inset: -14px;
+      border-color: rgba(88, 9, 46, 0.11);
+      animation-delay: 1.2s;
+    }
+
+    .orb-ring.ring-3 {
+      inset: 12px;
+      border-style: dashed;
+      border-color: rgba(232, 164, 184, 0.45);
+      animation: orbSpin 18s linear infinite;
+    }
+
+    .orb-core-wrap {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+    }
+
+    .orb-sphere {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 217, 226, 0.65) 20%, rgba(194, 24, 91, 0.88) 58%, rgba(88, 9, 46, 0.98) 92%),
+        linear-gradient(135deg, #FF85A4, #58092E);
+      box-shadow:
+        0 18px 40px rgba(194, 24, 91, 0.34),
+        inset 0 -10px 22px rgba(46, 4, 24, 0.52),
+        inset 6px 8px 18px rgba(255, 255, 255, 0.65);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .orb-sphere::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 224, 232, 0.36) 90deg, transparent 180deg, rgba(232, 164, 184, 0.38) 270deg, transparent 360deg);
+      animation: orbSpin 9s linear infinite;
+      mix-blend-mode: screen;
+    }
+
+    .orb-glass-shell {
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 217, 226, 0.14) 100%);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+    }
+
+    .orb-prism-svg {
+      width: 46px;
+      height: 46px;
+      filter: drop-shadow(0 4px 12px rgba(46, 4, 24, 0.35));
+      animation: orbFloat 4.2s ease-in-out infinite;
+    }
+
+    .orb-sparkle {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 217, 226, 0.9);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 18px rgba(88, 9, 46, 0.14);
+      display: grid;
+      place-items: center;
+      color: var(--tm-magenta);
+      pointer-events: none;
+    }
+
+    .orb-sparkle.sp-1 {
+      top: 8px;
+      right: 6px;
+      animation: orbFloat 3.6s ease-in-out infinite;
+    }
+
+    .orb-sparkle.sp-2 {
+      bottom: 10px;
+      left: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      color: var(--tm-burgundy);
+      animation: orbFloat 4.4s ease-in-out infinite reverse;
+    }
+
+    .orb-sparkle.sp-3 {
+      top: 24px;
+      left: -4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 6px;
+      animation: orbFloat 3.1s ease-in-out infinite 0.5s;
+    }
+
+    .welcome-copy h1 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .welcome-copy p {
+      max-width: 600px;
+      margin-inline: auto;
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: var(--tm-muted);
+    }
+
+    /* Visual Search Strip */
+    .visual-strip-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .visual-strip-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tm-burgundy);
+    }
+
+    .visual-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .visual-preset-card {
+      position: relative;
+      border-radius: 18px;
+      border: 1.5px solid var(--tm-border);
+      background: var(--tm-blush);
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: center;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .visual-preset-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--tm-magenta);
+      box-shadow: 0 12px 24px rgba(194, 24, 91, 0.14);
+      background: #FFFFFF;
+    }
+
+    .visual-preset-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 13px;
+      overflow: hidden;
+    }
+
+    .visual-preset-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .visual-preset-card:hover .visual-preset-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .visual-preset-card span.title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tm-ink);
+      line-height: 1.35;
+      padding-bottom: 2px;
+    }
+
+    .visual-upload-card {
+      border-radius: 18px;
+      border: 2px dashed var(--tm-border-strong);
+      background: linear-gradient(180deg, #FFF7FA 0%, #FFFFFF 100%);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--tm-magenta);
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 100%;
+      transition: all 0.18s ease;
+    }
+
+    .visual-upload-card:hover {
+      border-color: var(--tm-magenta);
+      background: var(--tm-pink-soft);
+      transform: translateY(-3px);
+    }
+
+    .visual-upload-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--tm-pink-soft);
+      border: 1px solid var(--tm-border-strong);
+      display: grid;
+      place-items: center;
+    }
+
+    /* Prompt Chips */
+    .welcome-prompts {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .welcome-prompt-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--tm-border-strong);
+      background: var(--tm-blush);
+      color: var(--tm-burgundy);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .welcome-prompt-chip:hover {
+      border-color: var(--tm-magenta);
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(194, 24, 91, 0.2);
+    }
+
+    /* ===== Conversation Thread ===== */
+    .chat-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 880px;
+      margin-inline: auto;
+      padding-bottom: 12px;
+    }
+
+    .chat-thread[hidden] {
+      display: none;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .msg-row.user {
+      align-items: flex-start; /* Right-aligned in RTL! */
+    }
+
+    .msg-row.ai {
+      align-items: stretch;
+    }
+
+    /* User Bubble (Deep Burgundy) */
+    .user-bubble {
+      max-width: min(520px, 88%);
+      background: linear-gradient(135deg, var(--tm-burgundy) 0%, #74123F 100%);
+      color: #FFFFFF;
+      border-radius: 22px 22px 6px 22px;
+      padding: 13px 16px;
+      box-shadow: 0 10px 24px rgba(88, 9, 46, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .user-bubble-text {
+      font-size: 14px;
+      line-height: 1.75;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    /* Photo with Laser Scan Line Effect */
+    .user-photo-frame {
+      position: relative;
+      width: 210px;
+      max-width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 217, 226, 0.45);
+      background: var(--tm-dark-wine);
+    }
+
+    .user-photo-frame img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scan-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: linear-gradient(180deg, rgba(194, 24, 91, 0.12), rgba(88, 9, 46, 0.22));
+    }
+
+    .user-photo-frame.is-scanning .scan-overlay {
+      opacity: 1;
+    }
+
+    .scan-laser-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, #FF85A4 20%, #FFFFFF 50%, #FF85A4 80%, transparent 100%);
+      box-shadow:
+        0 0 14px 3px rgba(255, 133, 164, 0.85),
+        0 0 28px 6px rgba(194, 24, 91, 0.65);
+      animation: laserScan 1.05s ease-in-out infinite alternate;
+    }
+
+    .scan-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #FFD9E2;
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .scan-corner.tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 4px; }
+    .scan-corner.tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 4px; }
+    .scan-corner.bl { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 4px; }
+    .scan-corner.br { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 4px; }
+
+    .user-photo-caption {
+      font-size: 11px;
+      color: #FFD9E2;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* AI Thinking Status Pill */
+    .ai-thinking-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 18px 18px 18px 6px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border-strong);
+      color: var(--tm-burgundy);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--tm-shadow-soft);
+    }
+
+    .thinking-orb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--tm-magenta), var(--tm-burgundy));
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      animation: orbSpin 3s linear infinite;
+      flex-shrink: 0;
+    }
+
+    /* AI Expert Response Card */
+    .ai-card {
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border);
+      border-radius: 24px 24px 24px 8px;
+      padding: 18px;
+      box-shadow: var(--tm-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ai-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ai-avatar-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .ai-mini-orb {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--tm-magenta) 0%, var(--tm-burgundy) 100%);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(194, 24, 91, 0.25);
+      flex-shrink: 0;
+    }
+
+    .ai-avatar-row strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--tm-burgundy);
+    }
+
+    .ai-match-summary {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tm-magenta);
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .ai-consult-text {
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--tm-ink);
+    }
+
+    .ai-analysis-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .analysis-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tm-burgundy);
+    }
+
+    /* Portfolio Match Cards Grid inside AI Response */
+    .ai-works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .work-card {
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--tm-magenta);
+      box-shadow: 0 12px 28px rgba(88, 9, 46, 0.11);
+    }
+
+    .work-card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--tm-pink-soft);
+      cursor: pointer;
+    }
+
+    .work-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .work-card:hover .work-card-media img {
+      transform: scale(1.05);
+    }
+
+    .match-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #C2185B 0%, #8F003F 100%);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(194, 24, 91, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 2;
+    }
+
+    .bookmark-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--tm-border);
+      color: var(--tm-burgundy);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(46, 4, 24, 0.14);
+      transition: all 0.16s ease;
+      z-index: 2;
+    }
+
+    .bookmark-btn:hover {
+      transform: scale(1.08);
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    .bookmark-btn.is-saved {
+      background: var(--tm-magenta);
+      border-color: var(--tm-magenta);
+      color: #FFFFFF;
+    }
+
+    .bookmark-btn.is-saved svg path {
+      fill: currentColor;
+    }
+
+    .zoom-hint-pill {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(46, 4, 24, 0.68);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .work-card-media:hover .zoom-hint-pill {
+      opacity: 1;
+    }
+
+    .work-card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+
+    .work-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .work-salon-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--tm-ink);
+      line-height: 1.35;
+    }
+
+    .work-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border);
+      color: var(--tm-burgundy);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .work-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--tm-muted-soft);
+    }
+
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .work-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border);
+      color: var(--tm-muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .work-card-cta {
+      margin-top: auto;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 6px 14px rgba(194, 24, 91, 0.2);
+    }
+
+    .work-card-cta:hover {
+      background: var(--tm-magenta-hover);
+      box-shadow: 0 8px 18px rgba(143, 0, 63, 0.28);
+    }
+
+    .filter-empty-card {
+      background: #FFFFFF;
+      border: 1.5px dashed var(--tm-border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      color: var(--tm-muted);
+      font-size: 13px;
+    }
+
+    .filter-reset-inline {
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--tm-border-strong);
+    }
+
+    .filter-reset-inline:hover {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+    }
+
+    /* Follow-up Suggestion Chips */
+    .followup-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 2px;
+    }
+
+    .followup-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border-strong);
+      color: var(--tm-burgundy);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .followup-chip:hover {
+      border-color: var(--tm-magenta);
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+    }
+
+    .followup-chip.map-link {
+      border-color: rgba(88, 9, 46, 0.25);
+      color: var(--tm-burgundy);
+    }
+
+    /* ===== Elevated Glassmorphic Composer Bar ===== */
+    .composer-dock {
+      padding: 10px 20px 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.96) 26%, #FFFFFF 100%);
+      position: sticky;
+      bottom: 0;
+      z-index: 6;
+    }
+
+    .composer-card {
+      max-width: 880px;
+      margin-inline: auto;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--tm-border);
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(88, 9, 46, 0.08);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .composer-card:focus-within {
+      border-color: var(--tm-magenta);
+      box-shadow: 0 14px 36px rgba(194, 24, 91, 0.12);
+    }
+
+    .composer-preview-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 2px 4px 0;
+    }
+
+    .composer-preview-bar[hidden] {
+      display: none;
+    }
+
+    .upload-preview-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px 4px 10px;
+      border-radius: 14px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--tm-burgundy);
+    }
+
+    .upload-preview-chip img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+    }
+
+    .upload-remove-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      color: var(--tm-magenta);
+      display: grid;
+      place-items: center;
+    }
+
+    .composer-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .composer-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--tm-border);
+      background: var(--tm-blush);
+      color: var(--tm-burgundy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .composer-icon-btn:hover {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+      background: var(--tm-pink-soft);
+    }
+
+    .composer-icon-btn.is-listening {
+      background: var(--tm-magenta);
+      border-color: var(--tm-magenta);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 6px rgba(194, 24, 91, 0.18);
+      animation: voicePulse 1s ease-in-out infinite;
+    }
+
+    .voice-wave-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--tm-pink-soft);
+      border: 1px solid var(--tm-border-strong);
+      color: var(--tm-magenta);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .voice-wave-pill[hidden] {
+      display: none;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .wave-bars i {
+      display: block;
+      width: 3px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--tm-magenta);
+      animation: eqBar 0.65s ease-in-out infinite alternate;
+    }
+
+    .wave-bars i:nth-child(2) { animation-delay: 0.15s; height: 12px; }
+    .wave-bars i:nth-child(3) { animation-delay: 0.3s; height: 8px; }
+    .wave-bars i:nth-child(4) { animation-delay: 0.1s; height: 14px; }
+
+    .composer-textarea {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 8px 6px !important;
+      font-size: 14px !important;
+      line-height: 1.6 !important;
+      color: var(--tm-ink);
+      resize: none;
+      min-height: 40px;
+      max-height: 124px;
+      overflow-y: auto;
+    }
+
+    .composer-textarea:focus {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    .composer-send-btn {
+      height: 40px;
+      padding-inline: 16px;
+      border-radius: 999px;
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(194, 24, 91, 0.25);
+      transition: background-color 0.16s ease, transform 0.15s ease;
+    }
+
+    .composer-send-btn:hover {
+      background: var(--tm-magenta-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ===== Consistent Timeam Lightbox Modal ===== */
+    .explore-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(42, 16, 28, 0.54);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .explore-lightbox[hidden] {
+      display: none;
+    }
+
+    .lb-dialog {
+      width: min(880px, 100%);
+      background: var(--tm-blush);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--tm-border);
+      box-shadow: 0 28px 80px rgba(32, 6, 18, 0.36);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lb-topbar {
+      background: #FFFFFF;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--tm-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lb-salon-pill {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 48%;
+    }
+
+    .lb-counter {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--tm-muted-soft);
+      white-space: nowrap;
+    }
+
+    .lb-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--tm-border);
+      background: #FFFFFF;
+      color: var(--tm-burgundy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .lb-close:hover {
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+    }
+
+    .lb-stage {
+      position: relative;
+      padding: 18px 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      max-height: 64vh;
+      background: var(--tm-blush);
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 56vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+      box-shadow: 0 12px 32px rgba(88, 9, 46, 0.14);
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--tm-border);
+      background: #FFFFFF;
+      color: var(--tm-burgundy);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(88, 9, 46, 0.14);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .lb-nav:hover {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      border-color: var(--tm-magenta);
+    }
+
+    .lb-nav.prev { right: 14px; }
+    .lb-nav.next { left: 14px; }
+
+    .lb-bottom {
+      background: #FFFFFF;
+      padding: 14px 20px;
+      border-top: 1px solid var(--tm-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .lb-bottom-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .lb-bottom-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--tm-ink);
+    }
+
+    .lb-bottom-city {
+      font-size: 12.5px;
+      color: var(--tm-muted-soft);
+    }
+
+    .lb-profile-btn {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(194, 24, 91, 0.22);
+      transition: background-color 0.16s ease;
+    }
+
+    .lb-profile-btn:hover {
+      background: var(--tm-magenta-hover);
+    }
+
+    /* Mobile Drawer Backdrop */
+    .sidebar-backdrop {
+      display: none;
+    }
+
+    /* Animations */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes orbRingPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.07); opacity: 0.28; }
+    }
+
+    @keyframes orbSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pulseStatus {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.16); }
+      50% { box-shadow: 0 0 0 7px rgba(194, 24, 91, 0.05); }
+    }
+
+    @keyframes laserScan {
+      0% { top: 6%; }
+      100% { top: 92%; }
+    }
+
+    @keyframes voicePulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(194, 24, 91, 0.25); }
+      50% { box-shadow: 0 0 0 9px rgba(194, 24, 91, 0.08); }
+    }
+
+    @keyframes eqBar {
+      from { transform: scaleY(0.45); }
+      to { transform: scaleY(1.25); }
+    }
+
+    /* ===== Responsive Breakpoints ===== */
+    @media (max-width: 1023px) {
+      .studio-main {
+        padding: 12px 12px 24px;
+      }
+
+      #assistant-studio {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .studio-sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(330px, 88vw);
+        max-height: 100vh;
+        border-radius: 24px 0 0 24px;
+        z-index: 120;
+        transform: translateX(106%);
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: -16px 0 44px rgba(46, 4, 24, 0.22);
+      }
+
+      .studio-sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .sidebar-backdrop.is-open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(46, 4, 24, 0.45);
+        backdrop-filter: blur(4px);
+        z-index: 115;
+      }
+
+      .sidebar-mobile-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--tm-border);
+      }
+
+      .sidebar-mobile-head strong {
+        font-size: 14.5px;
+        font-weight: 800;
+        color: var(--tm-burgundy);
+      }
+
+      .sidebar-close-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--tm-border);
+        background: var(--tm-blush);
+        color: var(--tm-burgundy);
+        display: grid;
+        place-items: center;
+      }
+
+      .mobile-sidebar-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--tm-pink-soft);
+        border: 1px solid var(--tm-border-strong);
+        color: var(--tm-burgundy);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .studio-canvas {
+        height: auto;
+        min-height: calc(100vh - 120px);
+        max-height: none;
+        border-radius: 22px;
+      }
+
+      .ai-works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .visual-strip-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .visual-upload-card {
+        grid-column: span 2 / span 2;
+        flex-direction: row;
+        padding: 12px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .canvas-topbar {
+        padding: 12px 14px;
+      }
+
+      .studio-scroll {
+        padding: 16px 12px 12px;
+      }
+
+      .composer-dock {
+        padding: 8px 10px 12px;
+      }
+
+      .composer-send-btn span {
+        display: none;
+      }
+
+      .composer-send-btn {
+        width: 40px;
+        padding-inline: 0;
+      }
+
+      .ai-works-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .lb-stage {
+        padding: 14px 48px;
+      }
+
+      .lb-nav {
+        width: 34px;
+        height: 34px;
+      }
+
+      .lb-nav.prev { right: 8px; }
+      .lb-nav.next { left: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-blush-surface text-on-blush-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-soft">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. Unified Timeam RTL Header (Exact Copy from salon.html / salons.html) -->
+    <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-border-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Right: Logo + Interactive City Selector Pill + 4 Focused Nav Links -->
+        <div class="flex items-center gap-3 sm:gap-gutter-lg">
+          <a href="./index.html" class="flex items-center gap-gutter-sm shrink-0">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="text-primary">
+              <circle cx="18" cy="18" r="17" class="fill-primary-soft stroke-primary-tint" stroke-width="1.5"></circle>
+              <path d="M18 8C19.8 11.2 21.5 13 18 17C14.5 13 16.2 11.2 18 8Z" class="fill-primary"></path>
+              <path d="M18 28C16.2 24.8 14.5 23 18 19C21.5 23 19.8 24.8 18 28Z" class="fill-primary"></path>
+              <path d="M8 18C11.2 16.2 13 14.5 17 18C13 21.5 11.2 19.8 8 18Z" class="fill-rose-mid"></path>
+              <path d="M28 18C24.8 19.8 23 21.5 19 18C23 14.5 24.8 16.2 28 18Z" class="fill-rose-mid"></path>
+              <circle cx="18" cy="18" r="2.2" class="fill-burgundy"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-burgundy leading-none">تایمام</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted leading-none mt-1">Timeam</span>
+            </div>
+          </a>
+
+          <!-- Interactive City Selector Pill -->
+          <div class="relative" id="city-selector-wrap">
+            <button type="button" id="city-selector-btn" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-soft text-on-primary-soft border border-primary-tint hover:bg-primary-tint transition-colors shrink-0">
+              <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm" id="city-selector-label">کرج</span>
+              <span class="material-symbols-outlined text-primary text-body-md transition-transform duration-150" id="city-selector-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <ul id="city-selector-menu" role="listbox" aria-label="انتخاب شهر" class="hidden absolute right-0 top-full mt-2 w-36 bg-surface rounded-xl border border-border-soft shadow-lg p-1.5 z-50">
+              <li>
+                <button type="button" role="option" data-city-option="کرج" aria-selected="true" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-md bg-primary-soft text-primary">
+                  <span>کرج</span>
+                  <span class="material-symbols-outlined text-body-md city-check" aria-hidden="true">check</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" role="option" data-city-option="تهران" aria-selected="false" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-md text-on-surface hover:bg-blush-surface transition-colors">
+                  <span>تهران</span>
+                  <span class="material-symbols-outlined text-body-md city-check hidden" aria-hidden="true">check</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Center Nav: 4 Focused Links -->
+          <nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-gutter-md">
+            <button type="button" id="mega-menu-trigger" aria-expanded="false" aria-controls="mega-menu-panel" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-label text-label-md text-on-surface hover:bg-primary-soft hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">دسته‌بندی‌ها</span>
+              <span class="material-symbols-outlined text-body-md text-primary transition-transform duration-150" id="mega-menu-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <a href="./salon.html#portfolio-gallery" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">اکسپلور نمونه‌کارها</span>
+            </a>
+            <a href="./salons.html?view=map" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">نقشه سالن‌ها</span>
+            </a>
+            <a href="./index.html#journal" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">مجله زیبایی</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Left Actions: Quick Search + Outlined Free Salon + Solid Auth Pill + Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-gutter-sm shrink-0">
+          <a href="./beauty-assistant.html" aria-label="دستیار هوشمند زیبایی" aria-current="page" class="w-10 h-10 rounded-full border border-primary bg-primary-soft text-primary flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </a>
+          <a href="./for-salons.html" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-full border border-primary text-primary hover:bg-primary-soft transition-colors whitespace-nowrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ثبت رایگان سالن</span>
+          </a>
+          <button type="button" data-auth-trigger class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors shadow-sm whitespace-nowrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ورود / ثبت‌نام</span>
+          </button>
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="منوی موبایل" class="lg:hidden w-10 h-10 rounded-full border border-border-soft bg-surface text-on-surface hover:border-primary hover:text-primary flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-md" id="mobile-menu-icon" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Interactive Mega Menu (under دسته‌بندی‌ها) -->
+      <div id="mega-menu-panel" class="hidden lg:block opacity-0 pointer-events-none -translate-y-1 transition-all duration-150 absolute inset-x-0 top-full pt-2 z-50">
+        <div class="max-w-7xl mx-auto px-gutter-xl">
+          <div class="bg-surface rounded-xl shadow-xl border border-border-soft p-6 grid grid-cols-12 gap-6 items-stretch">
+            <!-- Right (~72% / 9 cols): 7 Beauty Categories with Distinct Icons -->
+            <div class="col-span-9 grid grid-cols-4 gap-x-5 gap-y-5">
+              <!-- Cat 1: خدمات مو -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=hair#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_cut</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات مو</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11 text-body-md">
+                  <li><a href="./salon.html?cat=hair#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">رنگ و بالیاژ مو</a></li>
+                  <li><a href="./salon.html?cat=hair#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کراتینه و احیای سرد</a></li>
+                  <li><a href="./salon.html?cat=hair#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">رنگساژ و ترمیم ریشه</a></li>
+                  <li><a href="./salon.html?cat=hair#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کوتاهی و استایلینگ</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 2: خدمات ناخن -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=nails#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">back_hand</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات ناخن</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=nails#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کاشت ژل و فرنچ</a></li>
+                  <li><a href="./salon.html?cat=nails#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">لمینت و استحکام‌سازی</a></li>
+                  <li><a href="./salon.html?cat=nails#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مانیکور و پدیکور روسی</a></li>
+                  <li><a href="./salon.html?cat=nails#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">ژلیش دست و پا</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 3: خدمات مژه و ابرو -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=lashes#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات مژه و ابرو</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=lashes#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">لیفت و لمینت مژه و ابرو</a></li>
+                  <li><a href="./salon.html?cat=lashes#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">اکستنشن مژه والیوم</a></li>
+                  <li><a href="./salon.html?cat=lashes#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">طراحی و قرینه‌سازی ابرو</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 4: خدمات میکاپ و گریم -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=makeup#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">brush</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات میکاپ و گریم</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ لایت و مهمانی</a></li>
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ تخصصی VIP</a></li>
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">شینیون کلاسیک و اروپایی</a></li>
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">آرایش دائم صورت</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 5: خدمات پوست و زیبایی -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=skincare#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">spa</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات پوست و زیبایی</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=skincare#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">فیشیال و پاکسازی عمقی</a></li>
+                  <li><a href="./salon.html?cat=skincare#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">هیدرودرمی و آبرسانی</a></li>
+                  <li><a href="./salon.html?cat=skincare#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">جوانسازی و لایه‌برداری</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 6: خدمات ویژه عروس -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=makeup#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">diamond</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات ویژه عروس</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">پکیج VIP و CIP عروس</a></li>
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ و شینیون عروس</a></li>
+                  <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مشاوره اختصاصی عروس</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 7: خدمات عمومی -->
+              <div class="flex flex-col gap-2">
+                <a href="./salon.html?cat=all#services-booking" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات عمومی</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salon.html?cat=all#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">وکس و اصلاح صورت</a></li>
+                  <li><a href="./salon.html?cat=all#services-booking" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">براشینگ و کرلی مو</a></li>
+                  <li><a href="./salon.html#direct-contact" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مشاوره رایگان زیبایی</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Left (~28% / 3 cols): Deep Burgundy Promo Card -->
+            <div class="col-span-3 bg-burgundy text-on-burgundy rounded-xl p-5 relative overflow-hidden flex flex-col justify-between gap-5">
+              <svg class="absolute -left-8 -top-8 w-36 h-36 text-on-burgundy opacity-10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+                <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+                <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+                <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+                <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+              </svg>
+              <div class="relative z-10 flex flex-col gap-2">
+                <span class="inline-flex items-center gap-1.5 text-burgundy-soft font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                  <span>همه خدمات</span>
+                </span>
+                <h3 class="font-headline text-title-lg text-on-burgundy">دنبال چی می‌گردی؟</h3>
+                <p class="font-body text-label-md text-burgundy-soft leading-relaxed">
+                  سالن‌ها، قیمت‌ها و نمونه‌کارها رو مقایسه کن و آنلاین نوبت بگیر.
+                </p>
+              </div>
+              <div class="relative z-10 flex flex-col gap-2">
+                <a href="./salons.html" class="w-full py-2.5 px-4 rounded-full bg-surface text-burgundy hover:bg-primary-soft font-label text-label-md text-center transition-colors shadow-sm">
+                  مشاهده همه سالن‌ها
+                </a>
+                <a href="./salon.html#portfolio-gallery" class="w-full py-2.5 px-4 rounded-full bg-burgundy-surface/90 hover:bg-burgundy-surface border border-burgundy-soft/25 text-on-burgundy font-label text-label-md text-center transition-colors">
+                  اکسپلور نمونه‌کارها
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Drawer -->
+      <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-border-soft bg-surface shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-3">
+          <!-- Mobile Categories Accordion -->
+          <div class="rounded-xl border border-border-soft bg-blush-surface/60 overflow-hidden">
+            <button type="button" id="mobile-cats-toggle" aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between text-right font-label text-label-lg text-on-surface">
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">grid_view</span>
+                <span>دسته‌بندی‌ها</span>
+              </span>
+              <span class="material-symbols-outlined text-primary text-title-md transition-transform duration-150" id="mobile-cats-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <div id="mobile-cats-list" class="hidden border-t border-border-soft bg-surface p-3 grid grid-cols-2 gap-2">
+              <a href="./salon.html?cat=hair#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">content_cut</span>
+                <span>خدمات مو</span>
+              </a>
+              <a href="./salon.html?cat=nails#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">back_hand</span>
+                <span>خدمات ناخن</span>
+              </a>
+              <a href="./salon.html?cat=lashes#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">visibility</span>
+                <span>مژه و ابرو</span>
+              </a>
+              <a href="./salon.html?cat=makeup#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">brush</span>
+                <span>میکاپ و گریم</span>
+              </a>
+              <a href="./salon.html?cat=skincare#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">spa</span>
+                <span>پوست و زیبایی</span>
+              </a>
+              <a href="./salon.html?cat=makeup#services-booking" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">diamond</span>
+                <span>ویژه عروس</span>
+              </a>
+              <a href="./salon.html?cat=all#services-booking" class="col-span-2 flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">auto_awesome</span>
+                <span>خدمات عمومی و همه دسته‌بندی‌ها</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Other 3 Nav Links -->
+          <a href="./salon.html#portfolio-gallery" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">photo_library</span>
+            <span>اکسپلور نمونه‌کارها</span>
+          </a>
+          <a href="./salons.html?view=map" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">map</span>
+            <span>نقشه سالن‌ها</span>
+          </a>
+          <a href="./index.html#journal" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">menu_book</span>
+            <span>مجله زیبایی</span>
+          </a>
+
+          <!-- Mobile Actions -->
+          <div class="pt-3 border-t border-border-soft grid grid-cols-2 gap-2.5">
+            <a href="./for-salons.html" class="py-2.5 px-3 rounded-full border border-primary text-primary hover:bg-primary-soft font-label text-label-md text-center transition-colors">
+              ثبت رایگان سالن
+            </a>
+            <button type="button" data-auth-trigger class="py-2.5 px-3 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md text-center transition-colors shadow-sm">
+              ورود / ثبت‌نام
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Luxury AI Beauty Studio Split Workspace -->
+    <main class="studio-main">
+      <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+      <section id="assistant-studio" aria-label="استودیوی دستیار هوشمند زیبایی تایمام">
+
+        <!-- Right Sidebar: Context Filters, Saved Inspirations & Quick History -->
+        <aside class="studio-sidebar" id="studioSidebar" aria-label="تنظیمات و الهام‌های ذخیره‌شده">
+          <div class="sidebar-mobile-head">
+            <strong>استودیوی فیلتر و الهام‌ها</strong>
+            <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="بستن پنل">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- C. Quick History / New Chat -->
+          <div class="sidebar-section no-border">
+            <button type="button" class="new-chat-btn" id="newChatBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>+ گفتگوی جدید</span>
+            </button>
+          </div>
+
+          <!-- A. Live Context Controls -->
+          <div class="sidebar-section">
+            <div class="sidebar-title-row">
+              <h2 class="sidebar-heading">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                <span>تنظیمات جست‌وجوی دستیار</span>
+              </h2>
+            </div>
+
+            <div>
+              <label for="studioCitySelect" class="filter-label">شهر موردنظر</label>
+              <select id="studioCitySelect" class="studio-select">
+                <option value="همه شهرها">همه شهرها</option>
+                <option value="کرج">کرج</option>
+                <option value="تهران">تهران</option>
+                <option value="مشهد">مشهد</option>
+                <option value="اصفهان">اصفهان</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="filter-label">تمرکز خدمت زیبایی</span>
+              <div class="pill-group" id="serviceFilterPills" role="group" aria-label="فیلتر خدمت زیبایی">
+                <button type="button" class="ctx-pill active" data-service="all">همه</button>
+                <button type="button" class="ctx-pill" data-service="hair">مو و رنگ</button>
+                <button type="button" class="ctx-pill" data-service="nails">ناخن</button>
+                <button type="button" class="ctx-pill" data-service="makeup">میکاپ و عروس</button>
+                <button type="button" class="ctx-pill" data-service="skin">پوست و فیشیال</button>
+                <button type="button" class="ctx-pill" data-service="lashes">ابرو و مژه</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="filter-label">بازه بودجه</span>
+              <div class="budget-grid" id="budgetFilterPills" role="group" aria-label="انتخاب سطح بودجه">
+                <button type="button" class="budget-pill active" data-budget="all">همه</button>
+                <button type="button" class="budget-pill" data-budget="اقتصادی">اقتصادی</button>
+                <button type="button" class="budget-pill" data-budget="متوسط">متوسط</button>
+                <button type="button" class="budget-pill" data-budget="VIP">VIP</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- B. Saved Shortlist -->
+          <div class="sidebar-section">
+            <div class="sidebar-title-row">
+              <h2 class="sidebar-heading">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>الهام‌های ذخیره‌شده</span>
+              </h2>
+              <span class="sidebar-badge" id="savedCountBadge">۰ مورد</span>
+            </div>
+            <div class="saved-list" id="savedShortlistContainer">
+              <div class="saved-empty">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>هنوز نمونه‌کاری ذخیره نشده. روی قلب هر نمونه‌کار کلیک کن تا این‌جا جمع بشن.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- C. Quick Starter Topics -->
+          <div class="sidebar-section">
+            <div class="sidebar-title-row">
+              <h2 class="sidebar-heading">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>شروع سریع گفتگو</span>
+              </h2>
+            </div>
+            <div class="history-list" id="quickHistoryList">
+              <button type="button" class="history-btn" data-quick-prompt="بالیاژ کاراملی مناسب پوست گندمی در کرج">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+                <span>بالیاژ کاراملی مناسب پوست گندمی</span>
+              </button>
+              <button type="button" class="history-btn" data-quick-prompt="طراحی ناخن شیری با فرنچ ظریف و مینیمال">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+                <span>ناخن شیری با فرنچ ظریف</span>
+              </button>
+              <button type="button" class="history-btn" data-quick-prompt="میکاپ عروس لایت و نچرال در جهانشهر">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+                <span>میکاپ عروس لایت در جهانشهر</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Left Main Interactive Chat Canvas -->
+        <div class="studio-canvas">
+          <!-- Top Canvas Status & Active Context Indicator -->
+          <div class="canvas-topbar">
+            <div class="canvas-brand">
+              <span class="canvas-status-dot" aria-hidden="true"></span>
+              <div>
+                <div class="canvas-brand-title">دستیار هوشمند زیبایی تایمام</div>
+                <div class="canvas-brand-sub">تحلیل بصری سبک، رنگ و تطبیق با نمونه‌کارهای واقعی</div>
+              </div>
+            </div>
+
+            <div class="canvas-topbar-actions">
+              <div class="context-indicator" id="activeContextBar" aria-live="polite">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span id="activeContextText">فیلتر: همه شهرها · همه خدمات</span>
+              </div>
+
+              <button type="button" class="mobile-sidebar-trigger" id="mobileSidebarBtn" aria-controls="studioSidebar" aria-expanded="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                <span>فیلترها و ذخیره‌ها</span>
+                <span class="sidebar-badge" id="mobileSavedBadge">۰</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Scrollable Chat Body -->
+          <div class="studio-scroll" id="studioScrollArea">
+
+            <!-- A. Welcome State (before first message) -->
+            <div class="welcome-stage" id="welcomeStage">
+              <!-- Signature 3D Glassmorphic AI Beauty Orb -->
+              <div class="orb-showcase" id="orbShowcase" aria-hidden="true">
+                <span class="orb-ring"></span>
+                <span class="orb-ring ring-2"></span>
+                <span class="orb-ring ring-3"></span>
+                <div class="orb-core-wrap" id="orbCoreParallax">
+                  <div class="orb-sphere">
+                    <div class="orb-glass-shell">
+                      <svg class="orb-prism-svg" viewBox="0 0 64 64" fill="none">
+                        <defs>
+                          <linearGradient id="orbRoseGold" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="55%" stop-color="#FFD9E2"/>
+                            <stop offset="100%" stop-color="#E8A4B8"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M32 7L38.2 25.8L57 32L38.2 38.2L32 57L25.8 38.2L7 32L25.8 25.8L32 7Z" fill="url(#orbRoseGold)" fill-opacity="0.95"/>
+                        <path d="M32 14L35.5 28.5L50 32L35.5 35.5L32 50L28.5 35.5L14 32L28.5 28.5L32 14Z" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.2"/>
+                        <circle cx="32" cy="32" r="4.5" fill="#FFF7FA"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <span class="orb-sparkle sp-1">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+                </span>
+                <span class="orb-sparkle sp-2">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+                </span>
+                <span class="orb-sparkle sp-3">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>
+                </span>
+              </div>
+
+              <div class="welcome-copy">
+                <h1>چی تو ذهنته؟ برام بنویس یا عکسش رو بفرست.</h1>
+                <p>دستیار هوشمند تایمام سبک، رنگ و بافت موردنظرت رو تحلیل می‌کنه و نزدیک‌ترین نمونه‌کارهای واقعی سالن‌ها رو بهت نشون می‌ده.</p>
+              </div>
+
+              <!-- Interactive Visual Search Strip -->
+              <div class="visual-strip-box">
+                <div class="visual-strip-label">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span>تست فوری با عکس الهام آماده</span>
+                </div>
+                <div class="visual-strip-grid">
+                  <button type="button" class="visual-preset-card" data-preset-img="./images/hair-balayage.webp" data-preset-label="بالیاژ کاراملی طبیعی" data-preset-prompt="یه مدل مشابه این عکس بالیاژ کاراملی طبیعی می‌خوام">
+                    <div class="visual-preset-img-wrap">
+                      <img src="./images/hair-balayage.webp" alt="بالیاژ کاراملی طبیعی">
+                    </div>
+                    <span class="title">بالیاژ کاراملی طبیعی</span>
+                  </button>
+
+                  <button type="button" class="visual-preset-card" data-preset-img="./images/nail-art.webp" data-preset-label="ناخن شیری با فرنچ ظریف" data-preset-prompt="طراحی ناخن شیری با فرنچ ظریف مشابه این عکس می‌خوام">
+                    <div class="visual-preset-img-wrap">
+                      <img src="./images/nail-art.webp" alt="ناخن شیری با فرنچ ظریف">
+                    </div>
+                    <span class="title">ناخن شیری با فرنچ ظریف</span>
+                  </button>
+
+                  <button type="button" class="visual-preset-card" data-preset-img="./images/bridal-makeup.webp" data-preset-label="میکاپ عروس لایت" data-preset-prompt="سبک میکاپ عروس لایت و نچرال دقیقاً مثل این عکس">
+                    <div class="visual-preset-img-wrap">
+                      <img src="./images/bridal-makeup.webp" alt="میکاپ عروس لایت">
+                    </div>
+                    <span class="title">میکاپ عروس لایت</span>
+                  </button>
+
+                  <button type="button" class="visual-preset-card" data-preset-img="./images/facial-skincare.webp" data-preset-label="فیشیال و پاکسازی پوست" data-preset-prompt="پاکسازی تخصصی و فیشیال پوست مشابه این سرویس">
+                    <div class="visual-preset-img-wrap">
+                      <img src="./images/facial-skincare.webp" alt="فیشیال و پاکسازی پوست">
+                    </div>
+                    <span class="title">فیشیال و پاکسازی پوست</span>
+                  </button>
+
+                  <button type="button" class="visual-upload-card" id="welcomeUploadTrigger">
+                    <span class="visual-upload-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </span>
+                    <span>آپلود عکس از گالری</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4 Clickable Text Prompt Chips -->
+              <div class="welcome-prompts" role="group" aria-label="پیشنهادهای آماده گفتگو">
+                <button type="button" class="welcome-prompt-chip" data-text-prompt="یه بالیاژ طبیعی می‌خوام که به پوست گندمی بیاد در کرج">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+                  <span>یه بالیاژ طبیعی می‌خوام که به پوست گندمی بیاد در کرج</span>
+                </button>
+                <button type="button" class="welcome-prompt-chip" data-text-prompt="کاشت ناخن ظریف و مینیمال برای مهمانی">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+                  <span>کاشت ناخن ظریف و مینیمال برای مهمانی</span>
+                </button>
+                <button type="button" class="welcome-prompt-chip" data-text-prompt="بهترین سالن میکاپ عروس در جهانشهر یا عظیمیه">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+                  <span>بهترین سالن میکاپ عروس در جهانشهر یا عظیمیه</span>
+                </button>
+                <button type="button" class="welcome-prompt-chip" data-text-prompt="پاکسازی و آبرسانی پوست حساس">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+                  <span>پاکسازی و آبرسانی پوست حساس</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- B. Live Rich Conversation Thread -->
+            <div class="chat-thread" id="chatThread" hidden aria-live="polite"></div>
+
+          </div>
+
+          <!-- 4. Elevated Glassmorphic Composer Bar (Sticky Bottom) -->
+          <div class="composer-dock">
+            <div class="composer-card">
+              <div class="composer-preview-bar" id="composerPreviewBar" hidden>
+                <div class="upload-preview-chip" id="uploadPreviewChip" hidden>
+                  <img id="uploadPreviewImg" src="" alt="پیش‌نمایش عکس انتخاب‌شده">
+                  <span id="uploadPreviewName">تصویر الهام آماده ارسال</span>
+                  <button type="button" class="upload-remove-btn" id="uploadRemoveBtn" aria-label="حذف تصویر">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                  </button>
+                </div>
+                <div class="voice-wave-pill" id="voiceWavePill" hidden>
+                  <span class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span>در حال شنیدن صدای شما...</span>
+                </div>
+              </div>
+
+              <div class="composer-row">
+                <input type="file" id="studioFileInput" accept="image/*" hidden>
+
+                <button type="button" class="composer-icon-btn" id="composerUploadBtn" title="آپلود عکس الهام" aria-label="آپلود عکس الهام">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </button>
+
+                <button type="button" class="composer-icon-btn" id="studioVoiceBtn" title="جست‌وجوی صوتی (دمو)" aria-label="جست‌وجوی صوتی">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                </button>
+
+                <textarea id="studioInput" class="composer-textarea" rows="1" placeholder="سبک، رنگ مو، مدل ناخن یا محله موردنظرت رو بنویس..."></textarea>
+
+                <button type="button" class="composer-send-btn" id="studioSendBtn" aria-label="ارسال پیام">
+                  <span>ارسال</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- 5. Unified Timeam Deep Burgundy Footer (Exact Copy from salon.html) -->
+    <footer class="relative overflow-hidden bg-burgundy text-on-burgundy pb-10">
+      <svg class="absolute right-0 bottom-0 w-96 h-96 text-on-burgundy opacity-5 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+        <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+        <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+        <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-gutter-xl pt-12 relative z-10 flex flex-col gap-12">
+        <!-- Top Brand + B2B Promo Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pb-10 border-b border-burgundy-soft/20">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="17" class="fill-burgundy-surface stroke-burgundy-soft/30" stroke-width="1.5"></circle>
+                <path d="M18 8C19.8 11.2 21.5 13 18 17C14.5 13 16.2 11.2 18 8Z" class="fill-surface"></path>
+                <path d="M18 28C16.2 24.8 14.5 23 18 19C21.5 23 19.8 24.8 18 28Z" class="fill-surface"></path>
+                <path d="M8 18C11.2 16.2 13 14.5 17 18C13 21.5 11.2 19.8 8 18Z" class="fill-burgundy-soft"></path>
+                <path d="M28 18C24.8 19.8 23 21.5 19 18C23 14.5 24.8 16.2 28 18Z" class="fill-burgundy-soft"></path>
+                <circle cx="18" cy="18" r="2.2" class="fill-primary"></circle>
+              </svg>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-burgundy">تایمام (Timeam)</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft max-w-prose text-pretty">
+              پلتفرم هوشمند رزرو آنلاین خدمات زیبایی و مدیریت یکپارچه سالن‌ها؛ پلی مطمئن میان مراجعان و برترین متخصصان زیبایی.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-on-burgundy-surface border border-burgundy-soft/20">
+                <span data-design-text-token="label-md" class="font-label text-label-md">تهران</span>
+              </span>
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-on-burgundy-surface border border-burgundy-soft/20">
+                <span data-design-text-token="label-md" class="font-label text-label-md">کرج</span>
+              </span>
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-burgundy-soft border border-burgundy-soft/20 inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">support_agent</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">پشتیبانی شنبه تا پنج‌شنبه ۹ تا ۱۸</span>
+              </span>
+            </div>
+            <!-- Crisp Social Icons -->
+            <div class="flex items-center gap-2.5 pt-1">
+              <a href="./index.html#for-salons" aria-label="اینستاگرام تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="./index.html#for-salons" aria-label="تلگرام تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13"></path>
+                  <path d="M22 2L15 22l-4-9-9-4 20-7z"></path>
+                </svg>
+              </a>
+              <a href="./salon.html#direct-contact" aria-label="واتساپ تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-burgundy-surface/90 border border-burgundy-soft/25 rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy-surface">
+                  سالنت رو هوشمند کن؛ ۲ ماه اول رایگان.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft text-pretty">
+                  نوبت‌دهی آنلاین، ربات هوش مصنوعی اینستاگرام، مدیریت بیعانه و گزارش‌گیری هوشمند — همه در یک پنل.
+                </p>
+              </div>
+              <a href="./for-salons.html#pricing" class="self-start px-gutter-lg py-2.5 rounded-full bg-surface text-burgundy hover:bg-primary-soft transition-colors shrink-0 shadow-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">امکانات و پلن‌ها</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle 5-Column Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-xl items-start">
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">خدمات</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./salon.html?cat=hair#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">خدمات مو</span></a></li>
+              <li><a href="./salon.html?cat=nails#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">خدمات ناخن</span></a></li>
+              <li><a href="./salon.html?cat=lashes#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مژه و ابرو</span></a></li>
+              <li><a href="./salon.html?cat=makeup#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">میکاپ و عروس</span></a></li>
+              <li><a href="./salon.html?cat=skincare#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">پاکسازی پوست</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">تایمام</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./salons.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مشاهده همه سالن‌ها</span></a></li>
+              <li><a href="./salon.html#portfolio-gallery" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">اکسپلور نمونه‌کارها</span></a></li>
+              <li><a href="./index.html#journal" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مجله زیبایی</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">درباره ما</span></a></li>
+              <li><a href="./salon.html#direct-contact" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">تماس با ما</span></a></li>
+              <li><a href="./for-salons.html#faq" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">سوالات متداول</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">سالن‌ها</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./for-salons.html#all-features" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">امکانات پنل</span></a></li>
+              <li><a href="./for-salons.html#ig-assistant" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">ربات هوش مصنوعی اینستاگرام</span></a></li>
+              <li><a href="./for-salons.html#pricing" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">پلن‌ها و قیمت</span></a></li>
+              <li><a href="./for-salons.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">ورود به پنل کسب‌وکار</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">حساب و قوانین</h4>
+            <ul class="flex flex-col gap-2">
+              <li><button type="button" data-auth-trigger class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy text-right"><span data-design-text-token="body-md">ورود / ثبت‌نام</span></button></li>
+              <li><a href="./salon.html#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">نوبت‌های من</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">قوانین و مقررات</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">حریم خصوصی</span></a></li>
+            </ul>
+          </div>
+
+          <!-- E-Namad Trust Seal Box -->
+          <div class="col-span-2 md:col-span-1 bg-surface rounded-lg p-gutter-md flex flex-col items-center justify-center text-center gap-2 text-on-surface">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">نماد اعتماد الکترونیکی</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">تأییدشده اینماد</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-burgundy-soft/20 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-burgundy-soft">
+            © ۱۴۰۵ تایمام — تمامی حقوق محفوظ است.
+          </p>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-burgundy-soft">
+            ساخته‌شده با <span class="text-rose-light" aria-hidden="true">♥</span> برای زیبایی شما
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Consistent Timeam Lightbox Modal -->
+  <div aria-hidden="true" aria-modal="true" class="explore-lightbox" hidden id="studio-lightbox" role="dialog" aria-label="پیش‌نمایش نمونه‌کار">
+    <div class="lb-dialog">
+      <div class="lb-topbar">
+        <span class="lb-salon-pill" id="lbSalonPill">آتلیه مو رخ‌نگار</span>
+        <span class="lb-counter" id="lbCounter">۱ از ۳</span>
+        <button type="button" class="lb-close" id="lbCloseBtn" aria-label="بستن پیش‌نمایش">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="lb-stage">
+        <button type="button" class="lb-nav prev" id="lbPrevBtn" aria-label="نمونه قبلی">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <img id="lbImage" src="./images/hair-balayage.webp" alt="نمونه‌کار زیبایی تایمام">
+        <button type="button" class="lb-nav next" id="lbNextBtn" aria-label="نمونه بعدی">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+      </div>
+      <div class="lb-bottom">
+        <div class="lb-bottom-meta">
+          <strong class="lb-bottom-title" id="lbBottomTitle">آتلیه مو رخ‌نگار</strong>
+          <span class="lb-bottom-city" id="lbBottomCity">کرج، گوهردشت</span>
+        </div>
+        <a class="lb-profile-btn" id="lbProfileBtn" href="./salon.html">مشاهده پروفایل</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./mvp.js?v=15"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    /* ===== 1. Verified Timeam Local Portfolio Dataset ===== */
+    var WORKS_CATALOG = [
+      {
+        id: 'w-balayage-rokh',
+        category: 'hair',
+        title: 'بالیاژ کاراملی روسی روی پایه طبیعی',
+        salon: 'آتلیه مو رخ‌نگار',
+        city: 'کرج',
+        area: 'گوهردشت',
+        budget: 'VIP',
+        rating: '۵.۰',
+        match: 98,
+        img: './images/hair-balayage.webp',
+        tags: ['بالیاژ روسی', 'تناژ کاراملی', 'احیای مو'],
+        keywords: 'مو رنگ بالیاژ آمبره کاراملی شکلاتی گندمی لایت لولایت',
+        url: './salon.html'
+      },
+      {
+        id: 'w-keratin-somayeh',
+        category: 'hair',
+        title: 'هایلایت عسلی و پروتئین‌تراپی ابریشمی',
+        salon: 'سالن زیبایی سمیه بانو',
+        city: 'کرج',
+        area: 'جهانشهر',
+        budget: 'متوسط',
+        rating: '۵.۰',
+        match: 95,
+        img: './images/salon-hero.webp',
+        tags: ['رنگ و لایت', 'پروتئین‌تراپی', 'بدون آسیب'],
+        keywords: 'مو رنگ عسلی بالیاژ کراتین احیا جهانشهر پوست گندمی',
+        url: './salon.html'
+      },
+      {
+        id: 'w-keratin-tara',
+        category: 'hair',
+        title: 'کراتینه سرد و احیای تخصصی موی آسیب‌دیده',
+        salon: 'آکادمی زیبایی تارا',
+        city: 'کرج',
+        area: 'مهرشهر',
+        budget: 'اقتصادی',
+        rating: '۴.۹',
+        match: 92,
+        img: './images/hair-keratin.webp',
+        tags: ['کراتین سرد', 'بوتاکس مو', 'درخشش'],
+        keywords: 'مو کراتین احیا صافی بوتاکس مهرشهر رنگ',
+        url: './salon.html'
+      },
+      {
+        id: 'w-balayage-tehran',
+        category: 'hair',
+        title: 'آمبره گرم و براشینگ ژورنالی',
+        salon: 'آتلیه زیبایی رز آبی',
+        city: 'تهران',
+        area: 'سعادت‌آباد',
+        budget: 'VIP',
+        rating: '۵.۰',
+        match: 96,
+        img: './images/hair-balayage.webp',
+        tags: ['آمبره گرم', 'تکنیک اروپایی', 'تثبیت رنگ'],
+        keywords: 'مو بالیاژ آمبره تهران سعادت آباد کاراملی گندمی',
+        url: './salon.html'
+      },
+      {
+        id: 'w-hair-mashhad',
+        category: 'hair',
+        title: 'رنگساژ شکلاتی گرم و هیرتراپی',
+        salon: 'استودیو تخصصی الینا',
+        city: 'مشهد',
+        area: 'احمدآباد',
+        budget: 'متوسط',
+        rating: '۴.۸',
+        match: 93,
+        img: './images/hair-keratin.webp',
+        tags: ['رنگساژ شکلاتی', 'آبرسانی مو', 'اولاپلکس'],
+        keywords: 'مو رنگ شکلاتی بالیاژ مشهد احمدآباد',
+        url: './salon.html'
+      },
+      {
+        id: 'w-nail-mahoor',
+        category: 'nails',
+        title: 'کاشت ژل شیری با فرنچ مینی‌مال',
+        salon: 'استودیو ناخن ماهور',
+        city: 'کرج',
+        area: 'عظیمیه',
+        budget: 'متوسط',
+        rating: '۴.۹',
+        match: 97,
+        img: './images/nail-art.webp',
+        tags: ['فرنچ شیری', 'ژلیش ظریف', 'مانیکور روسی'],
+        keywords: 'ناخن کاشت ژل فرنچ شیری مینیمال ظریف مهمانی عظیمیه',
+        url: './salon.html'
+      },
+      {
+        id: 'w-nail-parnian',
+        category: 'nails',
+        title: 'لمینت ناخن نود و دیزاین مرواریدی',
+        salon: 'سالن زیبایی پرنیان',
+        city: 'کرج',
+        area: 'گوهردشت',
+        budget: 'اقتصادی',
+        rating: '۴.۹',
+        match: 94,
+        img: './images/salon-interior-2.webp',
+        tags: ['لمینت استحکام‌بخش', 'رنگ نود', 'طراحی ظریف'],
+        keywords: 'ناخن لمینت ژلیش نود ظریف مینیمال مهمانی گوهردشت',
+        url: './salon.html'
+      },
+      {
+        id: 'w-nail-jordan',
+        category: 'nails',
+        title: 'کاشت پلی‌ژل کروم صدفی و بیبی‌بومر',
+        salon: 'استودیو ماهور جردن',
+        city: 'تهران',
+        area: 'جردن',
+        budget: 'VIP',
+        rating: '۴.۹',
+        match: 95,
+        img: './images/nail-art.webp',
+        tags: ['بیبی‌بومر', 'کروم صدفی', 'مقاوم'],
+        keywords: 'ناخن کاشت کروم صدفی شیری تهران جردن مهمانی',
+        url: './salon.html'
+      },
+      {
+        id: 'w-makeup-paransa',
+        category: 'makeup',
+        title: 'میکاپ عروس لایت و پوست شیشه‌ای',
+        salon: 'سالن عروس پرنسا',
+        city: 'کرج',
+        area: 'جهانشهر',
+        budget: 'VIP',
+        rating: '۵.۰',
+        match: 98,
+        img: './images/bridal-makeup.webp',
+        tags: ['میکاپ لایت', 'پوست مخملی', 'ضدآب'],
+        keywords: 'میکاپ عروس لایت نچرال گریم شینیون جهانشهر عظیمیه',
+        url: './salon.html'
+      },
+      {
+        id: 'w-makeup-azimiyeh',
+        category: 'makeup',
+        title: 'میکاپ اروپایی و شینیون خطی مدرن',
+        salon: 'عمارت زیبایی پرنیان',
+        city: 'کرج',
+        area: 'عظیمیه',
+        budget: 'متوسط',
+        rating: '۴.۹',
+        match: 94,
+        img: './images/salon-hero.webp',
+        tags: ['سبک اروپایی', 'مژه طبیعی', 'شینیون باز'],
+        keywords: 'میکاپ عروس مهمانی شینیون عظیمیه جهانشهر',
+        url: './salon.html'
+      },
+      {
+        id: 'w-makeup-zaferanieh',
+        category: 'makeup',
+        title: 'پکیج تخصصی VIP عروس و کانتورینگ ملایم',
+        salon: 'عمارت عروس زعفرانیه',
+        city: 'تهران',
+        area: 'زعفرانیه',
+        budget: 'VIP',
+        rating: '۵.۰',
+        match: 97,
+        img: './images/bridal-makeup.webp',
+        tags: ['گریم VIP', 'پوست درخشان', 'ضدتعریق'],
+        keywords: 'میکاپ عروس تهران زعفرانیه گریم تخصصی',
+        url: './salon.html'
+      },
+      {
+        id: 'w-makeup-isfahan',
+        category: 'makeup',
+        title: 'میکاپ ملایم نچرال و استایل مو',
+        salon: 'استودیو زیبایی ترمه',
+        city: 'اصفهان',
+        area: 'مرداویج',
+        budget: 'متوسط',
+        rating: '۵.۰',
+        match: 93,
+        img: './images/bridal-makeup.webp',
+        tags: ['میکاپ نچرال', 'شینیون کلاسیک', 'اصفهان'],
+        keywords: 'میکاپ عروس اصفهان مرداویج لایت',
+        url: './salon.html'
+      },
+      {
+        id: 'w-skin-rozsefid',
+        category: 'skin',
+        title: 'فیشیال تخصصی پوست حساس و هیدرودرمی',
+        salon: 'کلینیک زیبایی رز سفید',
+        city: 'کرج',
+        area: 'مهرشهر',
+        budget: 'متوسط',
+        rating: '۴.۹',
+        match: 97,
+        img: './images/facial-skincare.webp',
+        tags: ['پوست حساس', 'آبرسانی عمقی', 'اکسیژن‌تراپی'],
+        keywords: 'پوست فیشیال پاکسازی آبرسانی حساس هیدرودرمی مهرشهر',
+        url: './salon.html'
+      },
+      {
+        id: 'w-skin-ava',
+        category: 'skin',
+        title: 'پاکسازی چندمرحله‌ای با دستگاه هیدرافیشیال',
+        salon: 'مرکز زیبایی آوا',
+        city: 'مشهد',
+        area: 'وکیل‌آباد',
+        budget: 'VIP',
+        rating: '۴.۹',
+        match: 95,
+        img: './images/laser-clinic.webp',
+        tags: ['هیدرافیشیال', 'رفع التهاب', 'پاکسازی منافذ'],
+        keywords: 'پوست فیشیال پاکسازی لیزر آبرسانی مشهد وکیل آباد',
+        url: './salon.html'
+      },
+      {
+        id: 'w-skin-vanak',
+        category: 'skin',
+        title: 'روتین درمانی آرام‌بخش و ماسک کلاژن',
+        salon: 'خانه زیبایی ونک',
+        city: 'تهران',
+        area: 'ونک',
+        budget: 'اقتصادی',
+        rating: '۴.۹',
+        match: 92,
+        img: './images/facial-skincare.webp',
+        tags: ['ماسک کلاژن', 'پوست حساس', 'التیام‌بخش'],
+        keywords: 'پوست فیشیال پاکسازی آبرسانی تهران ونک حساس',
+        url: './salon.html'
+      },
+      {
+        id: 'w-lash-parnian',
+        category: 'lashes',
+        title: 'لیفت و لمینت ابرو و مژه با کراتین',
+        salon: 'استودیو مژه و ابرو پرنیان',
+        city: 'کرج',
+        area: 'عظیمیه',
+        budget: 'اقتصادی',
+        rating: '۴.۸',
+        match: 96,
+        img: './images/lash-brow.webp',
+        tags: ['لیفت ابرو', 'لمینت مژه', 'حالت طبیعی'],
+        keywords: 'ابرو مژه لیفت لمینت اکستنشن والیوم عظیمیه',
+        url: './salon.html'
+      },
+      {
+        id: 'w-lash-elham',
+        category: 'lashes',
+        title: 'اکستنشن اسپایکی نچرال و قرینه‌سازی ابرو',
+        salon: 'خانه زیبایی ونک',
+        city: 'تهران',
+        area: 'ونک',
+        budget: 'متوسط',
+        rating: '۴.۹',
+        match: 94,
+        img: './images/specialist-elham.webp',
+        tags: ['اسپایکی نچرال', 'طراحی ابرو', 'سبک و ماندگار'],
+        keywords: 'مژه ابرو اکستنشن میکروبلیدینگ تهران ونک',
+        url: './salon.html'
+      }
+    ];
+
+    var INTENT_PROFILES = {
+      hair: {
+        label: 'مو و رنگ',
+        consult: 'بر اساس سلیقه‌ات، ترکیب پایه تیره با هایلایت‌های کاراملی و عسلی گرم بهترین هماهنگی را با پوست گندمی دارد و رشد ریشه را بسیار طبیعی نشان می‌دهد. این ۳ نمونه‌کار واقعی بیشترین تطابق را با درخواست شما دارند:',
+        visualConsult: 'در تحلیل تصویر ارسالی، تکنیک بالیاژ نرم با گذار رنگی بدون خط‌افتادگی و تناژ کاراملی گرم شناسایی شد. این سالن‌ها دقیقاً نمونه‌کارهای مشابه و واقعی ثبت کرده‌اند:',
+        chips: [
+          'سبک: بالیاژ روسی / آمبره نرم',
+          'تناژ: کاراملی و عسلی گرم',
+          'زمان تقریبی: ۳ تا ۴ ساعت',
+          'نگهداری: شامپو بدون سولفات'
+        ],
+        followups: [
+          { type: 'prompt', label: 'فقط سالن‌های کرج رو نشون بده', cityLock: 'کرج' },
+          { type: 'prompt', label: 'نمونه‌کارهای مشابه بیشتر', prompt: 'مدل‌های احیا و لایت ملایم مو بیشتر نشون بده' },
+          { type: 'map', label: 'نمایش این سالن‌ها روی نقشه' }
+        ]
+      },
+      nails: {
+        label: 'ناخن',
+        consult: 'برای استایل ظریف و مینیمال مهمانی، بیس شیری شفاف (Milky White) همراه با خط فرنچ باریک و فرم بادامی کوتاه بسیار شیک و ماندگار است. این نمونه‌کارها دقیقاً همین ظرافت را دارند:',
+        visualConsult: 'تصویر شما دارای بافت ژلیش شیری نیمه‌شفاف و مانیکور روسی تمیز با خط فرنچ ظریف است. نزدیک‌ترین سالن‌های متخصص ناخن در تایمام:',
+        chips: [
+          'سبک: مینیمال و مانیکور روسی',
+          'رنگ: شیری شفاف و فرنچ ظریف',
+          'زمان تقریبی: ۹۰ تا ۱۱۰ دقیقه',
+          'ماندگاری: ۳ تا ۴ هفته'
+        ],
+        followups: [
+          { type: 'prompt', label: 'فقط سالن‌های کرج رو نشون بده', cityLock: 'کرج' },
+          { type: 'prompt', label: 'نمونه‌کارهای مشابه بیشتر', prompt: 'مدل‌های ناخن نود و کروم ظریف بیشتر نشون بده' },
+          { type: 'map', label: 'نمایش این سالن‌ها روی نقشه' }
+        ]
+      },
+      makeup: {
+        label: 'میکاپ و عروس',
+        consult: 'برای میکاپ عروس لایت و نچرال، تمرکز روی پوست‌سازی مخملی و سبک، کانتورینگ ملایم و ماندگاری ۱۲ ساعته است تا چهره در نور طبیعی و عکاسی بسیار زنده بماند. برترین سالن‌های منطبق با سلیقه‌ات:',
+        visualConsult: 'الگوی چهره و رنگ در این تصویر بر پایه میکاپ لایت اروپایی، سایه گرم محو و پوست درخشان است. سالن‌های زیر بهترین نمونه‌کارهای مشابه را دارند:',
+        chips: [
+          'سبک: میکاپ لایت اروپایی',
+          'بافت پوست: مخملی و نیمه‌مات',
+          'زمان تقریبی: ۲.۵ تا ۳.۵ ساعت',
+          'ماندگاری: ۱۲ ساعته و ضدتعریق'
+        ],
+        followups: [
+          { type: 'prompt', label: 'فقط سالن‌های کرج رو نشون بده', cityLock: 'کرج' },
+          { type: 'prompt', label: 'نمونه‌کارهای مشابه بیشتر', prompt: 'نمونه‌کارهای بیشتر از شینیون و میکاپ عروس' },
+          { type: 'map', label: 'نمایش این سالن‌ها روی نقشه' }
+        ]
+      },
+      skin: {
+        label: 'پوست و فیشیال',
+        consult: 'برای پوست‌های حساس، فیشیال چندمرحله‌ای بدون لایه‌بردارهای تهاجمی همراه با سرم‌های هیالورونیک اسید، اکسیژن‌تراپی و ماسک‌های التیام‌بخش بهترین نتیجه و شفافیت را می‌سازد:',
+        visualConsult: 'بررسی نیاز بصری، تمرکز بر آبرسانی عمیق لایه اپیدرم، تخلیه ملایم منافذ و بازیابی درخشش طبیعی پوست است. مراکز تخصصی زیر با این سرویس تطابق دارند:',
+        chips: [
+          'تکنیک: هیدرودرمی و اکسیژن‌تراپی',
+          'مناسب: پوست حساس و کم‌آب',
+          'زمان تقریبی: ۶۰ تا ۷۵ دقیقه',
+          'دوره نقاهت: بدون التهاب'
+        ],
+        followups: [
+          { type: 'prompt', label: 'فقط سالن‌های کرج رو نشون بده', cityLock: 'کرج' },
+          { type: 'prompt', label: 'نمونه‌کارهای مشابه بیشتر', prompt: 'مراکز تخصصی پاکسازی و جوانسازی پوست بیشتر' },
+          { type: 'map', label: 'نمایش این سالن‌ها روی نقشه' }
+        ]
+      },
+      lashes: {
+        label: 'ابرو و مژه',
+        consult: 'اگر فرم طبیعی و مرتب را ترجیح می‌دهید، لیفت و لمینت کراتینه یا اکستنشن اسپایکی ظریف بدون سنگینی روی پلک بهترین انتخاب است. سالن‌های منتخب با بالاترین امتیاز:',
+        visualConsult: 'در این الهام، حالت لیفت طبیعی با تارهای منظم و زاویه باز در گوشه چشم دیده می‌شود. متخصصان ابرو و مژه پیشنهادی:',
+        chips: [
+          'سبک: نچرال و لیفت کراتینه',
+          'حالت: کشیده و منظم',
+          'زمان تقریبی: ۶۰ تا ۹۰ دقیقه',
+          'ماندگاری: ۵ تا ۶ هفته'
+        ],
+        followups: [
+          { type: 'prompt', label: 'فقط سالن‌های کرج رو نشون بده', cityLock: 'کرج' },
+          { type: 'prompt', label: 'نمونه‌کارهای مشابه بیشتر', prompt: 'نمونه‌کارهای لیفت ابرو و اکستنشن مژه بیشتر' },
+          { type: 'map', label: 'نمایش این سالن‌ها روی نقشه' }
+        ]
+      },
+      all: {
+        label: 'پیشنهاد جامع زیبایی',
+        consult: 'با توجه به درخواست شما، بهترین نمونه‌کارهای واقعی از سالن‌های تاییدشده تایمام را بر اساس امتیاز مشتریان و تطابق سبک آماده کردم:',
+        visualConsult: 'تصویر الهام شما تحلیل شد و از نظر تناژ رنگی، ظرافت اجرا و سبک زیبایی با برترین نمونه‌کارهای واقعی سالن‌های تایمام تطبیق داده شد:',
+        chips: [
+          'سبک: ترند و تخصصی ۱۴۰۵',
+          'استاندارد: سالن‌های احرازهویت‌شده',
+          'امکان رزرو: آنلاین و فوری',
+          'مشاوره: رایگان پیش از نوبت'
+        ],
+        followups: [
+          { type: 'prompt', label: 'فقط سالن‌های کرج رو نشون بده', cityLock: 'کرج' },
+          { type: 'prompt', label: 'نمونه‌کارهای مشابه بیشتر', prompt: 'بهترین نمونه‌کارهای بالیاژ و ناخن و میکاپ رو نشون بده' },
+          { type: 'map', label: 'نمایش این سالن‌ها روی نقشه' }
+        ]
+      }
+    };
+
+    var VOICE_DEMO_QUERIES = [
+      'یه بالیاژ کاراملی طبیعی می‌خوام در گوهردشت یا جهانشهر کرج',
+      'کاشت ناخن شیری با فرنچ ظریف و مانیکور روسی در عظیمیه',
+      'بهترین سالن میکاپ عروس لایت و پوست مخملی در کرج',
+      'فیشیال تخصصی و آبرسانی برای پوست حساس در مهرشهر'
+    ];
+
+    /* ===== 2. Studio State ===== */
+    var state = {
+      filters: {
+        city: 'همه شهرها',
+        service: 'all',
+        budget: 'all'
+      },
+      savedIds: [],
+      pendingImage: null, // { src, name }
+      conversationStarted: false,
+      turns: [], // { id, userText, userImg, intent, isVisual, moreOffset, rawMatches }
+      voiceTimer: null,
+      voiceIndex: 0,
+      lightboxItems: [],
+      lightboxIndex: 0
+    };
+
+    try {
+      var stored = JSON.parse(localStorage.getItem('timeam_ai_saved_works') || '[]');
+      if (Array.isArray(stored)) state.savedIds = stored;
+    } catch (e) {}
+
+    /* ===== 3. DOM References ===== */
+    var studioSidebar = document.getElementById('studioSidebar');
+    var sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    var mobileSidebarBtn = document.getElementById('mobileSidebarBtn');
+    var sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
+    var newChatBtn = document.getElementById('newChatBtn');
+
+    var citySelect = document.getElementById('studioCitySelect');
+    var servicePillsWrap = document.getElementById('serviceFilterPills');
+    var budgetPillsWrap = document.getElementById('budgetFilterPills');
+    var activeContextBar = document.getElementById('activeContextBar');
+    var activeContextText = document.getElementById('activeContextText');
+
+    var savedContainer = document.getElementById('savedShortlistContainer');
+    var savedCountBadge = document.getElementById('savedCountBadge');
+    var mobileSavedBadge = document.getElementById('mobileSavedBadge');
+
+    var welcomeStage = document.getElementById('welcomeStage');
+    var chatThread = document.getElementById('chatThread');
+    var studioScrollArea = document.getElementById('studioScrollArea');
+
+    var studioInput = document.getElementById('studioInput');
+    var studioFileInput = document.getElementById('studioFileInput');
+    var composerUploadBtn = document.getElementById('composerUploadBtn');
+    var welcomeUploadTrigger = document.getElementById('welcomeUploadTrigger');
+    var studioVoiceBtn = document.getElementById('studioVoiceBtn');
+    var studioSendBtn = document.getElementById('studioSendBtn');
+
+    var composerPreviewBar = document.getElementById('composerPreviewBar');
+    var uploadPreviewChip = document.getElementById('uploadPreviewChip');
+    var uploadPreviewImg = document.getElementById('uploadPreviewImg');
+    var uploadPreviewName = document.getElementById('uploadPreviewName');
+    var uploadRemoveBtn = document.getElementById('uploadRemoveBtn');
+    var voiceWavePill = document.getElementById('voiceWavePill');
+
+    /* Lightbox DOM */
+    var lightbox = document.getElementById('studio-lightbox');
+    var lbSalonPill = document.getElementById('lbSalonPill');
+    var lbCounter = document.getElementById('lbCounter');
+    var lbCloseBtn = document.getElementById('lbCloseBtn');
+    var lbPrevBtn = document.getElementById('lbPrevBtn');
+    var lbNextBtn = document.getElementById('lbNextBtn');
+    var lbImage = document.getElementById('lbImage');
+    var lbBottomTitle = document.getElementById('lbBottomTitle');
+    var lbBottomCity = document.getElementById('lbBottomCity');
+    var lbProfileBtn = document.getElementById('lbProfileBtn');
+
+    /* ===== 4. Helpers ===== */
+    function toFaDigits(num) {
+      var map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, function (d) { return map[Number(d)]; });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getWorkById(id) {
+      for (var i = 0; i < WORKS_CATALOG.length; i++) {
+        if (WORKS_CATALOG[i].id === id) return WORKS_CATALOG[i];
+      }
+      return null;
+    }
+
+    function persistSaved() {
+      try {
+        localStorage.setItem('timeam_ai_saved_works', JSON.stringify(state.savedIds));
+      } catch (e) {}
+    }
+
+    function detectIntent(text, imgSrc) {
+      var t = (text || '').toLowerCase();
+      if (/ناخن|فرنچ|کاشت|لمینت|ژلیش|مانیکور|پدیکور|شیری/.test(t)) return 'nails';
+      if (/بالیاژ|آمبره|رنگ|مو|لایت|کارامل|شکلاتی|کراتین|احیا|گندمی/.test(t)) return 'hair';
+      if (/میکاپ|عروس|آرایش|گریم|شینیون/.test(t)) return 'makeup';
+      if (/پوست|فیشیال|پاکسازی|آبرسانی|هیدرو|حساس|لیزر/.test(t)) return 'skin';
+      if (/مژه|ابرو|لیفت|اکستنشن|میکرو/.test(t)) return 'lashes';
+
+      if (imgSrc) {
+        if (imgSrc.indexOf('nail') !== -1) return 'nails';
+        if (imgSrc.indexOf('hair') !== -1) return 'hair';
+        if (imgSrc.indexOf('bridal') !== -1) return 'makeup';
+        if (imgSrc.indexOf('facial') !== -1 || imgSrc.indexOf('laser') !== -1) return 'skin';
+        if (imgSrc.indexOf('lash') !== -1) return 'lashes';
+      }
+
+      if (state.filters.service !== 'all') return state.filters.service;
+      return 'all';
+    }
+
+    function detectCityMention(text) {
+      var t = text || '';
+      if (t.indexOf('کرج') !== -1 || /جهانشهر|عظیمیه|گوهردشت|مهرشهر/.test(t)) return 'کرج';
+      if (t.indexOf('تهران') !== -1 || /سعادت|جردن|ونک|زعفرانیه/.test(t)) return 'تهران';
+      if (t.indexOf('مشهد') !== -1 || /وکیل|احمدآباد/.test(t)) return 'مشهد';
+      if (t.indexOf('اصفهان') !== -1 || /مرداویج/.test(t)) return 'اصفهان';
+      return null;
+    }
+
+    function scoreAndFilterWorks(turn) {
+      var intent = turn.intent;
+      var text = (turn.userText || '').trim();
+      var activeCity = state.filters.city;
+      var activeService = state.filters.service;
+      var activeBudget = state.filters.budget;
+
+      var targetCategory = activeService !== 'all' ? activeService : intent;
+
+      var candidates = WORKS_CATALOG.filter(function (item) {
+        if (activeCity !== 'همه شهرها' && item.city !== activeCity) return false;
+        if (activeBudget !== 'all' && item.budget !== activeBudget) return false;
+        if (activeService !== 'all' && item.category !== activeService) return false;
+        return true;
+      });
+
+      // Score candidates by intent + text keywords + city/area mentions
+      var scored = candidates.map(function (item) {
+        var score = item.match;
+        if (targetCategory !== 'all' && item.category === targetCategory) score += 35;
+        else if (targetCategory !== 'all' && item.category !== targetCategory) score -= 22;
+
+        if (text) {
+          var tokens = text.split(/\s+/).filter(function (w) { return w.length >= 2; });
+          for (var i = 0; i < tokens.length; i++) {
+            var tok = tokens[i];
+            if (item.keywords.indexOf(tok) !== -1 || item.title.indexOf(tok) !== -1 || item.area.indexOf(tok) !== -1 || item.city.indexOf(tok) !== -1) {
+              score += 12;
+            }
+          }
+        }
+        return { item: item, score: score };
+      });
+
+      scored.sort(function (a, b) {
+        return b.score - a.score;
+      });
+
+      // If "more" requested, rotate slightly while keeping strong relevance
+      var results = scored.map(function (s) { return s.item; });
+      if (turn.moreOffset && results.length > 3) {
+        results = results.slice(1).concat(results.slice(0, 1));
+      }
+      return results.slice(0, 3);
+    }
+
+    /* ===== 5. Sidebar & Context Indicator Sync ===== */
+    function updateContextIndicator() {
+      var parts = [];
+      var isFiltered = false;
+      if (state.filters.city !== 'همه شهرها') {
+        parts.push('شهر: ' + state.filters.city);
+        isFiltered = true;
+      } else {
+        parts.push('همه شهرها');
+      }
+
+      var serviceNames = {
+        all: 'همه خدمات',
+        hair: 'مو و رنگ',
+        nails: 'ناخن',
+        makeup: 'میکاپ و عروس',
+        skin: 'پوست و فیشیال',
+        lashes: 'ابرو و مژه'
+      };
+      parts.push(serviceNames[state.filters.service] || 'همه خدمات');
+      if (state.filters.service !== 'all') isFiltered = true;
+
+      if (state.filters.budget !== 'all') {
+        parts.push('بودجه: ' + state.filters.budget);
+        isFiltered = true;
+      }
+
+      activeContextText.textContent = 'فیلتر: ' + parts.join(' · ');
+      activeContextBar.classList.toggle('is-filtered', isFiltered);
+
+      // Remove old mini reset button if present
+      var oldReset = activeContextBar.querySelector('.context-reset-mini');
+      if (oldReset) oldReset.remove();
+
+      if (isFiltered) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'context-reset-mini';
+        btn.setAttribute('aria-label', 'پاک‌کردن فیلترها');
+        btn.title = 'بازنشانی فیلترها';
+        btn.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+        btn.addEventListener('click', resetAllFilters);
+        activeContextBar.appendChild(btn);
+      }
+    }
+
+    function resetAllFilters() {
+      state.filters.city = 'همه شهرها';
+      state.filters.service = 'all';
+      state.filters.budget = 'all';
+      citySelect.value = 'همه شهرها';
+      syncPillGroup(servicePillsWrap, 'data-service', 'all');
+      syncPillGroup(budgetPillsWrap, 'data-budget', 'all');
+      onFilterChange();
+    }
+
+    function syncPillGroup(container, attr, activeVal) {
+      var btns = container.querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++) {
+        var match = btns[i].getAttribute(attr) === activeVal;
+        btns[i].classList.toggle('active', match);
+        btns[i].setAttribute('aria-pressed', match ? 'true' : 'false');
+      }
+    }
+
+    function onFilterChange() {
+      updateContextIndicator();
+      if (state.turns.length) {
+        refreshAllTurnRecommendations();
+      }
+    }
+
+    /* ===== 6. Saved Shortlist Rendering & Bookmark Sync ===== */
+    function renderSavedShortlist() {
+      var count = state.savedIds.length;
+      savedCountBadge.textContent = toFaDigits(count) + ' مورد';
+      mobileSavedBadge.textContent = toFaDigits(count);
+
+      if (!count) {
+        savedContainer.innerHTML = [
+          '<div class="saved-empty">',
+          '  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+          '  <span>هنوز نمونه‌کاری ذخیره نشده. روی قلب هر نمونه‌کار کلیک کن تا این‌جا جمع بشن.</span>',
+          '</div>'
+        ].join('');
+        return;
+      }
+
+      savedContainer.innerHTML = state.savedIds.map(function (id) {
+        var work = getWorkById(id);
+        if (!work) return '';
+        return [
+          '<div class="saved-mini-card" data-saved-id="' + escapeHtml(work.id) + '">',
+          '  <img class="saved-mini-thumb" src="' + escapeHtml(work.img) + '" alt="' + escapeHtml(work.title) + '">',
+          '  <div class="saved-mini-meta">',
+          '    <strong>' + escapeHtml(work.title) + '</strong>',
+          '    <span>' + escapeHtml(work.salon) + ' · ' + escapeHtml(work.city) + '</span>',
+          '    <a class="saved-mini-link" href="' + escapeHtml(work.url) + '">',
+          '      <span>مشاهده سالن</span>',
+          '      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+          '    </a>',
+          '  </div>',
+          '  <button type="button" class="saved-remove-btn" data-remove-saved="' + escapeHtml(work.id) + '" aria-label="حذف از ذخیره‌ها">',
+          '    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+          '  </button>',
+          '</div>'
+        ].join('');
+      }).join('');
+    }
+
+    function syncBookmarkButtonsInChat() {
+      var btns = chatThread.querySelectorAll('.bookmark-btn[data-work-id]');
+      for (var i = 0; i < btns.length; i++) {
+        var id = btns[i].getAttribute('data-work-id');
+        var saved = state.savedIds.indexOf(id) !== -1;
+        btns[i].classList.toggle('is-saved', saved);
+        btns[i].setAttribute('aria-pressed', saved ? 'true' : 'false');
+        btns[i].setAttribute('aria-label', saved ? 'حذف از الهام‌های ذخیره‌شده' : 'ذخیره در الهام‌ها');
+      }
+    }
+
+    function toggleSaveWork(workId) {
+      var idx = state.savedIds.indexOf(workId);
+      if (idx === -1) {
+        state.savedIds.unshift(workId);
+      } else {
+        state.savedIds.splice(idx, 1);
+      }
+      persistSaved();
+      renderSavedShortlist();
+      syncBookmarkButtonsInChat();
+    }
+
+    /* ===== 7. Rendering Chat Turns & Portfolio Cards ===== */
+    function buildWorkCardsHtml(works) {
+      if (!works.length) {
+        return [
+          '<div class="filter-empty-card">',
+          '  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+          '  <span>با ترکیب فیلترهای فعلی (شهر / خدمت / بودجه) نمونه‌کاری در این دسته‌بندی یافت نشد.</span>',
+          '  <button type="button" class="filter-reset-inline" data-reset-filters-inline>نمایش همه نتایج</button>',
+          '</div>'
+        ].join('');
+      }
+
+      return '<div class="ai-works-grid">' + works.map(function (w) {
+        var isSaved = state.savedIds.indexOf(w.id) !== -1;
+        return [
+          '<article class="work-card" data-work-id="' + escapeHtml(w.id) + '">',
+          '  <div class="work-card-media" data-lightbox-work="' + escapeHtml(w.id) + '" role="button" tabindex="0" aria-label="بزرگ‌نمایی نمونه‌کار ' + escapeHtml(w.title) + '">',
+          '    <img src="' + escapeHtml(w.img) + '" alt="' + escapeHtml(w.title) + '">',
+          '    <span class="match-badge">',
+          '      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>',
+          '      <span>' + toFaDigits(w.match) + '٪ شباهت</span>',
+          '    </span>',
+          '    <button type="button" class="bookmark-btn ' + (isSaved ? 'is-saved' : '') + '" data-work-id="' + escapeHtml(w.id) + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" aria-label="' + (isSaved ? 'حذف از الهام‌های ذخیره‌شده' : 'ذخیره در الهام‌ها') + '">',
+          '      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+          '    </button>',
+          '    <span class="zoom-hint-pill">',
+          '      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>',
+          '      <span>بزرگ‌نمایی</span>',
+          '    </span>',
+          '  </div>',
+          '  <div class="work-card-body">',
+          '    <div class="work-card-top">',
+          '      <h3 class="work-salon-name">' + escapeHtml(w.salon) + '</h3>',
+          '      <span class="work-rating-pill">',
+          '        <span>' + escapeHtml(w.rating) + '</span>',
+          '        <svg width="11" height="11" viewBox="0 0 24 24" fill="#C2185B" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+          '      </span>',
+          '    </div>',
+          '    <div class="work-location">',
+          '      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+          '      <span>' + escapeHtml(w.city) + '، ' + escapeHtml(w.area) + ' · ' + escapeHtml(w.budget) + '</span>',
+          '    </div>',
+          '    <div class="work-tags">' + w.tags.map(function (tag) {
+                 return '<span class="work-tag">' + escapeHtml(tag) + '</span>';
+               }).join('') + '</div>',
+          '    <a class="work-card-cta" href="' + escapeHtml(w.url) + '">',
+          '      <span>مشاهده پروفایل و رزرو</span>',
+          '      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+          '    </a>',
+          '  </div>',
+          '</article>'
+        ].join('');
+      }).join('') + '</div>';
+    }
+
+    function buildAiResponseHtml(turn, works) {
+      var profile = INTENT_PROFILES[turn.intent] || INTENT_PROFILES.all;
+      var consultText = turn.isVisual ? profile.visualConsult : profile.consult;
+      var followupsHtml = profile.followups.map(function (fu) {
+        if (fu.type === 'map') {
+          return '<a class="followup-chip map-link" href="./salons.html?view=map">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>' +
+            '<span>' + escapeHtml(fu.label) + '</span>' +
+          '</a>';
+        }
+        return '<button type="button" class="followup-chip" data-followup-city="' + escapeHtml(fu.cityLock || '') + '" data-followup-prompt="' + escapeHtml(fu.prompt || fu.label) + '">' +
+          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>' +
+          '<span>' + escapeHtml(fu.label) + '</span>' +
+        '</button>';
+      }).join('');
+
+      return [
+        '<div class="ai-card">',
+        '  <div class="ai-card-header">',
+        '    <div class="ai-avatar-row">',
+        '      <span class="ai-mini-orb" aria-hidden="true">',
+        '        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>',
+        '      </span>',
+        '      <strong>مشاوره اختصاصی دستیار تایمام</strong>',
+        '    </div>',
+        '    <span class="ai-match-summary" data-turn-count="' + escapeHtml(turn.id) + '">' + toFaDigits(works.length) + ' نمونه‌کار منطبق</span>',
+        '  </div>',
+        '  <p class="ai-consult-text">' + escapeHtml(consultText) + '</p>',
+        '  <div class="ai-analysis-chips">' + profile.chips.map(function (chip) {
+             return '<span class="analysis-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>' + escapeHtml(chip) + '</span></span>';
+           }).join('') + '</div>',
+        '  <div class="ai-works-slot" data-works-slot="' + escapeHtml(turn.id) + '">' + buildWorkCardsHtml(works) + '</div>',
+        '  <div class="followup-row">' + followupsHtml + '</div>',
+        '</div>'
+      ].join('');
+    }
+
+    function refreshAllTurnRecommendations() {
+      for (var i = 0; i < state.turns.length; i++) {
+        var turn = state.turns[i];
+        var works = scoreAndFilterWorks(turn);
+        turn.renderedWorks = works;
+        var slot = chatThread.querySelector('[data-works-slot="' + turn.id + '"]');
+        var countBadge = chatThread.querySelector('[data-turn-count="' + turn.id + '"]');
+        if (slot) slot.innerHTML = buildWorkCardsHtml(works);
+        if (countBadge) countBadge.textContent = toFaDigits(works.length) + ' نمونه‌کار منطبق';
+      }
+      syncBookmarkButtonsInChat();
+    }
+
+    function scrollToBottom() {
+      requestAnimationFrame(function () {
+        studioScrollArea.scrollTop = studioScrollArea.scrollHeight;
+      });
+    }
+
+    function sendUserTurn(opts) {
+      var text = (opts.text || '').trim();
+      var imgObj = opts.image || null; // { src, name }
+      var moreOffset = Boolean(opts.moreOffset);
+      if (!text && !imgObj) return;
+
+      // Switch out of welcome state
+      if (!state.conversationStarted) {
+        state.conversationStarted = true;
+        welcomeStage.hidden = true;
+        chatThread.hidden = false;
+      }
+
+      // Sync city filter gently if user explicitly named a city when filter is "همه شهرها"
+      var mentionedCity = detectCityMention(text);
+      if (mentionedCity && state.filters.city === 'همه شهرها') {
+        state.filters.city = mentionedCity;
+        citySelect.value = mentionedCity;
+        updateContextIndicator();
+      }
+
+      var turnId = 'turn-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+      var intent = detectIntent(text, imgObj ? imgObj.src : '');
+      var turn = {
+        id: turnId,
+        userText: text,
+        userImg: imgObj ? imgObj.src : '',
+        intent: intent,
+        isVisual: Boolean(imgObj),
+        moreOffset: moreOffset,
+        renderedWorks: []
+      };
+      state.turns.push(turn);
+
+      // 1. Render User Bubble
+      var userRow = document.createElement('div');
+      userRow.className = 'msg-row user';
+      var bubbleHtml = '<div class="user-bubble">';
+      if (imgObj) {
+        bubbleHtml += [
+          '<div class="user-photo-frame is-scanning" id="scan-' + turnId + '">',
+          '  <img src="' + escapeHtml(imgObj.src) + '" alt="تصویر الهام ارسالی">',
+          '  <div class="scan-overlay">',
+          '    <div class="scan-laser-line"></div>',
+          '    <span class="scan-corner tl"></span><span class="scan-corner tr"></span>',
+          '    <span class="scan-corner bl"></span><span class="scan-corner br"></span>',
+          '  </div>',
+          '</div>',
+          '<span class="user-photo-caption" id="scan-cap-' + turnId + '">',
+          '  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/></svg>',
+          '  <span>در حال اسکن و تحلیل تصویر الهام...</span>',
+          '</span>'
+        ].join('');
+      }
+      if (text) {
+        bubbleHtml += '<div class="user-bubble-text">' + escapeHtml(text) + '</div>';
+      }
+      bubbleHtml += '</div>';
+      userRow.innerHTML = bubbleHtml;
+      chatThread.appendChild(userRow);
+
+      // 2. Render Multi-step AI Thinking Indicator
+      var aiRow = document.createElement('div');
+      aiRow.className = 'msg-row ai';
+      aiRow.id = 'ai-row-' + turnId;
+      aiRow.innerHTML = [
+        '<div class="ai-thinking-pill" id="think-' + turnId + '">',
+        '  <span class="thinking-orb" aria-hidden="true">',
+        '    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>',
+        '  </span>',
+        '  <span id="think-label-' + turnId + '">۱. تحلیل سبک، رنگ و جزئیات...</span>',
+        '</div>'
+      ].join('');
+      chatThread.appendChild(aiRow);
+      scrollToBottom();
+
+      // Step 2 transition (~550ms)
+      setTimeout(function () {
+        var labelEl = document.getElementById('think-label-' + turnId);
+        if (labelEl) {
+          labelEl.textContent = '۲. تطبیق با نمونه‌کارهای واقعی سالن‌ها...';
+        }
+      }, 540);
+
+      // Final AI Expert Response (~1.1s total)
+      setTimeout(function () {
+        var scanFrame = document.getElementById('scan-' + turnId);
+        var scanCap = document.getElementById('scan-cap-' + turnId);
+        if (scanFrame) scanFrame.classList.remove('is-scanning');
+        if (scanCap) {
+          scanCap.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>تحلیل بصری تکمیل شد</span>';
+        }
+
+        var works = scoreAndFilterWorks(turn);
+        turn.renderedWorks = works;
+        var rowEl = document.getElementById('ai-row-' + turnId);
+        if (rowEl) {
+          rowEl.innerHTML = buildAiResponseHtml(turn, works);
+        }
+        scrollToBottom();
+      }, 1100);
+    }
+
+    /* ===== 8. Composer Upload, Input & Voice Demo ===== */
+    function clearPendingUpload() {
+      state.pendingImage = null;
+      studioFileInput.value = '';
+      uploadPreviewChip.hidden = true;
+      updatePreviewBarVisibility();
+    }
+
+    function updatePreviewBarVisibility() {
+      var hasImg = !uploadPreviewChip.hidden;
+      var hasVoice = !voiceWavePill.hidden;
+      composerPreviewBar.hidden = !(hasImg || hasVoice);
+    }
+
+    function handleFileSelection(file) {
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        state.pendingImage = {
+          src: ev.target.result,
+          name: file.name || 'تصویر الهام'
+        };
+        uploadPreviewImg.src = state.pendingImage.src;
+        uploadPreviewName.textContent = state.pendingImage.name;
+        uploadPreviewChip.hidden = false;
+        updatePreviewBarVisibility();
+        studioInput.focus();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function autoResizeTextarea() {
+      studioInput.style.height = 'auto';
+      studioInput.style.height = Math.min(124, Math.max(40, studioInput.scrollHeight)) + 'px';
+    }
+
+    function submitComposer() {
+      var text = studioInput.value.trim();
+      var img = state.pendingImage;
+      if (!text && !img) {
+        studioInput.focus();
+        return;
+      }
+      var finalText = text || 'سبک این عکس رو تحلیل کن و نزدیک‌ترین نمونه‌کارهای واقعی سالن‌ها رو نشون بده';
+      studioInput.value = '';
+      autoResizeTextarea();
+      clearPendingUpload();
+      sendUserTurn({ text: finalText, image: img });
+    }
+
+    composerUploadBtn.addEventListener('click', function () {
+      studioFileInput.click();
+    });
+
+    welcomeUploadTrigger.addEventListener('click', function () {
+      studioFileInput.click();
+    });
+
+    studioFileInput.addEventListener('change', function (e) {
+      if (e.target.files && e.target.files[0]) {
+        handleFileSelection(e.target.files[0]);
+      }
+    });
+
+    uploadRemoveBtn.addEventListener('click', clearPendingUpload);
+
+    studioInput.addEventListener('input', autoResizeTextarea);
+    studioInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        submitComposer();
+      }
+    });
+
+    studioSendBtn.addEventListener('click', submitComposer);
+
+    /* Interactive Voice Demo Button (2-second pulsing audio-wave + auto-fill) */
+    studioVoiceBtn.addEventListener('click', function () {
+      if (state.voiceTimer) {
+        clearTimeout(state.voiceTimer);
+        state.voiceTimer = null;
+        studioVoiceBtn.classList.remove('is-listening');
+        voiceWavePill.hidden = true;
+        updatePreviewBarVisibility();
+        return;
+      }
+
+      studioVoiceBtn.classList.add('is-listening');
+      voiceWavePill.hidden = false;
+      updatePreviewBarVisibility();
+
+      state.voiceTimer = setTimeout(function () {
+        state.voiceTimer = null;
+        studioVoiceBtn.classList.remove('is-listening');
+        voiceWavePill.hidden = true;
+        updatePreviewBarVisibility();
+
+        var demoText = VOICE_DEMO_QUERIES[state.voiceIndex % VOICE_DEMO_QUERIES.length];
+        state.voiceIndex++;
+        studioInput.value = demoText;
+        autoResizeTextarea();
+        studioInput.focus();
+      }, 2000);
+    });
+
+    /* ===== 9. Welcome Strip, Prompt Chips & Quick History ===== */
+    var presetCards = document.querySelectorAll('.visual-preset-card');
+    for (var p = 0; p < presetCards.length; p++) {
+      presetCards[p].addEventListener('click', function () {
+        var imgSrc = this.getAttribute('data-preset-img');
+        var label = this.getAttribute('data-preset-label');
+        var prompt = this.getAttribute('data-preset-prompt');
+        sendUserTurn({
+          text: prompt,
+          image: { src: imgSrc, name: label }
+        });
+      });
+    }
+
+    var promptChips = document.querySelectorAll('.welcome-prompt-chip');
+    for (var q = 0; q < promptChips.length; q++) {
+      promptChips[q].addEventListener('click', function () {
+        var text = this.getAttribute('data-text-prompt');
+        sendUserTurn({ text: text });
+      });
+    }
+
+    var historyBtns = document.querySelectorAll('.history-btn[data-quick-prompt]');
+    for (var h = 0; h < historyBtns.length; h++) {
+      historyBtns[h].addEventListener('click', function () {
+        var text = this.getAttribute('data-quick-prompt');
+        closeMobileSidebar();
+        sendUserTurn({ text: text });
+      });
+    }
+
+    /* Reset / New Chat */
+    newChatBtn.addEventListener('click', function () {
+      state.turns = [];
+      state.conversationStarted = false;
+      chatThread.innerHTML = '';
+      chatThread.hidden = true;
+      welcomeStage.hidden = false;
+      clearPendingUpload();
+      studioInput.value = '';
+      autoResizeTextarea();
+      studioScrollArea.scrollTop = 0;
+      closeMobileSidebar();
+    });
+
+    /* ===== 10. Sidebar Filters & Mobile Drawer ===== */
+    citySelect.addEventListener('change', function () {
+      state.filters.city = this.value;
+      onFilterChange();
+    });
+
+    servicePillsWrap.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-service]');
+      if (!btn) return;
+      state.filters.service = btn.getAttribute('data-service');
+      syncPillGroup(servicePillsWrap, 'data-service', state.filters.service);
+      onFilterChange();
+    });
+
+    budgetPillsWrap.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-budget]');
+      if (!btn) return;
+      state.filters.budget = btn.getAttribute('data-budget');
+      syncPillGroup(budgetPillsWrap, 'data-budget', state.filters.budget);
+      onFilterChange();
+    });
+
+    function openMobileSidebar() {
+      studioSidebar.classList.add('is-open');
+      sidebarBackdrop.classList.add('is-open');
+      mobileSidebarBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileSidebar() {
+      studioSidebar.classList.remove('is-open');
+      sidebarBackdrop.classList.remove('is-open');
+      mobileSidebarBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    mobileSidebarBtn.addEventListener('click', openMobileSidebar);
+    sidebarCloseBtn.addEventListener('click', closeMobileSidebar);
+    sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+    /* ===== 11. Delegated Clicks inside Chat Thread & Saved Shortlist ===== */
+    savedContainer.addEventListener('click', function (e) {
+      var rmBtn = e.target.closest('[data-remove-saved]');
+      if (!rmBtn) return;
+      toggleSaveWork(rmBtn.getAttribute('data-remove-saved'));
+    });
+
+    chatThread.addEventListener('click', function (e) {
+      // Bookmark button
+      var bmBtn = e.target.closest('.bookmark-btn[data-work-id]');
+      if (bmBtn) {
+        e.stopPropagation();
+        toggleSaveWork(bmBtn.getAttribute('data-work-id'));
+        return;
+      }
+
+      // Reset filters inline button
+      var resetInline = e.target.closest('[data-reset-filters-inline]');
+      if (resetInline) {
+        resetAllFilters();
+        return;
+      }
+
+      // Follow-up chips
+      var fuBtn = e.target.closest('.followup-chip[data-followup-prompt]');
+      if (fuBtn) {
+        var cityLock = fuBtn.getAttribute('data-followup-city');
+        var prompt = fuBtn.getAttribute('data-followup-prompt');
+        var isMore = prompt.indexOf('بیشتر') !== -1;
+        if (cityLock) {
+          state.filters.city = cityLock;
+          citySelect.value = cityLock;
+          updateContextIndicator();
+        }
+        sendUserTurn({ text: prompt, moreOffset: isMore });
+        return;
+      }
+
+      // Lightbox open on portfolio image click
+      var mediaEl = e.target.closest('[data-lightbox-work]');
+      if (mediaEl) {
+        var workId = mediaEl.getAttribute('data-lightbox-work');
+        var slot = mediaEl.closest('.ai-works-slot');
+        var cardIds = [];
+        if (slot) {
+          var cards = slot.querySelectorAll('[data-lightbox-work]');
+          for (var i = 0; i < cards.length; i++) {
+            var w = getWorkById(cards[i].getAttribute('data-lightbox-work'));
+            if (w) cardIds.push(w);
+          }
+        }
+        if (!cardIds.length) {
+          var single = getWorkById(workId);
+          if (single) cardIds.push(single);
+        }
+        var startIdx = 0;
+        for (var j = 0; j < cardIds.length; j++) {
+          if (cardIds[j].id === workId) {
+            startIdx = j;
+            break;
+          }
+        }
+        openLightbox(cardIds, startIdx);
+      }
+    });
+
+    chatThread.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        var mediaEl = e.target.closest('[data-lightbox-work]');
+        if (mediaEl && !e.target.closest('.bookmark-btn')) {
+          e.preventDefault();
+          mediaEl.click();
+        }
+      }
+    });
+
+    /* ===== 12. Consistent Timeam Lightbox Modal ===== */
+    function renderLightboxSlide() {
+      var item = state.lightboxItems[state.lightboxIndex];
+      if (!item) return;
+      lbSalonPill.textContent = item.salon;
+      lbCounter.textContent = toFaDigits(state.lightboxIndex + 1) + ' از ' + toFaDigits(state.lightboxItems.length);
+      lbImage.src = item.img;
+      lbImage.alt = item.title;
+      lbBottomTitle.textContent = item.title + ' · ' + item.salon;
+      lbBottomCity.textContent = item.city + '، ' + item.area;
+      lbProfileBtn.setAttribute('href', item.url);
+    }
+
+    function openLightbox(items, idx) {
+      if (!items || !items.length) return;
+      state.lightboxItems = items;
+      state.lightboxIndex = Math.max(0, Math.min(items.length - 1, idx || 0));
+      renderLightboxSlide();
+      lightbox.hidden = false;
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      lbCloseBtn.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      if (!state.lightboxItems.length) return;
+      state.lightboxIndex = (state.lightboxIndex + delta + state.lightboxItems.length) % state.lightboxItems.length;
+      renderLightboxSlide();
+    }
+
+    lbCloseBtn.addEventListener('click', closeLightbox);
+    lbPrevBtn.addEventListener('click', function () { stepLightbox(-1); });
+    lbNextBtn.addEventListener('click', function () { stepLightbox(1); });
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!lightbox.hidden) {
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowRight') stepLightbox(-1);
+        else if (e.key === 'ArrowLeft') stepLightbox(1);
+      } else if (e.key === 'Escape' && studioSidebar.classList.contains('is-open')) {
+        closeMobileSidebar();
+      }
+    });
+
+    /* ===== 13. Subtle Mouse-Move Parallax on 3D AI Beauty Orb ===== */
+    var orbCoreParallax = document.getElementById('orbCoreParallax');
+    if (welcomeStage && orbCoreParallax && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      welcomeStage.addEventListener('mousemove', function (e) {
+        var rect = welcomeStage.getBoundingClientRect();
+        var x = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+        var y = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+        orbCoreParallax.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0) rotateX(' + (-y * 0.6).toFixed(1) + 'deg) rotateY(' + (x * 0.6).toFixed(1) + 'deg)';
+      });
+      welcomeStage.addEventListener('mouseleave', function () {
+        orbCoreParallax.style.transform = 'translate3d(0, 0, 0)';
+      });
+    }
+
+    /* ===== 14. Initialize ===== */
+    updateContextIndicator();
+    renderSavedShortlist();
+
+    // Optional URL query prefill (?q=...)
+    try {
+      var urlParams = new URLSearchParams(window.location.search);
+      var qParam = (urlParams.get('q') || '').trim();
+      var cityParam = (urlParams.get('city') || '').trim();
+      if (cityParam && ['کرج', 'تهران', 'مشهد', 'اصفهان'].indexOf(cityParam) !== -1) {
+        state.filters.city = cityParam;
+        citySelect.value = cityParam;
+        updateContextIndicator();
+      }
+      if (qParam) {
+        sendUserTurn({ text: qParam });
+      }
+    } catch (e) {}
+  })();
+  </script>
+</body>
+</html>
