@@ -1183,7 +1183,7 @@ img{max-width:100%}
               <span data-design-text-token="label-sm" class="font-label text-label-sm" id="city-selector-label">کرج</span>
               <span class="material-symbols-outlined text-primary text-body-md transition-transform duration-150" id="city-selector-arrow" aria-hidden="true">keyboard_arrow_down</span>
             </button>
-            <ul id="city-selector-menu" role="listbox" aria-label="انتخاب شهر" class="hidden absolute right-0 top-full mt-2 w-36 bg-surface rounded-xl border border-border-soft shadow-lg p-1.5 z-50">
+            <ul id="city-selector-menu" role="listbox" aria-label="انتخاب شهر" style="min-width:11.25rem" class="hidden absolute right-0 top-full mt-2 w-36 bg-surface rounded-xl border border-border-soft shadow-lg p-1.5 z-50">
               <li>
                 <button type="button" role="option" data-city-option="کرج" aria-selected="true" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-md bg-primary-soft text-primary">
                   <span>کرج</span>
@@ -1195,6 +1195,12 @@ img{max-width:100%}
                   <span>تهران</span>
                   <span class="material-symbols-outlined text-body-md city-check hidden" aria-hidden="true">check</span>
                 </button>
+              </li>
+                          <li class="mt-1 pt-1 border-t border-border-soft">
+                <a href="./cities.html" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-sm text-primary hover:bg-primary-soft transition-colors whitespace-nowrap">
+                  <span>مشاهده همه شهرها</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </a>
               </li>
             </ul>
           </div>
@@ -1432,6 +1438,10 @@ img{max-width:100%}
           <a href="#salons-map" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
             <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">map</span>
             <span>نقشه سالن‌ها</span>
+          </a>
+          <a href="./cities.html" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">location_city</span>
+            <span>همه شهرها</span>
           </a>
           <a href="#journal" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
             <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">menu_book</span>
@@ -1736,7 +1746,7 @@ img{max-width:100%}
         <span class="eyebrow">از شهر خودت شروع کن</span>
         <h2 class="display">زیبایی،<br/><em>نزدیک‌تر از همیشه.</em></h2>
         <p>شهر را انتخاب کن تا سالن‌ها و نمونه‌کارهای ثبت‌شده در محدوده موردنظرت را پیدا کنی.</p>
-        <a class="cta-outline" href="./salons.html">مشاهده همه شهرها ←</a>
+        <a class="cta-outline" href="./cities.html">مشاهده همه شهرها ←</a>
       </div>
       <div>
         <div class="city-grid">
@@ -2338,6 +2348,7 @@ img{max-width:100%}
             <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">تایمام</h4>
             <ul class="flex flex-col gap-2">
               <li><a href="./salons.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مشاهده همه سالن‌ها</span></a></li>
+              <li><a href="./cities.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">همه شهرها</span></a></li>
               <li><a href="./explore.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">اکسپلور نمونه‌کارها</span></a></li>
               <li><a href="#journal" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مجله زیبایی</span></a></li>
               <li><a href="#top" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">درباره ما</span></a></li>

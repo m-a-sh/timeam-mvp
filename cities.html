@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#58092E">
+  <meta name="description" content="همه شهرها و مناطق تحت پوشش تایمام — انتخاب شهر و محله برای مشاهده برترین سالن‌های زیبایی، آرایشگاه‌ها و متخصصان زیبایی در سراسر ایران.">
+  <title>تایمام — همه شهرها و مناطق تحت پوشش در ایران</title>
+  <link rel="preload" href="./fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=8">
+  <style>
+    :root {
+      --tm-magenta: #C2185B;
+      --tm-magenta-hover: #8F003F;
+      --tm-burgundy: #58092E;
+      --tm-dark-wine: #2E0418;
+      --tm-blush: #FFF7FA;
+      --tm-white: #FFFFFF;
+      --tm-border: #FCE4EC;
+      --tm-border-strong: #FED9DF;
+      --tm-ink: #2A161A;
+      --tm-muted: #594045;
+      --tm-muted-soft: #73575C;
+      --tm-pink-soft: #FFECEE;
+      --tm-shadow-soft: 0 10px 28px rgba(88, 9, 46, 0.06);
+      --tm-shadow: 0 16px 40px rgba(88, 9, 46, 0.11);
+    }
+
+    html, body {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: var(--tm-blush);
+      color: var(--tm-ink);
+    }
+
+    .ct-container {
+      width: min(1280px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* 1. Hero with 3D Iran Coverage Visual */
+    .ct-hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(194, 24, 91, 0.14), transparent 44%),
+        radial-gradient(circle at 88% 16%, rgba(88, 9, 46, 0.12), transparent 46%),
+        linear-gradient(165deg, #FFF7FA 0%, #FCE4EC 58%, #F4CBD9 100%);
+      border-bottom: 1px solid var(--tm-border-strong);
+      overflow: hidden;
+    }
+
+    .ct-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 32px;
+      align-items: center;
+      padding: 30px 0 92px;
+    }
+
+    .ct-breadcrumb {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--tm-muted-soft);
+      margin-bottom: 14px;
+    }
+
+    .ct-breadcrumb a {
+      color: var(--tm-muted);
+      transition: color 0.15s;
+    }
+
+    .ct-breadcrumb a:hover {
+      color: var(--tm-magenta);
+    }
+
+    .ct-breadcrumb svg {
+      width: 14px;
+      height: 14px;
+      color: var(--tm-muted-soft);
+      flex-shrink: 0;
+    }
+
+    .ct-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--tm-border-strong);
+      color: var(--tm-magenta);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(88, 9, 46, 0.05);
+    }
+
+    .ct-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--tm-magenta);
+      box-shadow: 0 0 0 4px rgba(194, 24, 91, 0.16);
+    }
+
+    .ct-hero-title {
+      font-size: clamp(27px, 3.2vw, 41px);
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--tm-dark-wine);
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+
+    .ct-hero-sub {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--tm-muted);
+      max-width: 56ch;
+      margin: 0 0 18px;
+    }
+
+    .ct-hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ct-pill-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--tm-burgundy);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(88, 9, 46, 0.18);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ct-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF85A4;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .ct-pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 133, 164, 0.65);
+      animation: ctPulse 2s ease-out infinite;
+    }
+
+    .ct-pill-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(254, 217, 223, 0.95);
+      color: var(--tm-burgundy);
+      font-size: 12.5px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Signature 3D Glassmorphic Iran Coverage Visual */
+    .ct-network-stage {
+      perspective: 1000px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 278px;
+      position: relative;
+      --px: 0px;
+      --py: 0px;
+      --rx: 4deg;
+      --ry: 8deg;
+    }
+
+    .ct-network-glow {
+      position: absolute;
+      width: 360px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 48% 48%, rgba(194, 24, 91, 0.34), rgba(88, 9, 46, 0.22) 55%, transparent 74%);
+      filter: blur(24px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ct-network-stack {
+      position: relative;
+      width: 364px;
+      max-width: 100%;
+      height: 252px;
+      transform-style: preserve-3d;
+      transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(var(--px), var(--py), 0);
+      transition: transform 0.22s ease-out;
+      z-index: 1;
+    }
+
+    .ct-glass-back {
+      position: absolute;
+      inset: 14px -10px -10px 18px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(88, 9, 46, 0.2), rgba(194, 24, 91, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transform: translateZ(-28px);
+      box-shadow: 0 22px 46px rgba(46, 4, 24, 0.16);
+    }
+
+    .ct-network-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.88), rgba(255, 236, 238, 0.62));
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 28px 58px rgba(88, 9, 46, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+      transform: translateZ(0);
+    }
+
+    .ct-network-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(194, 24, 91, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(194, 24, 91, 0.065) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(circle at center, black 48%, transparent 90%);
+      pointer-events: none;
+    }
+
+    .ct-iran-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ct-arc-glow {
+      stroke-dasharray: 5 5;
+      animation: ctArcFlow 18s linear infinite;
+    }
+
+    .ct-node-halo {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: ctNodePulse 2.4s ease-out infinite;
+    }
+
+    .ct-float-tag {
+      position: absolute;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--tm-border);
+      box-shadow: 0 12px 28px rgba(88, 9, 46, 0.14);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tm-dark-wine);
+      white-space: nowrap;
+      backdrop-filter: blur(10px);
+      transform: translateZ(34px);
+    }
+
+    .ct-float-tag.t-karaj {
+      top: -10px;
+      right: -12px;
+      animation: ctFloatA 4.2s ease-in-out infinite;
+    }
+
+    .ct-float-tag.t-tehran {
+      top: 24px;
+      left: -18px;
+      background: rgba(88, 9, 46, 0.94);
+      border-color: rgba(255, 217, 226, 0.35);
+      color: #FFFFFF;
+      animation: ctFloatB 4.6s ease-in-out infinite;
+    }
+
+    .ct-mini-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid var(--tm-border);
+      box-shadow: 0 10px 22px rgba(88, 9, 46, 0.12);
+      transform: translateZ(24px);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tm-burgundy);
+    }
+
+    .ct-dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+      flex-shrink: 0;
+    }
+
+    @keyframes ctPulse {
+      0% { transform: scale(0.85); opacity: 0.78; }
+      75% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    @keyframes ctNodePulse {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      80% { transform: scale(2.15); opacity: 0; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+
+    @keyframes ctArcFlow {
+      from { stroke-dashoffset: 120; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes ctFloatA {
+      0%, 100% { transform: translateZ(34px) translateY(0px); }
+      50% { transform: translateZ(34px) translateY(-5px); }
+    }
+
+    @keyframes ctFloatB {
+      0%, 100% { transform: translateZ(34px) translateY(0px); }
+      50% { transform: translateZ(34px) translateY(5px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ct-pulse-dot::after,
+      .ct-node-halo,
+      .ct-arc-glow,
+      .ct-float-tag.t-karaj,
+      .ct-float-tag.t-tehran {
+        animation: none !important;
+      }
+      .ct-network-stack {
+        transform: none !important;
+      }
+    }
+
+    /* Elevated Glassmorphic Search Dock */
+    .ct-dock-wrap {
+      position: relative;
+      z-index: 20;
+      margin-top: -54px;
+      margin-bottom: 36px;
+    }
+
+    .ct-dock {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--tm-border);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(88, 9, 46, 0.11);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ct-dock-row {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .ct-search-box {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--tm-blush);
+      border: 1.5px solid var(--tm-border-strong);
+      border-radius: 16px;
+      padding: 0 14px;
+      min-height: 52px;
+      transition: border-color 0.16s, box-shadow 0.16s, background-color 0.16s;
+    }
+
+    .ct-search-box:focus-within {
+      background: #FFFFFF;
+      border-color: var(--tm-magenta);
+      box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.12);
+    }
+
+    .ct-search-box svg.ct-search-ico {
+      width: 20px;
+      height: 20px;
+      color: var(--tm-magenta);
+      flex-shrink: 0;
+    }
+
+    .ct-search-box input {
+      flex: 1;
+      min-width: 0;
+      border: 0 !important;
+      outline: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--tm-ink);
+    }
+
+    .ct-search-box input::placeholder {
+      font-weight: 400;
+      color: var(--tm-muted-soft);
+    }
+
+    .ct-search-clear {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(194, 24, 91, 0.1);
+      color: var(--tm-magenta);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .ct-search-clear:hover {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+    }
+
+    .ct-search-clear[hidden] {
+      display: none !important;
+    }
+
+    .ct-near-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 22px;
+      min-height: 52px;
+      border-radius: 16px;
+      border: 1.5px solid var(--tm-magenta);
+      background: var(--tm-blush);
+      color: var(--tm-magenta);
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.16s, color 0.16s, transform 0.16s, box-shadow 0.16s;
+    }
+
+    .ct-near-btn:hover {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(194, 24, 91, 0.22);
+    }
+
+    .ct-dock-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--tm-muted);
+    }
+
+    .ct-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ct-quick-tag {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border);
+      color: var(--tm-burgundy);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .ct-quick-tag:hover {
+      background: var(--tm-pink-soft);
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    /* Shared Section Headers */
+    .ct-section {
+      padding: 28px 0 42px;
+    }
+
+    .ct-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .ct-section-title {
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+      line-height: 1.35;
+      margin: 0 0 4px;
+    }
+
+    .ct-section-sub {
+      font-size: 14px;
+      color: var(--tm-muted);
+      margin: 0;
+    }
+
+    /* 2. Featured Active Cities Showcase (2x2) */
+    .ct-featured-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .ct-city-feature-card {
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--tm-shadow-soft);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .ct-city-feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--tm-magenta);
+      box-shadow: var(--tm-shadow);
+    }
+
+    .ct-city-feature-card[hidden] {
+      display: none !important;
+    }
+
+    .ct-feature-banner {
+      position: relative;
+      height: 192px;
+      overflow: hidden;
+      background: var(--tm-dark-wine);
+    }
+
+    .ct-feature-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .ct-city-feature-card:hover .ct-feature-banner img {
+      transform: scale(1.04);
+    }
+
+    .ct-feature-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(46, 4, 24, 0.22) 0%, rgba(46, 4, 24, 0.88) 100%);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ct-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ct-badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--tm-dark-wine);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .ct-badge-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(194, 24, 91, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ct-banner-bottom h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 0 2px;
+      line-height: 1.3;
+    }
+
+    .ct-banner-bottom span {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #FFD9E2;
+    }
+
+    .ct-feature-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .ct-areas-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tm-muted-soft);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .ct-area-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .ct-area-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border);
+      color: var(--tm-burgundy);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .ct-area-chip:hover {
+      background: var(--tm-magenta);
+      border-color: var(--tm-magenta);
+      color: #FFFFFF;
+    }
+
+    .ct-feature-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--tm-border);
+    }
+
+    .ct-btn-solid {
+      flex: 1;
+      min-width: 170px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(194, 24, 91, 0.22);
+      transition: background-color 0.16s, transform 0.16s;
+    }
+
+    .ct-btn-solid:hover {
+      background: var(--tm-magenta-hover);
+      transform: translateY(-1px);
+    }
+
+    .ct-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--tm-border-strong);
+      color: var(--tm-burgundy);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.16s;
+    }
+
+    .ct-btn-outline:hover {
+      border-color: var(--tm-magenta);
+      background: var(--tm-blush);
+      color: var(--tm-magenta);
+    }
+
+    /* 3. Popular Neighborhoods Quick-Access Matrix */
+    .ct-areas-section {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 236, 238, 0.35));
+      border-top: 1px solid var(--tm-border);
+      border-bottom: 1px solid var(--tm-border);
+      padding: 42px 0;
+    }
+
+    .ct-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      padding: 5px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(88, 9, 46, 0.04);
+    }
+
+    .ct-tab-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--tm-muted);
+      background: transparent;
+      transition: all 0.16s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ct-tab-btn:hover {
+      color: var(--tm-magenta);
+      background: var(--tm-blush);
+    }
+
+    .ct-tab-btn.active {
+      background: var(--tm-magenta);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(194, 24, 91, 0.24);
+    }
+
+    .ct-areas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ct-area-card {
+      background: #FFFFFF;
+      border: 1px solid #FCE4EC;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s;
+    }
+
+    .ct-area-card:hover {
+      border-color: var(--tm-magenta);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(88, 9, 46, 0.08);
+    }
+
+    .ct-area-card.is-match {
+      border-color: var(--tm-magenta);
+      background: #FFF9FB;
+      box-shadow: 0 0 0 2px rgba(194, 24, 91, 0.14);
+    }
+
+    .ct-area-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ct-area-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ct-area-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+    }
+
+    .ct-area-count {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ct-area-spec {
+      font-size: 12.5px;
+      color: var(--tm-muted);
+      line-height: 1.5;
+    }
+
+    .ct-area-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--tm-blush);
+      border: 1px solid var(--tm-border);
+      color: var(--tm-magenta);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.16s;
+    }
+
+    .ct-area-card:hover .ct-area-arrow {
+      background: var(--tm-magenta);
+      border-color: var(--tm-magenta);
+      color: #FFFFFF;
+    }
+
+    /* 4. Scalable All-Iran Cities Directory */
+    .ct-all-cities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ct-dir-card {
+      border-radius: 18px;
+      padding: 16px 16px 15px;
+      border: 1px solid #FCE4EC;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: right;
+      transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s, background-color 0.16s;
+    }
+
+    .ct-dir-card[hidden] {
+      display: none !important;
+    }
+
+    .ct-dir-card.is-active:hover {
+      border-color: var(--tm-magenta);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(194, 24, 91, 0.1);
+    }
+
+    .ct-dir-card.is-upcoming {
+      background: linear-gradient(160deg, #FFFFFF 0%, #FFF7FA 100%);
+      border-color: #FCE4EC;
+    }
+
+    .ct-dir-card.is-upcoming:hover {
+      border-color: var(--tm-burgundy);
+      background: #FFF7FA;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(88, 9, 46, 0.08);
+    }
+
+    .ct-dir-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ct-dir-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--tm-dark-wine);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ct-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      flex-shrink: 0;
+    }
+
+    .ct-status-pill-soon {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ct-status-pill-active {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ECFDF5;
+      color: #047857;
+      border: 1px solid #A7F3D0;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ct-dir-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--tm-muted-soft);
+    }
+
+    .ct-dir-action {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tm-magenta);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Empty State */
+    .ct-empty {
+      background: #FFFFFF;
+      border: 1.5px dashed var(--tm-border-strong);
+      border-radius: 22px;
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .ct-empty[hidden] {
+      display: none !important;
+    }
+
+    .ct-empty-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: var(--tm-pink-soft);
+      color: var(--tm-magenta);
+      display: grid;
+      place-items: center;
+    }
+
+    /* 5. Salon Owner Expansion Banner */
+    .ct-cta-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #58092E 0%, #3E0520 100%);
+      border-radius: 26px;
+      padding: 36px 34px;
+      color: #FFFFFF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 22px 48px rgba(88, 9, 46, 0.22);
+    }
+
+    .ct-cta-watermark {
+      position: absolute;
+      left: -30px;
+      bottom: -40px;
+      width: 240px;
+      height: 240px;
+      color: #FFFFFF;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .ct-cta-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+    }
+
+    .ct-cta-copy h2 {
+      font-size: clamp(20px, 2.2vw, 27px);
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 0 0 8px;
+      color: #FFFFFF;
+    }
+
+    .ct-cta-copy p {
+      font-size: 14px;
+      color: #FFD9E2;
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .ct-cta-btn {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--tm-burgundy);
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+      white-space: nowrap;
+      transition: background-color 0.16s, transform 0.16s;
+    }
+
+    .ct-cta-btn:hover {
+      background: var(--tm-pink-soft);
+      transform: translateY(-2px);
+    }
+
+    /* Early-Access City Launch Modal */
+    .ct-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(46, 4, 24, 0.56);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .ct-modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .ct-modal-panel {
+      width: min(460px, 100%);
+      background: #FFFFFF;
+      border: 1px solid var(--tm-border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 64px rgba(46, 4, 24, 0.28);
+      animation: ctModalIn 0.18s ease-out;
+    }
+
+    @keyframes ctModalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .ct-modal-head {
+      background: var(--tm-blush);
+      border-bottom: 1px solid var(--tm-border);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ct-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--tm-border-strong);
+      background: #FFFFFF;
+      color: var(--tm-muted);
+      display: grid;
+      place-items: center;
+      transition: all 0.15s;
+    }
+
+    .ct-modal-close:hover {
+      border-color: var(--tm-magenta);
+      color: var(--tm-magenta);
+    }
+
+    .ct-modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ct-modal-input {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 14px;
+      border: 1.5px solid var(--tm-border-strong);
+      background: var(--tm-blush);
+      padding: 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--tm-ink);
+    }
+
+    .ct-modal-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--tm-magenta);
+      box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.12);
+    }
+
+    /* Toast for City Modal */
+    .ct-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 70;
+      background: var(--tm-burgundy);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 217, 226, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(46, 4, 24, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .ct-toast[hidden] {
+      display: none !important;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .ct-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 24px 0 82px;
+      }
+      .ct-areas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ct-all-cities-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .ct-dock-row {
+        flex-direction: column;
+      }
+      .ct-featured-grid {
+        grid-template-columns: 1fr;
+      }
+      .ct-areas-grid {
+        grid-template-columns: 1fr;
+      }
+      .ct-all-cities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .ct-dir-card {
+        padding: 13px 12px;
+      }
+      .ct-cta-banner {
+        padding: 26px 20px;
+      }
+      .ct-float-tag.t-karaj {
+        right: 4px;
+      }
+      .ct-float-tag.t-tehran {
+        left: 4px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-blush-surface text-on-blush-surface font-body antialiased selection:bg-primary-tint selection:text-on-primary-soft">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. Unified Timeam RTL Header (Sticky) -->
+    <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm border-b border-border-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Right: Logo + Interactive City Selector Pill + 4 Focused Nav Links -->
+        <div class="flex items-center gap-3 sm:gap-gutter-lg">
+          <a href="./index.html" class="flex items-center gap-gutter-sm shrink-0">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="text-primary">
+              <circle cx="18" cy="18" r="17" class="fill-primary-soft stroke-primary-tint" stroke-width="1.5"></circle>
+              <path d="M18 8C19.8 11.2 21.5 13 18 17C14.5 13 16.2 11.2 18 8Z" class="fill-primary"></path>
+              <path d="M18 28C16.2 24.8 14.5 23 18 19C21.5 23 19.8 24.8 18 28Z" class="fill-primary"></path>
+              <path d="M8 18C11.2 16.2 13 14.5 17 18C13 21.5 11.2 19.8 8 18Z" class="fill-rose-mid"></path>
+              <path d="M28 18C24.8 19.8 23 21.5 19 18C23 14.5 24.8 16.2 28 18Z" class="fill-rose-mid"></path>
+              <circle cx="18" cy="18" r="2.2" class="fill-burgundy"></circle>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-burgundy leading-none">تایمام</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted leading-none mt-1">Timeam</span>
+            </div>
+          </a>
+
+          <!-- Interactive City Selector Pill -->
+          <div class="relative" id="city-selector-wrap">
+            <button type="button" id="city-selector-btn" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary-soft text-on-primary-soft border border-primary-tint hover:bg-primary-tint transition-colors shrink-0">
+              <span class="material-symbols-outlined text-primary text-body-md" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm" id="city-selector-label">کرج</span>
+              <span class="material-symbols-outlined text-primary text-body-md transition-transform duration-150" id="city-selector-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <ul id="city-selector-menu" role="listbox" aria-label="انتخاب شهر" style="min-width:11.25rem" class="hidden absolute right-0 top-full mt-2 w-40 bg-surface rounded-xl border border-border-soft shadow-lg p-1.5 z-50">
+              <li>
+                <button type="button" role="option" data-city-option="کرج" aria-selected="true" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-md bg-primary-soft text-primary">
+                  <span>کرج</span>
+                  <span class="material-symbols-outlined text-body-md city-check" aria-hidden="true">check</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" role="option" data-city-option="تهران" aria-selected="false" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-md text-on-surface hover:bg-blush-surface transition-colors">
+                  <span>تهران</span>
+                  <span class="material-symbols-outlined text-body-md city-check hidden" aria-hidden="true">check</span>
+                </button>
+              </li>
+              <li class="mt-1 pt-1 border-t border-border-soft">
+                <a href="./cities.html" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-right font-label text-label-sm text-primary hover:bg-primary-soft transition-colors">
+                  <span>مشاهده همه شهرها</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Center Nav: 4 Focused Links -->
+          <nav aria-label="منوی اصلی" class="hidden lg:flex items-center gap-gutter-md">
+            <button type="button" id="mega-menu-trigger" aria-expanded="false" aria-controls="mega-menu-panel" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full font-label text-label-md text-on-surface hover:bg-primary-soft hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">دسته‌بندی‌ها</span>
+              <span class="material-symbols-outlined text-body-md text-primary transition-transform duration-150" id="mega-menu-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <a href="./explore.html" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">اکسپلور نمونه‌کارها</span>
+            </a>
+            <a href="./salons.html?view=map" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">نقشه سالن‌ها</span>
+            </a>
+            <a href="./index.html#journal" class="font-label text-label-md text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+              <span data-design-text-token="label-md">مجله زیبایی</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Left Actions: Quick Search + Outlined Free Salon + Solid Auth Pill + Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-gutter-sm shrink-0">
+          <a href="./beauty-assistant.html" aria-label="جستجوی سریع" class="w-10 h-10 rounded-full border border-border-soft bg-blush-surface text-on-surface hover:border-primary hover:text-primary flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </a>
+          <a href="./for-salons.html" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-full border border-primary text-primary hover:bg-primary-soft transition-colors whitespace-nowrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ثبت رایگان سالن</span>
+          </a>
+          <button type="button" data-auth-trigger class="hidden sm:inline-flex items-center justify-center px-gutter-md py-2 rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors shadow-sm whitespace-nowrap">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ورود / ثبت‌نام</span>
+          </button>
+          <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="منوی موبایل" class="lg:hidden w-10 h-10 rounded-full border border-border-soft bg-surface text-on-surface hover:border-primary hover:text-primary flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-title-md" id="mobile-menu-icon" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Interactive Mega Menu (under دسته‌بندی‌ها) -->
+      <div id="mega-menu-panel" class="hidden lg:block opacity-0 pointer-events-none -translate-y-1 transition-all duration-150 absolute inset-x-0 top-full pt-2 z-50">
+        <div class="max-w-7xl mx-auto px-gutter-xl">
+          <div class="bg-surface rounded-xl shadow-xl border border-border-soft p-6 grid grid-cols-12 gap-6 items-stretch">
+            <div class="col-span-9 grid grid-cols-4 gap-x-5 gap-y-5">
+              <!-- Cat 1: خدمات مو -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=hair" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_cut</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات مو</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11 text-body-md">
+                  <li><a href="./salons.html?cat=hair" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">رنگ و بالیاژ مو</a></li>
+                  <li><a href="./salons.html?cat=hair" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کراتینه و احیای سرد</a></li>
+                  <li><a href="./salons.html?cat=hair" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">رنگساژ و ترمیم ریشه</a></li>
+                  <li><a href="./salons.html?cat=hair" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کوتاهی و استایلینگ</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 2: خدمات ناخن -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=nails" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">back_hand</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات ناخن</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html?cat=nails" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">کاشت ژل و فرنچ</a></li>
+                  <li><a href="./salons.html?cat=nails" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">لمینت و استحکام‌سازی</a></li>
+                  <li><a href="./salons.html?cat=nails" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مانیکور و پدیکور روسی</a></li>
+                  <li><a href="./salons.html?cat=nails" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">ژلیش دست و پا</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 3: خدمات مژه و ابرو -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=lashes" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات مژه و ابرو</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html?cat=lashes" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">لیفت و لمینت مژه و ابرو</a></li>
+                  <li><a href="./salons.html?cat=lashes" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">اکستنشن مژه والیوم</a></li>
+                  <li><a href="./salons.html?cat=lashes" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">طراحی و قرینه‌سازی ابرو</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 4: خدمات میکاپ و گریم -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=makeup" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">brush</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات میکاپ و گریم</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ لایت و مهمانی</a></li>
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ تخصصی VIP</a></li>
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">شینیون کلاسیک و اروپایی</a></li>
+                  <li><a href="./salons.html?cat=pmu" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">آرایش دائم صورت</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 5: خدمات پوست و زیبایی -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=skin" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">spa</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات پوست و زیبایی</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html?cat=skin" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">فیشیال و پاکسازی عمقی</a></li>
+                  <li><a href="./salons.html?cat=skin" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">هیدرودرمی و آبرسانی</a></li>
+                  <li><a href="./salons.html?cat=skin" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">جوانسازی و لایه‌برداری</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 6: خدمات ویژه عروس -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html?cat=makeup" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">diamond</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">خدمات ویژه عروس</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">پکیج VIP و CIP عروس</a></li>
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">میکاپ و شینیون عروس</a></li>
+                  <li><a href="./salons.html?cat=makeup" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مشاوره اختصاصی عروس</a></li>
+                </ul>
+              </div>
+
+              <!-- Cat 7: همه سالن‌ها و شهرها -->
+              <div class="flex flex-col gap-2">
+                <a href="./salons.html" class="flex items-center gap-2.5 group">
+                  <span class="w-9 h-9 rounded-full bg-primary-soft text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+                  </span>
+                  <span class="font-title text-label-lg text-on-surface group-hover:text-primary transition-colors">همه سالن‌ها</span>
+                </a>
+                <ul class="flex flex-col gap-1.5 pr-11">
+                  <li><a href="./salons.html" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">مشاهده همه سالن‌ها</a></li>
+                  <li><a href="./cities.html" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">همه شهرها و محله‌ها</a></li>
+                  <li><a href="./salons.html?view=map" class="font-body text-label-md text-text-secondary hover:text-primary transition-colors">جست‌وجوی مکانی روی نقشه</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Left (~28% / 3 cols): Deep Burgundy Promo Card -->
+            <div class="col-span-3 bg-burgundy text-on-burgundy rounded-xl p-5 relative overflow-hidden flex flex-col justify-between gap-5">
+              <svg class="absolute -left-8 -top-8 w-36 h-36 text-on-burgundy opacity-10 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+                <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+                <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+                <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+                <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+              </svg>
+              <div class="relative z-10 flex flex-col gap-2">
+                <span class="inline-flex items-center gap-1.5 text-burgundy-soft font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+                  <span>همه خدمات</span>
+                </span>
+                <h3 class="font-headline text-title-lg text-on-burgundy">دنبال چی می‌گردی؟</h3>
+                <p class="font-body text-label-md text-burgundy-soft leading-relaxed">
+                  سالن‌ها، قیمت‌ها و نمونه‌کارها رو مقایسه کن و آنلاین نوبت بگیر.
+                </p>
+              </div>
+              <div class="relative z-10 flex flex-col gap-2">
+                <a href="./services.html" class="w-full py-2.5 px-4 rounded-full bg-surface text-burgundy hover:bg-primary-soft font-label text-label-md text-center transition-colors shadow-sm">
+                  مشاهده همه خدمات
+                </a>
+                <a href="./salons.html" class="w-full py-2.5 px-4 rounded-full bg-burgundy-surface/90 hover:bg-burgundy-surface border border-burgundy-soft/25 text-on-burgundy font-label text-label-md text-center transition-colors">
+                  مشاهده همه سالن‌ها
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Drawer -->
+      <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-border-soft bg-surface shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-3">
+          <div class="rounded-xl border border-border-soft bg-blush-surface/60 overflow-hidden">
+            <button type="button" id="mobile-cats-toggle" aria-expanded="false" class="w-full px-4 py-3 flex items-center justify-between text-right font-label text-label-lg text-on-surface">
+              <span class="inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">grid_view</span>
+                <span>دسته‌بندی‌ها</span>
+              </span>
+              <span class="material-symbols-outlined text-primary text-title-md transition-transform duration-150" id="mobile-cats-arrow" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <div id="mobile-cats-list" class="hidden border-t border-border-soft bg-surface p-3 grid grid-cols-2 gap-2">
+              <a href="./salons.html?cat=hair" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">content_cut</span>
+                <span>خدمات مو</span>
+              </a>
+              <a href="./salons.html?cat=nails" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">back_hand</span>
+                <span>خدمات ناخن</span>
+              </a>
+              <a href="./salons.html?cat=lashes" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">visibility</span>
+                <span>مژه و ابرو</span>
+              </a>
+              <a href="./salons.html?cat=makeup" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">brush</span>
+                <span>میکاپ و گریم</span>
+              </a>
+              <a href="./salons.html?cat=skin" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">spa</span>
+                <span>پوست و زیبایی</span>
+              </a>
+              <a href="./salons.html?cat=pmu" class="flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">diamond</span>
+                <span>آرایش دائم</span>
+              </a>
+              <a href="./services.html" class="col-span-2 flex items-center gap-2 p-2 rounded-lg hover:bg-primary-soft text-on-surface font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">auto_awesome</span>
+                <span>مشاهده همه خدمات و دسته‌بندی‌ها</span>
+              </a>
+              <a href="./cities.html" class="col-span-2 flex items-center gap-2 p-2 rounded-lg bg-primary-soft/65 text-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">location_city</span>
+                <span>مشاهده همه شهرها</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="./explore.html" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">photo_library</span>
+            <span>اکسپلور نمونه‌کارها</span>
+          </a>
+          <a href="./salons.html?view=map" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">map</span>
+            <span>نقشه سالن‌ها</span>
+          </a>
+          <a href="./index.html#journal" class="px-4 py-2.5 rounded-xl hover:bg-blush-surface font-label text-label-lg text-on-surface flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">menu_book</span>
+            <span>مجله زیبایی</span>
+          </a>
+
+          <div class="pt-3 border-t border-border-soft grid grid-cols-2 gap-2.5">
+            <a href="./for-salons.html" class="py-2.5 px-3 rounded-full border border-primary text-primary hover:bg-primary-soft font-label text-label-md text-center transition-colors">
+              ثبت رایگان سالن
+            </a>
+            <button type="button" data-auth-trigger class="py-2.5 px-3 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md text-center transition-colors shadow-sm">
+              ورود / ثبت‌نام
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero with 3D Iran Coverage Visual & Smart City/Neighborhood Search -->
+      <section class="ct-hero" id="cities-hero">
+        <div class="ct-container">
+          <div class="ct-hero-grid">
+            <!-- Right Side: Copy & Status Pills -->
+            <div>
+              <nav class="ct-breadcrumb" aria-label="مسیر صفحه">
+                <a href="./index.html">خانه</a>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                <span style="color:var(--tm-burgundy);font-weight:700">همه شهرها</span>
+              </nav>
+
+              <div class="ct-eyebrow">
+                <span class="ct-eyebrow-dot" aria-hidden="true"></span>
+                <span>پوشش سراسری تایمام در ایران</span>
+              </div>
+
+              <h1 class="ct-hero-title">سالن‌های زیبایی در سراسر ایران را پیدا کن</h1>
+              <p class="ct-hero-sub">شهر موردنظرت را انتخاب کن و سالن‌های زیبایی، آرایشگاه‌ها و متخصصان زیبایی آن منطقه را ببین.</p>
+
+              <div class="ct-hero-pills">
+                <span class="ct-pill-active">
+                  <span class="ct-pulse-dot" aria-hidden="true"></span>
+                  <span>۴ شهر فعال</span>
+                </span>
+                <span class="ct-pill-soft">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>۲۰+ محله پرطرفدار</span>
+                </span>
+                <span class="ct-pill-soft">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+                  <span>در حال گسترش به سراسر ایران</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Left Side: Signature 3D Glassmorphic Iran Coverage Visual -->
+            <div class="ct-network-stage" id="citiesNetworkStage" aria-hidden="true">
+              <div class="ct-network-glow"></div>
+              <div class="ct-network-stack">
+                <div class="ct-glass-back"></div>
+                <div class="ct-network-card">
+                  <div class="ct-network-grid-bg"></div>
+                  <svg class="ct-iran-svg" viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="iranMapFill" cx="46%" cy="46%" r="54%">
+                        <stop offset="0%" stop-color="#C2185B" stop-opacity="0.16"/>
+                        <stop offset="100%" stop-color="#58092E" stop-opacity="0.06"/>
+                      </radialGradient>
+                      <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#C2185B" stop-opacity="0.88"/>
+                        <stop offset="100%" stop-color="#FF85A4" stop-opacity="0.5"/>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Stylized Translucent Iran Silhouette -->
+                    <path d="M68 58 L92 38 L126 48 L152 68 L194 64 L228 52 L268 62 L288 92 L278 134 L292 174 L264 202 L222 198 L184 214 L144 206 L112 184 L88 158 L72 118 L58 84 Z"
+                          fill="url(#iranMapFill)" stroke="rgba(194, 24, 91, 0.28)" stroke-width="1.5" stroke-linejoin="round"/>
+
+                    <!-- Luminous Connecting Arcs -->
+                    <path class="ct-arc-glow" d="M148 88 Q206 58 264 84" stroke="url(#arcGrad)" stroke-width="1.8" stroke-linecap="round"/>
+                    <path class="ct-arc-glow" d="M148 88 Q144 116 154 136" stroke="url(#arcGrad)" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M148 88 Q128 84 135 84" stroke="#C2185B" stroke-width="1.8" stroke-opacity="0.8"/>
+                    <path d="M154 136 Q160 162 162 178" stroke="rgba(194,24,91,0.34)" stroke-width="1.2" stroke-dasharray="3 4"/>
+                    <path d="M135 84 Q108 72 86 64" stroke="rgba(194,24,91,0.34)" stroke-width="1.2" stroke-dasharray="3 4"/>
+                    <path d="M148 88 Q134 72 126 62" stroke="rgba(194,24,91,0.3)" stroke-width="1.2" stroke-dasharray="3 4"/>
+                    <path d="M154 136 Q128 148 112 154" stroke="rgba(194,24,91,0.28)" stroke-width="1.2" stroke-dasharray="3 4"/>
+
+                    <!-- Upcoming City Nodes (Soft Rose) -->
+                    <circle cx="86" cy="64" r="3.5" fill="#FF85A4" fill-opacity="0.8"/>
+                    <circle cx="126" cy="62" r="3.5" fill="#FF85A4" fill-opacity="0.8"/>
+                    <circle cx="112" cy="154" r="3.5" fill="#FF85A4" fill-opacity="0.8"/>
+                    <circle cx="162" cy="178" r="4" fill="#FF85A4" fill-opacity="0.85"/>
+                    <circle cx="204" cy="198" r="3.5" fill="#FF85A4" fill-opacity="0.75"/>
+                    <circle cx="192" cy="148" r="3.5" fill="#FF85A4" fill-opacity="0.75"/>
+
+                    <!-- Active Nodes with Pulsing Halos -->
+                    <!-- Karaj -->
+                    <circle class="ct-node-halo" cx="135" cy="84" r="9" fill="#C2185B" fill-opacity="0.28"/>
+                    <circle cx="135" cy="84" r="5" fill="#C2185B" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <!-- Tehran -->
+                    <circle class="ct-node-halo" cx="148" cy="88" r="10" fill="#58092E" fill-opacity="0.26"/>
+                    <circle cx="148" cy="88" r="5.5" fill="#58092E" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <!-- Mashhad -->
+                    <circle class="ct-node-halo" cx="264" cy="84" r="8" fill="#C2185B" fill-opacity="0.25"/>
+                    <circle cx="264" cy="84" r="4.8" fill="#C2185B" stroke="#FFFFFF" stroke-width="1.6"/>
+                    <!-- Isfahan -->
+                    <circle class="ct-node-halo" cx="154" cy="136" r="8" fill="#C2185B" fill-opacity="0.25"/>
+                    <circle cx="154" cy="136" r="4.8" fill="#C2185B" stroke="#FFFFFF" stroke-width="1.6"/>
+                  </svg>
+                </div>
+
+                <!-- 2 Floating Glass Tags -->
+                <div class="ct-float-tag t-karaj">
+                  <span class="ct-dot-live"></span>
+                  <span>کرج · فعال</span>
+                </div>
+                <div class="ct-float-tag t-tehran">
+                  <span class="ct-pulse-dot"></span>
+                  <span>تهران · فعال</span>
+                </div>
+                <div class="ct-mini-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+                  <span>شبکه سراسری تایمام · ۴ شهر فعال</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Elevated Glassmorphic Search Dock -->
+      <div class="ct-container">
+        <section class="ct-dock-wrap" aria-label="جست‌وجوی شهر و محله">
+          <div class="ct-dock">
+            <div class="ct-dock-row">
+              <div class="ct-search-box">
+                <svg class="ct-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <label for="citySearchInput" class="sr-only">جست‌وجوی نام شهر یا محله</label>
+                <input id="citySearchInput" type="text" placeholder="نام شهر یا محله را وارد کن (مثلاً کرج، جهانشهر، سعادت‌آباد، شیراز)..." autocomplete="off">
+                <button type="button" id="citySearchClear" class="ct-search-clear" aria-label="پاک کردن جست‌وجو" hidden>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+              <a href="./salons.html?view=map" class="ct-near-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M12 2v3m0 14v3M2 12h3m14 0h3"></path>
+                  <circle cx="12" cy="12" r="7" stroke-opacity="0.35"></circle>
+                </svg>
+                <span>پیدا کردن سالن‌های نزدیک من</span>
+              </a>
+            </div>
+            <div class="ct-dock-meta">
+              <span id="liveSearchStatus">نمایش ۴ شهر فعال و ۱۲ شهر در حال راه‌اندازی</span>
+              <div class="ct-quick-tags" aria-label="جست‌وجوی سریع">
+                <span>پیشنهاد سریع:</span>
+                <button type="button" class="ct-quick-tag" data-quick-search="جهانشهر">جهانشهر</button>
+                <button type="button" class="ct-quick-tag" data-quick-search="سعادت‌آباد">سعادت‌آباد</button>
+                <button type="button" class="ct-quick-tag" data-quick-search="وکیل‌آباد">وکیل‌آباد</button>
+                <button type="button" class="ct-quick-tag" data-quick-search="شیراز">شیراز</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Featured Active Cities Showcase -->
+        <section class="ct-section" id="featured-cities" aria-labelledby="featured-cities-heading">
+          <div class="ct-section-head">
+            <div>
+              <h2 class="ct-section-title" id="featured-cities-heading">شهرهای فعال تایمام</h2>
+              <p class="ct-section-sub">بیشترین تعداد سالن‌ها و نمونه‌کارهای ثبت‌شده</p>
+            </div>
+            <a href="./salons.html" class="ct-btn-outline">
+              <span>مشاهده همه سالن‌ها</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            </a>
+          </div>
+
+          <div class="ct-featured-grid" id="featuredCitiesGrid">
+            <!-- Karaj -->
+            <article class="ct-city-feature-card" data-city-card data-city="کرج" data-keywords="کرج استان البرز گوهردشت عظیمیه جهانشهر مهرشهر باغستان فردیس">
+              <div class="ct-feature-banner">
+                <img src="./images/salon-hero.webp" alt="سالن‌های زیبایی فعال در کرج">
+                <div class="ct-feature-overlay">
+                  <div class="ct-banner-top">
+                    <span class="ct-badge-live">
+                      <span class="ct-dot-live" aria-hidden="true"></span>
+                      <span>فعال</span>
+                    </span>
+                    <span class="ct-badge-count">۶ سالن</span>
+                  </div>
+                  <div class="ct-banner-bottom">
+                    <h3>کرج</h3>
+                    <span>استان البرز</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ct-feature-body">
+                <div>
+                  <span class="ct-areas-label">محله‌های پرطرفدار:</span>
+                  <div class="ct-area-chips">
+                    <a href="./salons.html?city=کرج&amp;area=گوهردشت" class="ct-area-chip">گوهردشت</a>
+                    <a href="./salons.html?city=کرج&amp;area=عظیمیه" class="ct-area-chip">عظیمیه</a>
+                    <a href="./salons.html?city=کرج&amp;area=جهانشهر" class="ct-area-chip">جهانشهر</a>
+                    <a href="./salons.html?city=کرج&amp;area=مهرشهر" class="ct-area-chip">مهرشهر</a>
+                  </div>
+                </div>
+                <div class="ct-feature-actions">
+                  <a href="./salons.html?city=کرج" class="ct-btn-solid">
+                    <span>مشاهده سالن‌های کرج</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                  </a>
+                  <a href="./salons.html?city=کرج&amp;view=map" class="ct-btn-outline">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>نمایش روی نقشه</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Tehran -->
+            <article class="ct-city-feature-card" data-city-card data-city="تهران" data-keywords="تهران استان تهران سعادت‌آباد سعادت اباد جردن ونک زعفرانیه نیاوران پاسداران">
+              <div class="ct-feature-banner">
+                <img src="./images/hair-balayage.webp" alt="سالن‌های زیبایی فعال در تهران">
+                <div class="ct-feature-overlay">
+                  <div class="ct-banner-top">
+                    <span class="ct-badge-live">
+                      <span class="ct-dot-live" aria-hidden="true"></span>
+                      <span>فعال</span>
+                    </span>
+                    <span class="ct-badge-count">۵ سالن</span>
+                  </div>
+                  <div class="ct-banner-bottom">
+                    <h3>تهران</h3>
+                    <span>استان تهران</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ct-feature-body">
+                <div>
+                  <span class="ct-areas-label">محله‌های پرطرفدار:</span>
+                  <div class="ct-area-chips">
+                    <a href="./salons.html?city=تهران&amp;area=سعادت‌آباد" class="ct-area-chip">سعادت‌آباد</a>
+                    <a href="./salons.html?city=تهران&amp;area=جردن" class="ct-area-chip">جردن</a>
+                    <a href="./salons.html?city=تهران&amp;area=ونک" class="ct-area-chip">ونک</a>
+                    <a href="./salons.html?city=تهران&amp;area=زعفرانیه" class="ct-area-chip">زعفرانیه</a>
+                  </div>
+                </div>
+                <div class="ct-feature-actions">
+                  <a href="./salons.html?city=تهران" class="ct-btn-solid">
+                    <span>مشاهده سالن‌های تهران</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                  </a>
+                  <a href="./salons.html?city=تهران&amp;view=map" class="ct-btn-outline">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>نمایش روی نقشه</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Mashhad -->
+            <article class="ct-city-feature-card" data-city-card data-city="مشهد" data-keywords="مشهد استان خراسان رضوی وکیل‌آباد وکیل اباد احمدآباد احمد اباد سجاد هاشمیه">
+              <div class="ct-feature-banner">
+                <img src="./images/laser-clinic.webp" alt="سالن‌های زیبایی فعال در مشهد">
+                <div class="ct-feature-overlay">
+                  <div class="ct-banner-top">
+                    <span class="ct-badge-live">
+                      <span class="ct-dot-live" aria-hidden="true"></span>
+                      <span>فعال</span>
+                    </span>
+                    <span class="ct-badge-count">۲ سالن</span>
+                  </div>
+                  <div class="ct-banner-bottom">
+                    <h3>مشهد</h3>
+                    <span>استان خراسان رضوی</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ct-feature-body">
+                <div>
+                  <span class="ct-areas-label">محله‌های پرطرفدار:</span>
+                  <div class="ct-area-chips">
+                    <a href="./salons.html?city=مشهد&amp;area=وکیل‌آباد" class="ct-area-chip">وکیل‌آباد</a>
+                    <a href="./salons.html?city=مشهد&amp;area=احمدآباد" class="ct-area-chip">احمدآباد</a>
+                  </div>
+                </div>
+                <div class="ct-feature-actions">
+                  <a href="./salons.html?city=مشهد" class="ct-btn-solid">
+                    <span>مشاهده سالن‌های مشهد</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                  </a>
+                  <a href="./salons.html?city=مشهد&amp;view=map" class="ct-btn-outline">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>نمایش روی نقشه</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Isfahan -->
+            <article class="ct-city-feature-card" data-city-card data-city="اصفهان" data-keywords="اصفهان استان اصفهان مرداویج جلفا چهارباغ بالا سپاهان‌شهر">
+              <div class="ct-feature-banner">
+                <img src="./images/salon-interior-2.webp" alt="سالن‌های زیبایی فعال در اصفهان">
+                <div class="ct-feature-overlay">
+                  <div class="ct-banner-top">
+                    <span class="ct-badge-live">
+                      <span class="ct-dot-live" aria-hidden="true"></span>
+                      <span>فعال</span>
+                    </span>
+                    <span class="ct-badge-count">۲ سالن</span>
+                  </div>
+                  <div class="ct-banner-bottom">
+                    <h3>اصفهان</h3>
+                    <span>استان اصفهان</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ct-feature-body">
+                <div>
+                  <span class="ct-areas-label">محله‌های پرطرفدار:</span>
+                  <div class="ct-area-chips">
+                    <a href="./salons.html?city=اصفهان&amp;area=مرداویج" class="ct-area-chip">مرداویج</a>
+                    <a href="./salons.html?city=اصفهان&amp;area=جلفا" class="ct-area-chip">جلفا</a>
+                  </div>
+                </div>
+                <div class="ct-feature-actions">
+                  <a href="./salons.html?city=اصفهان" class="ct-btn-solid">
+                    <span>مشاهده سالن‌های اصفهان</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                  </a>
+                  <a href="./salons.html?city=اصفهان&amp;view=map" class="ct-btn-outline">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>نمایش روی نقشه</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3. Popular Neighborhoods Quick-Access Matrix -->
+      <section class="ct-areas-section" id="popular-areas" aria-labelledby="popular-areas-heading">
+        <div class="ct-container">
+          <div class="ct-section-head">
+            <div>
+              <h2 class="ct-section-title" id="popular-areas-heading">دسترسی سریع به محله‌های پرطرفدار</h2>
+              <p class="ct-section-sub">محله دلخواهت رو انتخاب کن تا مستقیم به سالن‌های همان منطقه بری</p>
+            </div>
+            <div class="ct-tabs" role="tablist" aria-label="انتخاب شهر برای محله‌ها">
+              <button type="button" class="ct-tab-btn active" role="tab" aria-selected="true" data-area-tab="کرج">کرج</button>
+              <button type="button" class="ct-tab-btn" role="tab" aria-selected="false" data-area-tab="تهران">تهران</button>
+              <button type="button" class="ct-tab-btn" role="tab" aria-selected="false" data-area-tab="مشهد">مشهد</button>
+              <button type="button" class="ct-tab-btn" role="tab" aria-selected="false" data-area-tab="اصفهان">اصفهان</button>
+            </div>
+          </div>
+
+          <div class="ct-areas-grid" id="areasMatrixGrid" role="tabpanel">
+            <!-- Populated cleanly via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Scalable All-Iran Cities Directory -->
+      <div class="ct-container">
+        <section class="ct-section" id="all-iran-cities" aria-labelledby="all-iran-heading">
+          <div class="ct-section-head">
+            <div>
+              <h2 class="ct-section-title" id="all-iran-heading">فهرست شهرهای ایران</h2>
+              <p class="ct-section-sub">شهرهای فعال تایمام و شهرهایی که به‌زودی به شبکه اضافه می‌شوند</p>
+            </div>
+            <div class="ct-tabs" role="tablist" aria-label="فیلتر وضعیت شهرها">
+              <button type="button" class="ct-tab-btn active" role="tab" aria-selected="true" data-dir-filter="all">همه شهرها (۱۶)</button>
+              <button type="button" class="ct-tab-btn" role="tab" aria-selected="false" data-dir-filter="active">شهرهای فعال (۴)</button>
+              <button type="button" class="ct-tab-btn" role="tab" aria-selected="false" data-dir-filter="upcoming">به‌زودی در تایمام (۱۲)</button>
+            </div>
+          </div>
+
+          <div class="ct-all-cities-grid" id="allIranCitiesGrid">
+            <!-- Populated cleanly via JS -->
+          </div>
+
+          <div class="ct-empty" id="citiesEmptyState" hidden>
+            <div class="ct-empty-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3 style="font-size:17px;font-weight:800;color:var(--tm-dark-wine);margin:0">شهری یا محله‌ای با این عنوان پیدا نشد</h3>
+            <p style="font-size:13.5px;color:var(--tm-muted);margin:0;max-width:44ch">عبارت جست‌وجو را تغییر بده یا فیلتر را بازنشانی کن تا همه شهرهای ایران نمایش داده شوند.</p>
+            <button type="button" id="resetCitySearchBtn" class="ct-btn-solid" style="flex:none;min-width:auto;padding:10px 22px">نمایش همه شهرها</button>
+          </div>
+        </section>
+
+        <!-- 5. Salon Owner Expansion Banner -->
+        <section style="padding-bottom:52px" id="city-expansion-cta">
+          <div class="ct-cta-banner">
+            <svg class="ct-cta-watermark" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+              <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+              <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+              <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+              <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+            </svg>
+            <div class="ct-cta-copy">
+              <h2>سالن زیبایی داری و می‌خوای در صفحه اختصاصی شهرت دیده بشی؟</h2>
+              <p>همین حالا سالن خودت را رایگان در تایمام ثبت کن تا در جست‌وجوی محلی، نقشه شهر و دایرکتوری زیبایی در دسترس هزاران مراجعه‌کننده قرار بگیری.</p>
+            </div>
+            <a href="./for-salons.html" class="ct-cta-btn">
+              <span>ثبت رایگان سالن در تایمام</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            </a>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- Unified Timeam Deep Burgundy Footer -->
+    <footer class="relative overflow-hidden bg-burgundy text-on-burgundy pb-10">
+      <svg class="absolute right-0 bottom-0 w-96 h-96 text-on-burgundy opacity-5 pointer-events-none" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+        <path d="M100 10C115 45 130 60 100 95C70 60 85 45 100 10Z"></path>
+        <path d="M100 190C85 155 70 140 100 105C130 140 115 155 100 190Z"></path>
+        <path d="M10 100C45 85 60 70 95 100C60 130 45 115 10 100Z"></path>
+        <path d="M190 100C155 115 140 130 105 100C140 70 155 85 190 100Z"></path>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-gutter-xl pt-12 relative z-10 flex flex-col gap-12">
+        <!-- Top Brand + B2B Promo Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pb-10 border-b border-burgundy-soft/20">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="17" class="fill-burgundy-surface stroke-burgundy-soft/30" stroke-width="1.5"></circle>
+                <path d="M18 8C19.8 11.2 21.5 13 18 17C14.5 13 16.2 11.2 18 8Z" class="fill-surface"></path>
+                <path d="M18 28C16.2 24.8 14.5 23 18 19C21.5 23 19.8 24.8 18 28Z" class="fill-surface"></path>
+                <path d="M8 18C11.2 16.2 13 14.5 17 18C13 21.5 11.2 19.8 8 18Z" class="fill-burgundy-soft"></path>
+                <path d="M28 18C24.8 19.8 23 21.5 19 18C23 14.5 24.8 16.2 28 18Z" class="fill-burgundy-soft"></path>
+                <circle cx="18" cy="18" r="2.2" class="fill-primary"></circle>
+              </svg>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-burgundy">تایمام (Timeam)</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft max-w-prose text-pretty">
+              پلتفرم هوشمند رزرو آنلاین خدمات زیبایی و مدیریت یکپارچه سالن‌ها؛ پلی مطمئن میان مراجعان و برترین متخصصان زیبایی.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="./salons.html?city=تهران" class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-on-burgundy-surface border border-burgundy-soft/20 hover:border-burgundy-soft/50 transition-colors">
+                <span data-design-text-token="label-md" class="font-label text-label-md">تهران</span>
+              </a>
+              <a href="./salons.html?city=کرج" class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-on-burgundy-surface border border-burgundy-soft/20 hover:border-burgundy-soft/50 transition-colors">
+                <span data-design-text-token="label-md" class="font-label text-label-md">کرج</span>
+              </a>
+              <a href="./cities.html" class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-burgundy-soft border border-burgundy-soft/20 hover:text-on-burgundy hover:border-burgundy-soft/50 transition-colors">
+                <span data-design-text-token="label-md" class="font-label text-label-md">همه شهرها</span>
+              </a>
+              <span class="px-gutter-md py-1.5 rounded-full bg-burgundy-surface text-burgundy-soft border border-burgundy-soft/20 inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">support_agent</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">پشتیبانی شنبه تا پنج‌شنبه ۹ تا ۱۸</span>
+              </span>
+            </div>
+            <!-- Crisp Social Icons -->
+            <div class="flex items-center gap-2.5 pt-1">
+              <a href="./index.html#for-salons" aria-label="اینستاگرام تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="./index.html#for-salons" aria-label="تلگرام تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13"></path>
+                  <path d="M22 2L15 22l-4-9-9-4 20-7z"></path>
+                </svg>
+              </a>
+              <a href="./salon.html#direct-contact" aria-label="واتساپ تایمام" class="w-9 h-9 rounded-full bg-burgundy-surface border border-burgundy-soft/25 text-burgundy-soft hover:text-on-burgundy hover:border-burgundy-soft/60 flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-burgundy-surface/90 border border-burgundy-soft/25 rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy-surface">
+                  سالنت رو هوشمند کن؛ ۲ ماه اول رایگان.
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-burgundy-soft text-pretty">
+                  نوبت‌دهی آنلاین، ربات هوش مصنوعی اینستاگرام، مدیریت بیعانه و گزارش‌گیری هوشمند — همه در یک پنل.
+                </p>
+              </div>
+              <a href="./for-salons.html#pricing" class="self-start px-gutter-lg py-2.5 rounded-full bg-surface text-burgundy hover:bg-primary-soft transition-colors shrink-0 shadow-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md">امکانات و پلن‌ها</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle 5-Column Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-xl items-start">
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">خدمات</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./salons.html?cat=hair" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">خدمات مو</span></a></li>
+              <li><a href="./salons.html?cat=nails" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">خدمات ناخن</span></a></li>
+              <li><a href="./salons.html?cat=lashes" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مژه و ابرو</span></a></li>
+              <li><a href="./salons.html?cat=makeup" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">میکاپ و عروس</span></a></li>
+              <li><a href="./salons.html?cat=skin" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">پاکسازی پوست</span></a></li>
+              <li><a href="./services.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مشاهده همه خدمات</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">تایمام</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./salons.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مشاهده همه سالن‌ها</span></a></li>
+              <li><a href="./cities.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">همه شهرها</span></a></li>
+              <li><a href="./explore.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">اکسپلور نمونه‌کارها</span></a></li>
+              <li><a href="./index.html#journal" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">مجله زیبایی</span></a></li>
+              <li><a href="./salon.html#direct-contact" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">تماس با ما</span></a></li>
+              <li><a href="./for-salons.html#faq" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">سوالات متداول</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">سالن‌ها</h4>
+            <ul class="flex flex-col gap-2">
+              <li><a href="./for-salons.html#all-features" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">امکانات پنل</span></a></li>
+              <li><a href="./for-salons.html#ig-assistant" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">ربات هوش مصنوعی اینستاگرام</span></a></li>
+              <li><a href="./for-salons.html#pricing" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">پلن‌ها و قیمت</span></a></li>
+              <li><a href="./for-salons.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">ورود به پنل کسب‌وکار</span></a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-burgundy">حساب و قوانین</h4>
+            <ul class="flex flex-col gap-2">
+              <li><button type="button" data-auth-trigger class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy text-right"><span data-design-text-token="body-md">ورود / ثبت‌نام</span></button></li>
+              <li><a href="./salon.html#services-booking" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">نوبت‌های من</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">قوانین و مقررات</span></a></li>
+              <li><a href="./index.html" class="font-body text-body-md text-burgundy-soft hover:text-on-burgundy"><span data-design-text-token="body-md">حریم خصوصی</span></a></li>
+            </ul>
+          </div>
+
+          <!-- E-Namad Trust Seal Box -->
+          <div class="col-span-2 md:col-span-1 bg-surface rounded-lg p-gutter-md flex flex-col items-center justify-center text-center gap-2 text-on-surface">
+            <span class="w-12 h-12 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">نماد اعتماد الکترونیکی</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">تأییدشده اینماد</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-burgundy-soft/20 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-burgundy-soft">
+            © ۱۴۰۵ تایمام — تمامی حقوق محفوظ است.
+          </p>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-burgundy-soft">
+            ساخته‌شده با <span class="text-rose-light" aria-hidden="true">♥</span> برای زیبایی شما
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Early-Access / City Launch Modal -->
+  <div class="ct-modal-backdrop" id="cityLaunchModal" role="dialog" aria-modal="true" aria-labelledby="cityLaunchTitle" hidden>
+    <div class="ct-modal-panel">
+      <div class="ct-modal-head">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="width:38px;height:38px;border-radius:999px;background:var(--tm-pink-soft);color:var(--tm-magenta);display:grid;place-items:center;flex-shrink:0">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <h3 id="cityLaunchTitle" style="font-size:16.5px;font-weight:800;color:var(--tm-dark-wine);margin:0">تایمام به‌زودی در شیراز!</h3>
+            <span id="cityLaunchProvince" style="font-size:12px;color:var(--tm-muted-soft)">استان فارس</span>
+          </div>
+        </div>
+        <button type="button" id="cityLaunchClose" class="ct-modal-close" aria-label="بستن پنجره">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="ct-modal-body">
+        <p style="font-size:13.5px;line-height:1.8;color:var(--tm-muted);margin:0" id="cityLaunchDesc">
+          در حال آماده‌سازی شبکه سالن‌های زیبایی تایمام در این شهر هستیم. شماره موبایلت را بگذار تا به محض فعال‌شدن اطلاع دهیم.
+        </p>
+
+        <form id="cityNotifyForm" style="display:flex;flex-direction:column;gap:10px">
+          <label for="cityNotifyPhone" style="font-size:12.5px;font-weight:700;color:var(--tm-dark-wine)">شماره موبایل برای اطلاع‌رسانی شروع به کار</label>
+          <input id="cityNotifyPhone" type="tel" inputmode="numeric" dir="ltr" placeholder="0912 345 6789" class="ct-modal-input" required>
+          <button type="submit" class="ct-btn-solid" style="width:100%">خبرم کن</button>
+        </form>
+
+        <div id="cityNotifySuccess" hidden style="padding:14px;border-radius:16px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-size:13px;font-weight:700;text-align:center">
+          ثبت شد! به محض راه‌اندازی تایمام در این شهر به شما پیامک می‌دهیم.
+        </div>
+
+        <div style="border-top:1px solid var(--tm-border);padding-top:14px">
+          <a href="./for-salons.html" id="cityOwnerCta" class="ct-btn-outline" style="width:100%;justify-content:space-between;padding:12px 16px;border-radius:16px;background:var(--tm-blush);border-color:var(--tm-magenta);color:var(--tm-magenta)">
+            <span id="cityOwnerCtaText">صاحب سالن در شیراز هستید؟ اولین سالن شهر خود باشید</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="ct-toast" id="cityToast" role="status" aria-live="polite" hidden>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FF85A4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+    <span id="cityToastMsg"></span>
+  </div>
+
+  <script src="./mvp.js?v=15"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var NEIGHBORHOODS = {
+        'کرج': [
+          { name: 'گوهردشت', spec: 'رنگ مو، بالیاژ روسی و کراتینه', count: '۲ سالن', href: './salons.html?city=کرج&area=گوهردشت' },
+          { name: 'عظیمیه', spec: 'کاشت ناخن، لیفت و اکستنشن مژه', count: '۲ سالن', href: './salons.html?city=کرج&area=عظیمیه' },
+          { name: 'جهانشهر', spec: 'میکاپ VIP عروس و رنگ تخصصی', count: '۲ سالن', href: './salons.html?city=کرج&area=جهانشهر' },
+          { name: 'مهرشهر', spec: 'فیشیال تخصصی پوست و احیای مو', count: '۲ سالن', href: './salons.html?city=کرج&area=مهرشهر' },
+          { name: 'باغستان', spec: 'طراحی ناخن، ژلیش و ابرو', count: '۱ سالن', href: './salons.html?city=کرج' },
+          { name: 'فردیس', spec: 'میکاپ لایت و خدمات شینیون', count: '۱ سالن', href: './salons.html?city=کرج' }
+        ],
+        'تهران': [
+          { name: 'سعادت‌آباد', spec: 'بالیاژ، آمبره روسی و میکاپ', count: '۲ سالن', href: './salons.html?city=تهران&area=سعادت‌آباد' },
+          { name: 'جردن', spec: 'کاشت ژل ناخن و لمینت مژه', count: '۱ سالن', href: './salons.html?city=تهران&area=جردن' },
+          { name: 'ونک', spec: 'آرایش دائم، میکروبلیدینگ و فیشیال', count: '۱ سالن', href: './salons.html?city=تهران&area=ونک' },
+          { name: 'زعفرانیه', spec: 'پکیج VIP عروس و گریم تخصصی', count: '۱ سالن', href: './salons.html?city=تهران&area=زعفرانیه' },
+          { name: 'نیاوران', spec: 'هیرتراپی و اکستنشن مژه والیوم', count: '۱ سالن', href: './salons.html?city=تهران' },
+          { name: 'پاسداران', spec: 'پاکسازی عمقی و جوانسازی پوست', count: '۱ سالن', href: './salons.html?city=تهران' }
+        ],
+        'مشهد': [
+          { name: 'وکیل‌آباد', spec: 'فیشیال تخصصی، لیزر و میکاپ', count: '۱ سالن', href: './salons.html?city=مشهد&area=وکیل‌آباد' },
+          { name: 'احمدآباد', spec: 'رنگ و بالیاژ، کاشت ناخن و پدیکور', count: '۱ سالن', href: './salons.html?city=مشهد&area=احمدآباد' },
+          { name: 'سجاد', spec: 'میکاپ عروس و شینیون اروپایی', count: '۱ سالن', href: './salons.html?city=مشهد' },
+          { name: 'هاشمیه', spec: 'لیفت مژه و مراقبت تخصصی پوست', count: '۱ سالن', href: './salons.html?city=مشهد' }
+        ],
+        'اصفهان': [
+          { name: 'مرداویج', spec: 'میکاپ عروس، رنگ و لایت و شینیون', count: '۱ سالن', href: './salons.html?city=اصفهان&area=مرداویج' },
+          { name: 'جلفا', spec: 'فیشیال پوست، آرایش دائم و مژه', count: '۱ سالن', href: './salons.html?city=اصفهان&area=جلفا' },
+          { name: 'چهارباغ بالا', spec: 'خدمات تخصصی مو و طراحی ناخن', count: '۱ سالن', href: './salons.html?city=اصفهان' },
+          { name: 'سپاهان‌شهر', spec: 'پاکسازی پوست و کاشت ناخن', count: '۱ سالن', href: './salons.html?city=اصفهان' }
+        ]
+      };
+
+      var ALL_CITIES = [
+        { name: 'کرج', province: 'استان البرز', active: true, count: '۶ سالن', areas: 'گوهردشت عظیمیه جهانشهر مهرشهر باغستان فردیس' },
+        { name: 'تهران', province: 'استان تهران', active: true, count: '۵ سالن', areas: 'سعادت‌آباد جردن ونک زعفرانیه نیاوران پاسداران' },
+        { name: 'مشهد', province: 'استان خراسان رضوی', active: true, count: '۲ سالن', areas: 'وکیل‌آباد احمدآباد سجاد هاشمیه' },
+        { name: 'اصفهان', province: 'استان اصفهان', active: true, count: '۲ سالن', areas: 'مرداویج جلفا چهارباغ بالا سپاهان‌شهر' },
+        { name: 'شیراز', province: 'استان فارس', active: false, areas: 'عفیف‌آباد معالی‌آباد قدوسی فرهنگ‌شهر' },
+        { name: 'تبریز', province: 'استان آذربایجان شرقی', active: false, areas: 'ولیعصر ائل‌گلی رشدیه آبرسان' },
+        { name: 'رشت', province: 'استان گیلان', active: false, areas: 'گلسار معلم منظریه مطهری' },
+        { name: 'اهواز', province: 'استان خوزستان', active: false, areas: 'کیانپارس زیتون کارمندی گلستان' },
+        { name: 'قم', province: 'استان قم', active: false, areas: 'سالاریه صفاشهر زنبیل‌آباد' },
+        { name: 'کیش', province: 'استان هرمزگان', active: false, areas: 'صدف میرمهنا فاز تجاری' },
+        { name: 'ساری', province: 'استان مازندران', active: false, areas: 'فرهنگ پیوندی قارن' },
+        { name: 'یزد', province: 'استان یزد', active: false, areas: 'صفائیه کاشانی ملاصدرا' },
+        { name: 'کرمان', province: 'استان کرمان', active: false, areas: 'جمهوری هزارویک‌شب جهاد' },
+        { name: 'همدان', province: 'استان همدان', active: false, areas: 'سعیدیه مهدیه بوعلی' },
+        { name: 'ارومیه', province: 'استان آذربایجان غربی', active: false, areas: 'خیام استادان مولوی' },
+        { name: 'بندرعباس', province: 'استان هرمزگان', active: false, areas: 'گلشهر آزادشهر رسالت' }
+      ];
+
+      function normalizeText(str) {
+        return String(str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/ي/g, 'ی')
+          .replace(/ك/g, 'ک')
+          .replace(/\u200c/g, ' ')
+          .replace(/\s+/g, ' ');
+      }
+
+      var searchInput = document.getElementById('citySearchInput');
+      var clearBtn = document.getElementById('citySearchClear');
+      var liveStatusEl = document.getElementById('liveSearchStatus');
+      var featuredCards = Array.prototype.slice.call(document.querySelectorAll('[data-city-card]'));
+      var areaTabBtns = Array.prototype.slice.call(document.querySelectorAll('[data-area-tab]'));
+      var areasGrid = document.getElementById('areasMatrixGrid');
+      var dirFilterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-dir-filter]'));
+      var allCitiesGrid = document.getElementById('allIranCitiesGrid');
+      var emptyStateEl = document.getElementById('citiesEmptyState');
+      var resetSearchBtn = document.getElementById('resetCitySearchBtn');
+      var quickSearchBtns = Array.prototype.slice.call(document.querySelectorAll('[data-quick-search]'));
+
+      var modal = document.getElementById('cityLaunchModal');
+      var modalTitle = document.getElementById('cityLaunchTitle');
+      var modalProvince = document.getElementById('cityLaunchProvince');
+      var modalDesc = document.getElementById('cityLaunchDesc');
+      var modalClose = document.getElementById('cityLaunchClose');
+      var notifyForm = document.getElementById('cityNotifyForm');
+      var notifyPhone = document.getElementById('cityNotifyPhone');
+      var notifySuccess = document.getElementById('cityNotifySuccess');
+      var ownerCtaText = document.getElementById('cityOwnerCtaText');
+      var toastEl = document.getElementById('cityToast');
+      var toastMsgEl = document.getElementById('cityToastMsg');
+
+      var activeAreaCity = 'کرج';
+      var activeDirFilter = 'all';
+      var currentQuery = '';
+      var activeModalCity = '';
+      var toastTimer = null;
+
+      function showCityToast(msg) {
+        toastMsgEl.textContent = msg;
+        toastEl.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.hidden = true;
+        }, 3600);
+      }
+
+      function renderAreasMatrix(highlightQuery) {
+        var list = NEIGHBORHOODS[activeAreaCity] || [];
+        var q = normalizeText(highlightQuery || currentQuery);
+        areasGrid.innerHTML = list.map(function (area) {
+          var isMatch = q && (
+            normalizeText(area.name).indexOf(q) !== -1 ||
+            normalizeText(area.spec).indexOf(q) !== -1
+          );
+          return [
+            '<a href="' + area.href + '" class="ct-area-card' + (isMatch ? ' is-match' : '') + '">',
+            '  <div class="ct-area-info">',
+            '    <div class="ct-area-name-row">',
+            '      <span class="ct-area-name">' + area.name + '</span>',
+            '      <span class="ct-area-count">' + area.count + '</span>',
+            '    </div>',
+            '    <span class="ct-area-spec">' + area.spec + '</span>',
+            '  </div>',
+            '  <span class="ct-area-arrow" aria-hidden="true">',
+            '    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>',
+            '  </span>',
+            '</a>'
+          ].join('');
+        }).join('');
+      }
+
+      function setActiveAreaTab(cityName) {
+        activeAreaCity = cityName;
+        areaTabBtns.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-area-tab') === cityName;
+          btn.classList.toggle('active', isSelected);
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        });
+        renderAreasMatrix();
+      }
+
+      function renderAllCitiesDirectory() {
+        var q = normalizeText(currentQuery);
+        var visibleCount = 0;
+
+        var cardsHtml = ALL_CITIES.map(function (city) {
+          if (activeDirFilter === 'active' && !city.active) return '';
+          if (activeDirFilter === 'upcoming' && city.active) return '';
+
+          if (q) {
+            var haystack = normalizeText(city.name + ' ' + city.province + ' ' + (city.areas || ''));
+            if (haystack.indexOf(q) === -1) return '';
+          }
+
+          visibleCount++;
+
+          if (city.active) {
+            return [
+              '<a href="./salons.html?city=' + encodeURIComponent(city.name) + '" class="ct-dir-card is-active">',
+              '  <div class="ct-dir-top">',
+              '    <span class="ct-dir-name"><span class="ct-status-dot" aria-hidden="true"></span><span>' + city.name + '</span></span>',
+              '    <span class="ct-status-pill-active">' + city.count + '</span>',
+              '  </div>',
+              '  <div class="ct-dir-bottom">',
+              '    <span>' + city.province + '</span>',
+              '    <span class="ct-dir-action">',
+              '      <span>مشاهده</span>',
+              '      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>',
+              '    </span>',
+              '  </div>',
+              '</a>'
+            ].join('');
+          }
+
+          return [
+            '<button type="button" class="ct-dir-card is-upcoming" data-upcoming-city="' + city.name + '" data-upcoming-province="' + city.province + '">',
+            '  <div class="ct-dir-top">',
+            '    <span class="ct-dir-name"><span>' + city.name + '</span></span>',
+            '    <span class="ct-status-pill-soon">به‌زودی</span>',
+            '  </div>',
+            '  <div class="ct-dir-bottom">',
+            '    <span>' + city.province + '</span>',
+            '    <span class="ct-dir-action">',
+            '      <span>خبرم کن</span>',
+            '      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>',
+            '    </span>',
+            '  </div>',
+            '</button>'
+          ].join('');
+        }).join('');
+
+        allCitiesGrid.innerHTML = cardsHtml;
+        emptyStateEl.hidden = visibleCount > 0;
+        return visibleCount;
+      }
+
+      function applySearchAndFilters() {
+        var q = normalizeText(currentQuery);
+        clearBtn.hidden = !currentQuery.trim();
+
+        var featuredMatches = 0;
+        var matchedAreaCity = null;
+
+        featuredCards.forEach(function (card) {
+          var keywords = normalizeText(card.getAttribute('data-keywords') || '');
+          var isMatch = !q || keywords.indexOf(q) !== -1;
+          card.hidden = !isMatch;
+          if (isMatch) featuredMatches++;
+        });
+
+        if (q) {
+          Object.keys(NEIGHBORHOODS).some(function (cityName) {
+            var hit = NEIGHBORHOODS[cityName].some(function (a) {
+              return normalizeText(a.name).indexOf(q) !== -1;
+            });
+            if (hit) {
+              matchedAreaCity = cityName;
+              return true;
+            }
+            return false;
+          });
+          if (matchedAreaCity && matchedAreaCity !== activeAreaCity) {
+            activeAreaCity = matchedAreaCity;
+            areaTabBtns.forEach(function (btn) {
+              var isSelected = btn.getAttribute('data-area-tab') === matchedAreaCity;
+              btn.classList.toggle('active', isSelected);
+              btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            });
+          }
+        }
+
+        renderAreasMatrix(q);
+        var dirMatches = renderAllCitiesDirectory();
+
+        var featuredSection = document.getElementById('featured-cities');
+        if (featuredSection) {
+          featuredSection.hidden = Boolean(q && featuredMatches === 0 && dirMatches > 0);
+        }
+
+        if (!q) {
+          liveStatusEl.textContent = 'نمایش ۴ شهر فعال و ۱۲ شهر در حال راه‌اندازی';
+        } else {
+          var total = dirMatches;
+          liveStatusEl.textContent = total
+            ? ('نتیجه جست‌وجو برای «' + currentQuery.trim() + '»: ' + total + ' شهر منطبق')
+            : ('موردی با عبارت «' + currentQuery.trim() + '» پیدا نشد');
+        }
+      }
+
+      function openCityModal(cityName, provinceName) {
+        activeModalCity = cityName;
+        modalTitle.textContent = 'تایمام به‌زودی در ' + cityName + '!';
+        modalProvince.textContent = provinceName || 'ایران';
+        modalDesc.textContent = 'در حال آماده‌سازی شبکه سالن‌های زیبایی تایمام در شهر ' + cityName + ' هستیم. شماره موبایلت را ثبت کن تا به محض فعال‌شدن مطلع شوی.';
+        ownerCtaText.textContent = 'صاحب سالن در ' + cityName + ' هستید؟ اولین سالن شهر خود باشید';
+        notifyForm.hidden = false;
+        notifySuccess.hidden = true;
+        notifyPhone.value = '';
+        modal.hidden = false;
+        setTimeout(function () { notifyPhone.focus(); }, 60);
+      }
+
+      function closeCityModal() {
+        modal.hidden = true;
+      }
+
+      // Events
+      searchInput.addEventListener('input', function () {
+        currentQuery = searchInput.value;
+        applySearchAndFilters();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        currentQuery = '';
+        applySearchAndFilters();
+        searchInput.focus();
+      });
+
+      resetSearchBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        currentQuery = '';
+        activeDirFilter = 'all';
+        dirFilterBtns.forEach(function (b) {
+          var isAll = b.getAttribute('data-dir-filter') === 'all';
+          b.classList.toggle('active', isAll);
+          b.setAttribute('aria-selected', isAll ? 'true' : 'false');
+        });
+        applySearchAndFilters();
+      });
+
+      quickSearchBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-quick-search') || '';
+          searchInput.value = val;
+          currentQuery = val;
+          applySearchAndFilters();
+        });
+      });
+
+      areaTabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveAreaTab(btn.getAttribute('data-area-tab'));
+        });
+      });
+
+      dirFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeDirFilter = btn.getAttribute('data-dir-filter');
+          dirFilterBtns.forEach(function (b) {
+            var isSelected = b === btn;
+            b.classList.toggle('active', isSelected);
+            b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          });
+          renderAllCitiesDirectory();
+        });
+      });
+
+      allCitiesGrid.addEventListener('click', function (e) {
+        var cardBtn = e.target.closest('[data-upcoming-city]');
+        if (!cardBtn) return;
+        openCityModal(
+          cardBtn.getAttribute('data-upcoming-city'),
+          cardBtn.getAttribute('data-upcoming-province')
+        );
+      });
+
+      modalClose.addEventListener('click', closeCityModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeCityModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) {
+          closeCityModal();
+        }
+      });
+
+      notifyForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var rawPhone = (notifyPhone.value || '').replace(/[\s\-]/g, '');
+        if (rawPhone.length < 10) {
+          showCityToast('لطفاً شماره موبایل معتبر وارد کنید.');
+          notifyPhone.focus();
+          return;
+        }
+        notifyForm.hidden = true;
+        notifySuccess.hidden = false;
+        showCityToast('اطلاع‌رسانی شروع به کار تایمام در «' + activeModalCity + '» برای شما ثبت شد.');
+      });
+
+      // 3D Glassmorphic Coverage Visual Mouse Parallax
+      var heroSection = document.getElementById('cities-hero');
+      var networkStage = document.getElementById('citiesNetworkStage');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (heroSection && networkStage && !reduceMotion) {
+        heroSection.addEventListener('mousemove', function (e) {
+          var rect = heroSection.getBoundingClientRect();
+          var nx = (e.clientX - rect.left) / rect.width - 0.5;
+          var ny = (e.clientY - rect.top) / rect.height - 0.5;
+          networkStage.style.setProperty('--px', (nx * 16).toFixed(1) + 'px');
+          networkStage.style.setProperty('--py', (ny * 10).toFixed(1) + 'px');
+          networkStage.style.setProperty('--rx', (4 - ny * 8).toFixed(1) + 'deg');
+          networkStage.style.setProperty('--ry', (8 + nx * 10).toFixed(1) + 'deg');
+        });
+        heroSection.addEventListener('mouseleave', function () {
+          networkStage.style.setProperty('--px', '0px');
+          networkStage.style.setProperty('--py', '0px');
+          networkStage.style.setProperty('--rx', '4deg');
+          networkStage.style.setProperty('--ry', '8deg');
+        });
+      }
+
+      // Initial render
+      applySearchAndFilters();
+    })();
+  </script>
+</body>
+</html>
